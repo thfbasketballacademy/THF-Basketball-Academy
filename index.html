@@ -1761,88 +1761,56 @@
           return (
             <div className="space-y-6">
               <div>
-                <h1 className="text-2xl font-bold text-slate-900">Profil Akademi & Dokumentasi</h1>
-                <p className="text-sm text-slate-500">Kelola identitas klub, galeri kegiatan, serta pengaturan hak akses pengurus.</p>
+                <h1 className="text-2xl font-bold text-slate-900">Profil Akademi & Pengaturan Akses</h1>
+                <p className="text-sm text-slate-500">Kelola identitas klub, galeri dokumentasi kegiatan, dan hak akses pengurus.</p>
               </div>
 
               {!isDocsOnly && (
-                <form onSubmit={handleSaveProfile} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                  <h2 className="font-bold text-slate-900 flex items-center gap-2">
-                    <Building2 className="w-5 h-5 text-orange-600" />
-                    Identitas Resmi Akademi
-                  </h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-1">Nama Akademi</label>
-                      <input
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        className="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-1">Logo Akademi (Galeri HP / URL)</label>
-                      <div className="flex items-center gap-2">
-                        <label className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl cursor-pointer shrink-0">
-                          <Upload className="w-3.5 h-3.5" />
-                          <span>Pilih Foto</span>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            onChange={handleLogoFileUpload}
-                            className="hidden"
-                          />
-                        </label>
-                        <input
-                          type="text"
-                          value={logoUrl}
-                          onChange={(e) => setLogoUrl(e.target.value)}
-                          placeholder="Atau tempel URL logo..."
-                          className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-1">Kecamatan</label>
-                      <input
-                        type="text"
-                        value={district}
-                        onChange={(e) => setDistrict(e.target.value)}
-                        className="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-600 mb-1">Kota / Kabupaten</label>
-                      <input
-                        type="text"
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
-                        className="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm"
-                      />
-                    </div>
+                <form onSubmit={handleSaveProfile} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                  <h2 className="font-bold text-sm text-slate-900">Identitas Akademi</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <input
+                      type="text"
+                      placeholder="Nama Akademi"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                      required
+                    />
+                    <input
+                      type="text"
+                      placeholder="Kecamatan"
+                      value={district}
+                      onChange={(e) => setDistrict(e.target.value)}
+                      className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Kota / Kabupaten"
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    />
+                    <label className="flex items-center justify-center gap-2 border border-dashed border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 hover:border-orange-500 cursor-pointer">
+                      <ImageIcon className="w-4 h-4 text-orange-600" />
+                      <span>Ganti Logo Klub</span>
+                      <input type="file" accept="image/*" onChange={handleLogoFileUpload} className="hidden" />
+                    </label>
                   </div>
                   <div className="flex justify-end">
-                    <button
-                      type="submit"
-                      className="px-5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-xl text-sm"
-                    >
-                      Simpan Perubahan Profil
+                    <button type="submit" className="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold rounded-xl">
+                      Simpan Profil Akademi
                     </button>
                   </div>
                 </form>
               )}
 
-              <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-                <h2 className="font-bold text-slate-900 flex items-center gap-2">
-                  <ImageIcon className="w-5 h-5 text-orange-600" />
-                  Dokumentasi Kegiatan Akademi
-                </h2>
-
-                <form onSubmit={handleAddDoc} className="grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <h2 className="font-bold text-sm text-slate-900">Galeri Dokumentasi Kegiatan</h2>
+                <form onSubmit={handleAddDoc} className="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
                   <input
                     type="text"
-                    placeholder="Judul kegiatan / prestasi..."
+                    placeholder="Judul Dokumentasi *"
                     value={docTitle}
                     onChange={(e) => setDocTitle(e.target.value)}
                     className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
@@ -1854,46 +1822,26 @@
                     onChange={(e) => setDocDate(e.target.value)}
                     className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
                   />
-                  <div className="flex items-center gap-2">
-                    <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold rounded-xl cursor-pointer">
-                      <Upload className="w-3.5 h-3.5 text-orange-600" />
-                      <span className="truncate">{docImageUrl && docImageUrl.startsWith('data:') ? 'Foto Terpilih ✓' : 'Galeri / Kamera'}</span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={handleDocFileUpload}
-                        className="hidden"
-                      />
-                    </label>
-                  </div>
-                  <button
-                    type="submit"
-                    className="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl px-4 py-2 text-sm"
-                  >
-                    <Plus className="w-4 h-4" />
-                    Simpan Dokumentasi
+                  <label className="flex items-center justify-center gap-2 border border-dashed border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 bg-white hover:border-orange-500 cursor-pointer">
+                    <Upload className="w-4 h-4 text-orange-600" />
+                    <span>{docImageUrl ? 'Foto Siap ✓' : 'Pilih Foto'}</span>
+                    <input type="file" accept="image/*" onChange={handleDocFileUpload} className="hidden" />
+                  </label>
+                  <button type="submit" className="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl px-4 py-2">
+                    + Tambah Foto
                   </button>
                 </form>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {(academy.docs || []).map(docItem => (
-                    <div key={docItem.id} className="rounded-xl border border-slate-200 overflow-hidden bg-white shadow-sm">
-                      <img
-                        src={docItem.imageUrl}
-                        alt={docItem.title}
-                        onError={(e) => { e.target.src = 'https://placehold.co/600x360/1e293b/ffffff?text=Kegiatan+Akademi'; }}
-                        className="w-full h-44 object-cover"
-                      />
-                      <div className="p-3.5 flex items-start justify-between gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {(academy.docs || []).map(d => (
+                    <div key={d.id} className="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+                      <img src={d.imageUrl} alt={d.title} className="w-full h-36 object-cover" />
+                      <div className="p-3 flex items-center justify-between">
                         <div>
-                          <h3 className="font-bold text-sm text-slate-900">{docItem.title}</h3>
-                          <p className="text-xs text-slate-500 mt-0.5">{docItem.date}</p>
+                          <p className="text-xs font-bold text-slate-900">{d.title}</p>
+                          <p className="text-[11px] text-slate-400">{d.date}</p>
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteDoc(docItem.id)}
-                          className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg hover:bg-red-50"
-                        >
+                        <button type="button" onClick={() => handleDeleteDoc(d.id)} className="text-slate-400 hover:text-red-600 p-1">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -1902,17 +1850,16 @@
                 </div>
               </div>
 
-              {!isDocsOnly && perms.canManageRoles?.length > 0 && (
-                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
-                  <h2 className="font-bold text-slate-900 flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-orange-600" />
-                    Manajemen Akun Pengurus & Hak Akses (RBAC)
+              {!isDocsOnly && (perms.canManageRoles || []).length > 0 && (
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                  <h2 className="font-bold text-sm text-slate-900 flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-orange-600" />
+                    Manajemen Akun Pengurus & Hak Akses
                   </h2>
-
-                  <form onSubmit={handleAddUser} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <form onSubmit={handleAddUser} className="grid grid-cols-1 sm:grid-cols-5 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
                     <input
                       type="text"
-                      placeholder="Nama Pengurus"
+                      placeholder="Nama Lengkap *"
                       value={newUserName}
                       onChange={(e) => setNewUserName(e.target.value)}
                       className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
@@ -1920,7 +1867,7 @@
                     />
                     <input
                       type="email"
-                      placeholder="Email Login"
+                      placeholder="Email Login *"
                       value={newUserEmail}
                       onChange={(e) => setNewUserEmail(e.target.value)}
                       className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
@@ -1938,60 +1885,34 @@
                       onChange={(e) => setNewUserRole(e.target.value)}
                       className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
                     >
-                      {perms.canManageRoles.map(r => (
+                      {(perms.canManageRoles || []).map(r => (
                         <option key={r} value={r}>{r}</option>
                       ))}
                     </select>
-                    <button
-                      type="submit"
-                      className="flex items-center justify-center gap-1.5 bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-xl px-4 py-2 text-sm"
-                    >
-                      <UserPlus className="w-4 h-4" />
-                      Tambah Akun
+                    <button type="submit" className="bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold rounded-xl px-4 py-2">
+                      + Tambah Akun
                     </button>
                   </form>
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
+                      <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
                         <tr>
-                          <th className="px-4 py-3">Nama</th>
-                          <th className="px-4 py-3">Email / Kontak</th>
-                          <th className="px-4 py-3">Jabatan / Peran</th>
-                          <th className="px-4 py-3 text-right">Aksi</th>
+                          <th className="px-4 py-2.5">Nama</th>
+                          <th className="px-4 py-2.5">Email / HP</th>
+                          <th className="px-4 py-2.5">Peran</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-200">
-                        {users.map(u => {
-                          const canModify = perms.canManageRoles.includes(u.role) && u.id !== currentUser.id;
-                          return (
-                            <tr key={u.id}>
-                              <td className="px-4 py-3 font-semibold text-slate-900">{u.name}</td>
-                              <td className="px-4 py-3 text-slate-600">{u.email} {u.phone ? `(${u.phone})` : ''}</td>
-                              <td className="px-4 py-3">
-                                <span className="px-2.5 py-1 text-xs font-bold rounded-lg bg-slate-100 text-slate-800">
-                                  {u.role}
-                                </span>
-                              </td>
-                              <td className="px-4 py-3 text-right">
-                                {canModify ? (
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      setUsers(prev => prev.filter(item => item.id !== u.id));
-                                      showToast(`Akun ${u.name} dihapus.`);
-                                    }}
-                                    className="text-red-600 hover:text-red-800 text-xs font-semibold"
-                                  >
-                                    Hapus
-                                  </button>
-                                ) : (
-                                  <span className="text-xs text-slate-400">Terlindungi</span>
-                                )}
-                              </td>
-                            </tr>
-                          );
-                        })}
+                        {users.map(u => (
+                          <tr key={u.id}>
+                            <td className="px-4 py-2.5 font-semibold text-slate-900">{u.name}</td>
+                            <td className="px-4 py-2.5 text-xs text-slate-600">{u.email} {u.phone ? `• ${u.phone}` : ''}</td>
+                            <td className="px-4 py-2.5">
+                              <span className="px-2.5 py-0.5 text-xs font-bold rounded-full bg-orange-100 text-orange-700">{u.role}</span>
+                            </td>
+                          </tr>
+                        ))}
                       </tbody>
                     </table>
                   </div>
@@ -2007,94 +1928,82 @@
         function AthletesView({ athletes, setAthletes, showToast }) {
           const [search, setSearch] = useState('');
           const [filterKU, setFilterKU] = useState('Semua');
-          const [filterGender, setFilterGender] = useState('Semua');
-
           const [name, setName] = useState('');
-          const [dob, setDob] = useState('2013-01-01');
+          const [dob, setDob] = useState('2014-01-01');
           const [gender, setGender] = useState('Putra');
           const [phone, setPhone] = useState('');
           const [parentPhone, setParentPhone] = useState('');
           const [address, setAddress] = useState('');
           const [photoUrl, setPhotoUrl] = useState('');
 
-          const handleAthletePhotoUpload = async (e) => {
+          const handlePhotoUpload = async (e) => {
             const file = e.target.files?.[0];
             if (!file) return;
             try {
-              const compressed = await compressImageFile(file, 300, 0.75);
+              const compressed = await compressImageFile(file, 320, 0.8);
               setPhotoUrl(compressed);
-              showToast('Foto profil atlet berhasil dipilih dari galeri.');
+              showToast('Foto atlet siap disimpan.');
             } catch (_) {
-              showToast('Gagal memproses foto atlet.', 'error');
+              showToast('Gagal memuat foto atlet.', 'error');
             }
           };
 
-          const filteredAthletes = useMemo(() => {
-            return athletes.filter(a => {
-              const ku = calculateKU(a.dob);
-              const matchName = a.name.toLowerCase().includes(search.toLowerCase());
-              const matchKU = filterKU === 'Semua' || ku === filterKU;
-              const matchGender = filterGender === 'Semua' || a.gender === filterGender;
-              return matchName && matchKU && matchGender;
-            });
-          }, [athletes, search, filterKU, filterGender]);
-
           const handleAddAthlete = (e) => {
             e.preventDefault();
-            if (!name || !dob) return;
-            const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
-            const newAthlete = {
+            if (!name.trim()) return;
+            const initials = name.trim().slice(0, 2).toUpperCase();
+            const newAth = {
               id: `ath-${Date.now()}`,
-              name,
+              name: name.trim(),
               dob,
               gender,
-              phone,
-              parentPhone,
-              address,
-              photoUrl: photoUrl || `https://placehold.co/80x80/ea580c/ffffff?text=${initials || 'AT'}`,
+              phone: phone.trim(),
+              parentPhone: parentPhone.trim(),
+              address: address.trim(),
+              photoUrl: photoUrl || `https://placehold.co/80x80/ea580c/ffffff?text=${encodeURIComponent(initials)}`,
               active: true,
               unpaidMonths: 0
             };
-            setAthletes(prev => [newAthlete, ...prev]);
+            setAthletes(prev => [newAth, ...prev]);
             setName('');
             setPhone('');
             setParentPhone('');
             setAddress('');
             setPhotoUrl('');
-            showToast(`Atlet ${newAthlete.name} (${calculateKU(dob)}) berhasil ditambahkan.`);
+            showToast(`Atlet ${newAth.name} berhasil ditambahkan.`);
           };
+
+          const filteredAthletes = useMemo(() => {
+            return athletes.filter(a => {
+              const matchName = a.name.toLowerCase().includes(search.toLowerCase());
+              const matchKU = filterKU === 'Semua' || calculateKU(a.dob) === filterKU;
+              return matchName && matchKU;
+            });
+          }, [athletes, search, filterKU]);
 
           return (
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h1 className="text-2xl font-bold text-slate-900">Manajemen Data Atlet</h1>
-                  <p className="text-sm text-slate-500">Klasifikasi Kelompok Umur (KU) dihitung otomatis berdasarkan tahun lahir.</p>
+                  <h1 className="text-2xl font-bold text-slate-900">Manajemen Atlet</h1>
+                  <p className="text-sm text-slate-500">Data pemain, kelompok umur otomatis, kontak wali, dan status tunggakan SPP.</p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => exportToCSV('data-atlet-akademi.csv', athletes.map(a => ({
-                    Nama: a.name,
-                    TanggalLahir: a.dob,
-                    KelompokUmur: calculateKU(a.dob),
-                    Kategori: a.gender,
-                    NoHPOrangTua: a.parentPhone,
-                    Status: a.active ? 'Aktif' : 'Nonaktif',
-                    TunggakanSPP_Bulan: a.unpaidMonths
-                  })))}
+                  onClick={() => exportToCSV('data-atlet-akademi.csv', athletes)}
                   className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl"
                 >
                   <Download className="w-4 h-4" />
-                  Ekspor CSV
+                  Ekspor Data Atlet (CSV)
                 </button>
               </div>
 
               <form onSubmit={handleAddAthlete} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
                 <h2 className="font-bold text-sm text-slate-900 flex items-center gap-2">
                   <UserPlus className="w-4 h-4 text-orange-600" />
-                  Registrasi Atlet Baru
+                  Pendaftaran Atlet Baru
                 </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <input
                     type="text"
                     placeholder="Nama Lengkap Atlet *"
@@ -2103,18 +2012,13 @@
                     className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
                     required
                   />
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="date"
-                      value={dob}
-                      onChange={(e) => setDob(e.target.value)}
-                      className="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                      required
-                    />
-                    <span className="px-2.5 py-2 bg-orange-100 text-orange-700 font-bold text-xs rounded-xl shrink-0">
-                      {calculateKU(dob)}
-                    </span>
-                  </div>
+                  <input
+                    type="date"
+                    value={dob}
+                    onChange={(e) => setDob(e.target.value)}
+                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    required
+                  />
                   <select
                     value={gender}
                     onChange={(e) => setGender(e.target.value)}
@@ -2125,16 +2029,17 @@
                   </select>
                   <input
                     type="text"
-                    placeholder="No. HP Atlet"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="No. HP Orang Tua / Wali *"
+                    value={parentPhone}
+                    onChange={(e) => setParentPhone(e.target.value)}
                     className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    required
                   />
                   <input
                     type="text"
-                    placeholder="No. HP Orang Tua / Wali"
-                    value={parentPhone}
-                    onChange={(e) => setParentPhone(e.target.value)}
+                    placeholder="No. HP Atlet (Opsional)"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
                     className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
                   />
                   <input
@@ -2144,113 +2049,105 @@
                     onChange={(e) => setAddress(e.target.value)}
                     className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
                   />
-                  <div className="sm:col-span-2 lg:col-span-3 flex items-center justify-between gap-3 pt-1">
-                    <label className="inline-flex items-center gap-2 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl cursor-pointer">
-                      <Upload className="w-4 h-4 text-orange-600" />
-                      <span>{photoUrl ? 'Foto Atlet Terpilih ✓ (Ganti)' : 'Unggah Foto Atlet dari Galeri HP'}</span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={handleAthletePhotoUpload}
-                        className="hidden"
-                      />
-                    </label>
-                    <button
-                      type="submit"
-                      className="px-5 py-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-xl text-sm"
-                    >
-                      Simpan Data Atlet
-                    </button>
-                  </div>
+                  <label className="flex items-center justify-center gap-2 border border-dashed border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-600 hover:border-orange-500 cursor-pointer">
+                    <ImageIcon className="w-4 h-4 text-orange-600" />
+                    <span>{photoUrl ? 'Foto Terpilih ✓' : 'Unggah Foto Atlet'}</span>
+                    <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
+                  </label>
+                  <button
+                    type="submit"
+                    className="bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-xl px-4 py-2 text-sm"
+                  >
+                    + Simpan Atlet
+                  </button>
                 </div>
               </form>
 
-              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
-                <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-                  <input
-                    type="text"
-                    placeholder="Cari nama atlet..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-xl text-sm"
-                  />
+              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <div className="relative flex-1">
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      placeholder="Cari nama atlet..."
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      className="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-xl text-sm"
+                    />
+                  </div>
+                  <select
+                    value={filterKU}
+                    onChange={(e) => setFilterKU(e.target.value)}
+                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                  >
+                    <option value="Semua">Semua Kelompok Umur</option>
+                    {['KU-8', 'KU-10', 'KU-12', 'KU-14', 'KU-16', 'KU-18', 'KU-20+'].map(k => (
+                      <option key={k} value={k}>{k}</option>
+                    ))}
+                  </select>
                 </div>
-                <select
-                  value={filterKU}
-                  onChange={(e) => setFilterKU(e.target.value)}
-                  className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                >
-                  <option value="Semua">Semua KU</option>
-                  {['KU-8', 'KU-10', 'KU-12', 'KU-14', 'KU-16', 'KU-18', 'KU-20+'].map(ku => (
-                    <option key={ku} value={ku}>{ku}</option>
-                  ))}
-                </select>
-                <select
-                  value={filterGender}
-                  onChange={(e) => setFilterGender(e.target.value)}
-                  className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                >
-                  <option value="Semua">Putra & Putri</option>
-                  <option value="Putra">Putra</option>
-                  <option value="Putri">Putri</option>
-                </select>
-              </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
                     <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
                       <tr>
                         <th className="px-4 py-3">Atlet</th>
-                        <th className="px-4 py-3">Kelompok Umur</th>
+                        <th className="px-4 py-3">Kelompok</th>
                         <th className="px-4 py-3">Kontak Wali</th>
-                        <th className="px-4 py-3">Status SPP</th>
-                        <th className="px-4 py-3">Keaktifan</th>
+                        <th className="px-4 py-3">Tunggakan SPP</th>
+                        <th className="px-4 py-3">Status</th>
                         <th className="px-4 py-3 text-right">Aksi</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200">
                       {filteredAthletes.map(a => (
-                        <tr key={a.id} className="hover:bg-slate-50/70">
-                          <td className="px-4 py-3">
-                            <div className="flex items-center gap-3">
-                              <img src={a.photoUrl} alt={a.name} className="w-9 h-9 rounded-full object-cover" />
-                              <div>
-                                <p className="font-bold text-slate-900">{a.name}</p>
-                                <p className="text-xs text-slate-500">Lahir: {a.dob}</p>
-                              </div>
+                        <tr key={a.id}>
+                          <td className="px-4 py-3 flex items-center gap-3">
+                            <img src={a.photoUrl} alt={a.name} className="w-9 h-9 rounded-lg object-cover" />
+                            <div>
+                              <p className="font-bold text-slate-900">{a.name}</p>
+                              <p className="text-xs text-slate-400">{a.dob}</p>
                             </div>
                           </td>
                           <td className="px-4 py-3">
-                            <span className="px-2.5 py-1 text-xs font-bold rounded-lg bg-orange-100 text-orange-700 mr-1.5">
-                              {calculateKU(a.dob)}
+                            <span className="px-2 py-0.5 text-xs font-bold rounded bg-orange-100 text-orange-700">
+                              {calculateKU(a.dob)} {a.gender}
                             </span>
-                            <span className="text-xs font-medium text-slate-600">{a.gender}</span>
                           </td>
-                          <td className="px-4 py-3 text-xs text-slate-600">
-                            <p className="font-medium text-slate-800">{a.parentPhone || '-'}</p>
-                            <p className="truncate max-w-[180px]">{a.address}</p>
-                          </td>
+                          <td className="px-4 py-3 text-xs text-slate-600">{a.parentPhone || '-'}</td>
                           <td className="px-4 py-3">
-                            {a.unpaidMonths > 0 ? (
-                              <span className="px-2.5 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-700">
-                                Tunggakan {a.unpaidMonths} Bln
+                            <div className="flex items-center gap-2">
+                              <span className={`px-2.5 py-0.5 text-xs font-bold rounded-full ${
+                                a.unpaidMonths > 0 ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'
+                              }`}>
+                                {a.unpaidMonths > 0 ? `${a.unpaidMonths} Bulan` : 'Lunas'}
                               </span>
-                            ) : (
-                              <span className="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-700">
-                                Lunas
-                              </span>
-                            )}
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setAthletes(prev =>
+                                    prev.map(item =>
+                                      item.id === a.id ? { ...item, unpaidMonths: (Number(item.unpaidMonths) || 0) + 1 } : item
+                                    )
+                                  );
+                                  showToast(`Tagihan 1 bulan ditambahkan untuk ${a.name}.`);
+                                }}
+                                className="text-[11px] font-semibold text-orange-600 hover:underline"
+                              >
+                                +1 Bln
+                              </button>
+                            </div>
                           </td>
                           <td className="px-4 py-3">
                             <button
                               type="button"
                               onClick={() => {
-                                setAthletes(prev => prev.map(item => item.id === a.id ? { ...item, active: !item.active } : item));
+                                setAthletes(prev =>
+                                  prev.map(item => (item.id === a.id ? { ...item, active: !item.active } : item))
+                                );
                               }}
-                              className={`px-2.5 py-1 text-xs font-semibold rounded-lg ${
-                                a.active ? 'bg-blue-100 text-blue-700' : 'bg-slate-200 text-slate-600'
+                              className={`px-2.5 py-1 text-xs font-semibold rounded-full ${
+                                a.active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'
                               }`}
                             >
                               {a.active ? 'Aktif' : 'Nonaktif'}
@@ -2261,7 +2158,7 @@
                               type="button"
                               onClick={() => {
                                 setAthletes(prev => prev.filter(item => item.id !== a.id));
-                                showToast(`Data atlet ${a.name} dihapus.`);
+                                showToast(`Atlet ${a.name} dihapus.`);
                               }}
                               className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg"
                             >
@@ -2279,7 +2176,7 @@
         }
 
         // ============================================================================
-        // 5. PELATIH & MITRA PENGURUS
+        // 5. MANAJEMEN PELATIH & MITRA PENGURUS
         // ============================================================================
         function CoachesPartnersView({
           coaches,
@@ -2292,25 +2189,33 @@
           showToast
         }) {
           const perms = ROLE_PERMISSIONS[currentUser.role] || {};
+
           const [coachName, setCoachName] = useState('');
-          const [license, setLicense] = useState('Lisensi C');
+          const [license, setLicense] = useState('Lisensi B');
           const [feePerSession, setFeePerSession] = useState('200000');
           const [coachPhone, setCoachPhone] = useState('');
 
+          const [editingCoachId, setEditingCoachId] = useState(null);
+          const [editingCoachFee, setEditingCoachFee] = useState('');
+
           const [partnerName, setPartnerName] = useState('');
-          const [partnerRole, setPartnerRole] = useState('Staf Operasional');
-          const [monthlySalary, setMonthlySalary] = useState('1000000');
+          const [partnerRole, setPartnerRole] = useState('Bendahara');
+          const [monthlySalary, setMonthlySalary] = useState('1200000');
+
+          const [editingPartnerId, setEditingPartnerId] = useState(null);
+          const [editingPartnerSalary, setEditingPartnerSalary] = useState('');
 
           const handleAddCoach = (e) => {
             e.preventDefault();
-            if (!coachName) return;
+            if (!coachName.trim()) return;
+            const initials = coachName.trim().slice(0, 2).toUpperCase();
             const newCoach = {
               id: `c-${Date.now()}`,
-              name: coachName,
+              name: coachName.trim(),
               license,
               feePerSession: Number(feePerSession) || 0,
-              phone: coachPhone,
-              photoUrl: `https://placehold.co/80x80/1e293b/ffffff?text=${coachName.slice(0, 2).toUpperCase()}`,
+              phone: coachPhone.trim(),
+              photoUrl: `https://placehold.co/80x80/ea580c/ffffff?text=${encodeURIComponent(initials)}`,
               pin: '123456'
             };
             setCoaches(prev => [...prev, newCoach]);
@@ -2319,233 +2224,259 @@
             showToast(`Pelatih ${newCoach.name} berhasil ditambahkan.`);
           };
 
+          const handleSaveCoachFee = (coachId) => {
+            const parsedFee = Math.max(0, Number(editingCoachFee) || 0);
+            setCoaches(prev =>
+              prev.map(c => (c.id === coachId ? { ...c, feePerSession: parsedFee } : c))
+            );
+            setEditingCoachId(null);
+            setEditingCoachFee('');
+            showToast('Tarif honor pelatih berhasil diperbarui.');
+          };
+
           const handleDeleteCoach = (coach) => {
             if (perms.canAddCoachOnly) {
               setAccountChangeRequests(prev => [
                 ...prev,
                 {
                   id: `req-${Date.now()}`,
-                  targetType: 'Coach',
                   targetId: coach.id,
                   targetName: coach.name,
-                  requestedBy: currentUser.name,
-                  reason: 'Pengajuan penghapusan pelatih oleh Sekretaris'
+                  reason: 'Pengajuan penghapusan data pelatih',
+                  requestedBy: `${currentUser.name} (${currentUser.role})`
                 }
               ]);
-              showToast('Pengajuan penghapusan dikirim untuk persetujuan Ketua / Admin Utama.');
-              return;
+              showToast(`Pengajuan hapus ${coach.name} dikirim untuk persetujuan Ketua/Admin.`);
+            } else {
+              setCoaches(prev => prev.filter(c => c.id !== coach.id));
+              showToast(`Pelatih ${coach.name} dihapus.`);
             }
-            setCoaches(prev => prev.filter(c => c.id !== coach.id));
-            showToast(`Data pelatih ${coach.name} dihapus.`);
           };
 
           const handleAddPartner = (e) => {
             e.preventDefault();
-            if (!partnerName) return;
+            if (!partnerName.trim()) return;
             const newPartner = {
               id: `p-${Date.now()}`,
-              name: partnerName,
-              role: partnerRole,
+              name: partnerName.trim(),
+              role: partnerRole.trim() || 'Pengurus',
               monthlySalary: Number(monthlySalary) || 0,
               phone: '',
               pin: '123456'
             };
             setPartners(prev => [...prev, newPartner]);
             setPartnerName('');
-            showToast(`Mitra pengurus ${newPartner.name} ditambahkan.`);
+            showToast(`Mitra pengurus ${newPartner.name} berhasil ditambahkan.`);
+          };
+
+          const handleSavePartnerSalary = (partnerId) => {
+            const parsedSalary = Math.max(0, Number(editingPartnerSalary) || 0);
+            setPartners(prev =>
+              prev.map(p => (p.id === partnerId ? { ...p, monthlySalary: parsedSalary } : p))
+            );
+            setEditingPartnerId(null);
+            setEditingPartnerSalary('');
+            showToast('Honor bulanan mitra berhasil diperbarui.');
           };
 
           return (
             <div className="space-y-6">
               <div>
-                <h1 className="text-2xl font-bold text-slate-900">Pelatih & Mitra Pengurus</h1>
-                <p className="text-sm text-slate-500">Pengaturan honorarium per sesi latihan pelatih dan tunjangan bulanan pengurus.</p>
+                <h1 className="text-2xl font-bold text-slate-900">Manajemen Pelatih & Mitra Pengurus</h1>
+                <p className="text-sm text-slate-500">Kelola data pelatih, lisensi, tarif honor sesi, dan struktur mitra pengurus.</p>
               </div>
 
-              {perms.canApproveAccount && accountChangeRequests.length > 0 && (
-                <div className="bg-amber-50 border border-amber-200 p-4 rounded-2xl space-y-3">
-                  <h2 className="font-bold text-amber-900 text-sm flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 text-amber-600" />
-                    Persetujuan Penghapusan Data ({accountChangeRequests.length})
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                  <h2 className="font-bold text-sm text-slate-900 flex items-center gap-2">
+                    <Award className="w-4 h-4 text-orange-600" />
+                    Tambah Pelatih Baru
                   </h2>
-                  {accountChangeRequests.map(req => (
-                    <div key={req.id} className="bg-white p-3 rounded-xl border border-amber-200 flex items-center justify-between gap-3">
-                      <div>
-                        <p className="text-sm font-bold text-slate-900">Hapus {req.targetName}</p>
-                        <p className="text-xs text-slate-500">Diajukan oleh: {req.requestedBy}</p>
-                      </div>
-                      <div className="flex gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setCoaches(prev => prev.filter(c => c.id !== req.targetId));
-                            setAccountChangeRequests(prev => prev.filter(r => r.id !== req.id));
-                            showToast('Pengajuan disetujui & data dihapus.');
-                          }}
-                          className="px-3 py-1.5 bg-red-600 text-white text-xs font-semibold rounded-lg"
-                        >
-                          Setujui Hapus
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setAccountChangeRequests(prev => prev.filter(r => r.id !== req.id));
-                            showToast('Pengajuan ditolak.');
-                          }}
-                          className="px-3 py-1.5 bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg"
-                        >
-                          Tolak
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+                  <form onSubmit={handleAddCoach} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input
+                      type="text"
+                      placeholder="Nama Pelatih *"
+                      value={coachName}
+                      onChange={(e) => setCoachName(e.target.value)}
+                      className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                      required
+                    />
+                    <select
+                      value={license}
+                      onChange={(e) => setLicense(e.target.value)}
+                      className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
+                    >
+                      <option value="Lisensi A">Lisensi A</option>
+                      <option value="Lisensi B">Lisensi B</option>
+                      <option value="Lisensi C">Lisensi C</option>
+                      <option value="Tanpa Lisensi">Tanpa Lisensi</option>
+                    </select>
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="Honor per Sesi (Rp)"
+                      value={feePerSession}
+                      onChange={(e) => setFeePerSession(e.target.value)}
+                      className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    />
+                    <input
+                      type="text"
+                      placeholder="No. HP Pelatih"
+                      value={coachPhone}
+                      onChange={(e) => setCoachPhone(e.target.value)}
+                      className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    />
+                    <button
+                      type="submit"
+                      className="sm:col-span-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-xl px-4 py-2 text-sm"
+                    >
+                      + Simpan Pelatih
+                    </button>
+                  </form>
 
-              <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                <h2 className="font-bold text-slate-900 flex items-center gap-2">
-                  <Award className="w-5 h-5 text-orange-600" />
-                  Daftar Pelatih Akademi
-                </h2>
-                <form onSubmit={handleAddCoach} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                  <input
-                    type="text"
-                    placeholder="Nama Pelatih"
-                    value={coachName}
-                    onChange={(e) => setCoachName(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
-                    required
-                  />
-                  <select
-                    value={license}
-                    onChange={(e) => setLicense(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
-                  >
-                    <option value="Lisensi A">Lisensi A</option>
-                    <option value="Lisensi B">Lisensi B</option>
-                    <option value="Lisensi C">Lisensi C</option>
-                    <option value="Non-Lisensi">Non-Lisensi / Asisten</option>
-                  </select>
-                  <input
-                    type="number"
-                    placeholder="Honor / Sesi (Rp)"
-                    value={feePerSession}
-                    onChange={(e) => setFeePerSession(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
-                    required
-                  />
-                  <input
-                    type="text"
-                    placeholder="No. HP Pelatih"
-                    value={coachPhone}
-                    onChange={(e) => setCoachPhone(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
-                  />
-                  <button
-                    type="submit"
-                    className="bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-xl px-4 py-2 text-sm"
-                  >
-                    Tambah Pelatih
-                  </button>
-                </form>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {coaches.map(c => (
-                    <div key={c.id} className="p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <img src={c.photoUrl} alt={c.name} className="w-12 h-12 rounded-xl object-cover" />
-                        <div>
-                          <h3 className="font-bold text-sm text-slate-900">{c.name}</h3>
-                          <span className="inline-block px-2 py-0.5 text-[11px] font-semibold bg-orange-100 text-orange-700 rounded mt-0.5">
-                            {c.license}
-                          </span>
-                          <p className="text-xs font-semibold text-emerald-700 mt-1">
-                            {formatRupiah(c.feePerSession)} / sesi
-                          </p>
+                  <div className="divide-y divide-slate-200 pt-2">
+                    {coaches.map(c => (
+                      <div key={c.id} className="py-3 flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <img src={c.photoUrl} alt={c.name} className="w-9 h-9 rounded-lg object-cover shrink-0" />
+                          <div className="min-w-0">
+                            <p className="font-bold text-sm text-slate-900 truncate">{c.name}</p>
+                            <p className="text-xs text-slate-500">
+                              {c.license} &bull; {formatRupiah(c.feePerSession)}/sesi {c.phone ? `• ${c.phone}` : ''}
+                            </p>
+                          </div>
                         </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteCoach(c)}
-                        className="p-2 text-slate-400 hover:text-red-600 rounded-lg"
-                        title={perms.canAddCoachOnly ? 'Ajukan Hapus' : 'Hapus Pelatih'}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                <h2 className="font-bold text-slate-900">Mitra & Manajemen Pengurus</h2>
-                <form onSubmit={handleAddPartner} className="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                  <input
-                    type="text"
-                    placeholder="Nama Pengurus"
-                    value={partnerName}
-                    onChange={(e) => setPartnerName(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
-                    required
-                  />
-                  <input
-                    type="text"
-                    placeholder="Jabatan"
-                    value={partnerRole}
-                    onChange={(e) => setPartnerRole(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
-                    required
-                  />
-                  <input
-                    type="number"
-                    placeholder="Honor Bulanan (Rp)"
-                    value={monthlySalary}
-                    onChange={(e) => setMonthlySalary(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
-                    required
-                  />
-                  <button
-                    type="submit"
-                    className="bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl px-4 py-2 text-sm"
-                  >
-                    Tambah Mitra
-                  </button>
-                </form>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
-                      <tr>
-                        <th className="px-4 py-3">Nama</th>
-                        <th className="px-4 py-3">Jabatan</th>
-                        <th className="px-4 py-3">Honor Bulanan</th>
-                        <th className="px-4 py-3 text-right">Aksi</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200">
-                      {partners.map(p => (
-                        <tr key={p.id}>
-                          <td className="px-4 py-3 font-semibold text-slate-900">{p.name}</td>
-                          <td className="px-4 py-3 text-slate-600">{p.role}</td>
-                          <td className="px-4 py-3 font-semibold text-emerald-700">{formatRupiah(p.monthlySalary)}</td>
-                          <td className="px-4 py-3 text-right">
-                            {!perms.canAddCoachOnly && (
+                        <div className="flex items-center gap-2 shrink-0">
+                          {editingCoachId === c.id ? (
+                            <div className="flex items-center gap-1">
+                              <input
+                                type="number"
+                                min="0"
+                                value={editingCoachFee}
+                                onChange={(e) => setEditingCoachFee(e.target.value)}
+                                className="w-24 border border-slate-300 rounded-lg px-2 py-1 text-xs"
+                              />
                               <button
                                 type="button"
-                                onClick={() => {
-                                  setPartners(prev => prev.filter(item => item.id !== p.id));
-                                  showToast(`Mitra ${p.name} dihapus.`);
-                                }}
-                                className="text-red-600 hover:underline text-xs font-semibold"
+                                onClick={() => handleSaveCoachFee(c.id)}
+                                className="px-2 py-1 bg-emerald-600 text-white text-xs font-semibold rounded-lg"
                               >
-                                Hapus
+                                Simpan
                               </button>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingCoachId(c.id);
+                                setEditingCoachFee(String(c.feePerSession || 0));
+                              }}
+                              className="text-xs font-semibold text-orange-600 hover:underline"
+                            >
+                              Ubah Honor
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteCoach(c)}
+                            className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                  <h2 className="font-bold text-sm text-slate-900 flex items-center gap-2">
+                    <Users className="w-4 h-4 text-orange-600" />
+                    Mitra Pengurus & Honor Bulanan
+                  </h2>
+                  <form onSubmit={handleAddPartner} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input
+                      type="text"
+                      placeholder="Nama Pengurus *"
+                      value={partnerName}
+                      onChange={(e) => setPartnerName(e.target.value)}
+                      className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                      required
+                    />
+                    <input
+                      type="text"
+                      placeholder="Jabatan (mis. Bendahara)"
+                      value={partnerRole}
+                      onChange={(e) => setPartnerRole(e.target.value)}
+                      className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    />
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="Honor / Bulan (Rp)"
+                      value={monthlySalary}
+                      onChange={(e) => setMonthlySalary(e.target.value)}
+                      className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    />
+                    <button
+                      type="submit"
+                      className="sm:col-span-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl px-4 py-2 text-sm"
+                    >
+                      + Tambah Mitra Pengurus
+                    </button>
+                  </form>
+
+                  <div className="divide-y divide-slate-200 pt-2">
+                    {partners.map(p => (
+                      <div key={p.id} className="py-3 flex items-center justify-between gap-3">
+                        <div>
+                          <p className="font-bold text-sm text-slate-900">{p.name}</p>
+                          <p className="text-xs text-slate-500">{p.role} &bull; {formatRupiah(p.monthlySalary)}/bln</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {editingPartnerId === p.id ? (
+                            <div className="flex items-center gap-1">
+                              <input
+                                type="number"
+                                min="0"
+                                value={editingPartnerSalary}
+                                onChange={(e) => setEditingPartnerSalary(e.target.value)}
+                                className="w-28 border border-slate-300 rounded-lg px-2 py-1 text-xs"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => handleSavePartnerSalary(p.id)}
+                                className="px-2 py-1 bg-emerald-600 text-white text-xs font-semibold rounded-lg"
+                              >
+                                Simpan
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingPartnerId(p.id);
+                                setEditingPartnerSalary(String(p.monthlySalary || 0));
+                              }}
+                              className="text-xs font-semibold text-orange-600 hover:underline"
+                            >
+                              Ubah Honor
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setPartners(prev => prev.filter(item => item.id !== p.id));
+                              showToast(`Mitra ${p.name} dihapus.`);
+                            }}
+                            className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -2553,7 +2484,7 @@
         }
 
         // ============================================================================
-        // 6. MANAJEMEN KEUANGAN
+        // 6. MANAJEMEN KEUANGAN & KAS
         // ============================================================================
         function FinanceView({
           transactions,
@@ -2569,452 +2500,127 @@
           setPermanentDeletionLogs,
           showToast
         }) {
+          const canDirectDelete = ['Admin Utama', 'Ketua', 'Wakil'].includes(currentUser.role);
           const [txType, setTxType] = useState('Pemasukan');
           const [category, setCategory] = useState('SPP');
           const [selectedAthleteId, setSelectedAthleteId] = useState(athletes[0]?.id || '');
-          const [sppMonthsPaid, setSppMonthsPaid] = useState(1);
+          const [sppMonthsPaid, setSppMonthsPaid] = useState('1');
           const [description, setDescription] = useState('');
           const [amount, setAmount] = useState('450000');
-          const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
           const [status, setStatus] = useState('Lunas');
 
-          const canDirectDelete = ['Admin Utama', 'Ketua'].includes(currentUser.role);
+          const summary = useMemo(() => {
+            let income = 0;
+            let expense = 0;
+            transactions.forEach(tx => {
+              if (tx.status === 'Lunas') {
+                if (tx.type === 'Pemasukan') income += Number(tx.amount) || 0;
+                if (tx.type === 'Pengeluaran') expense += Number(tx.amount) || 0;
+              }
+            });
+            return { income, expense, balance: income - expense };
+          }, [transactions]);
 
-          const coachPayrollSummary = useMemo(() => {
-            return coaches.map(coach => {
-              const sessionCount = trainings.filter(tr =>
-                (tr.coachIds || []).includes(coach.id) && !(tr.absentCoachIds || []).includes(coach.id)
-              ).length;
+          const coachSessionHonor = useMemo(() => {
+            return coaches.map(c => {
+              const sessionCount = trainings.filter(tr => (tr.coachIds || []).includes(c.id)).length;
               return {
-                ...coach,
+                ...c,
                 sessionCount,
-                totalHonor: sessionCount * (Number(coach.feePerSession) || 0)
+                totalHonor: sessionCount * (Number(c.feePerSession) || 0)
               };
             });
           }, [coaches, trainings]);
 
           const handleAddTransaction = (e) => {
             e.preventDefault();
-            const athleteObj = athletes.find(a => a.id === selectedAthleteId);
-            const targetName = category === 'SPP' && athleteObj ? athleteObj.name : '-';
+            const parsedAmount = Number(amount) || 0;
+            if (parsedAmount <= 0) {
+              showToast('Nominal transaksi harus lebih dari 0.', 'error');
+              return;
+            }
+
+            let targetName = '-';
+            let monthsPaid = 0;
+            if (txType === 'Pemasukan' && category === 'SPP') {
+              const ath = athletes.find(a => a.id === selectedAthleteId);
+              targetName = ath ? ath.name : 'Atlet';
+              monthsPaid = Math.max(1, Number(sppMonthsPaid) || 1);
+              if (ath && status === 'Lunas') {
+                setAthletes(prev =>
+                  prev.map(item =>
+                    item.id === ath.id
+                      ? { ...item, unpaidMonths: Math.max(0, (Number(item.unpaidMonths) || 0) - monthsPaid) }
+                      : item
+                  )
+                );
+              }
+            }
+
+            const finalDesc =
+              description.trim() ||
+              (txType === 'Pemasukan' && category === 'SPP'
+                ? `Pembayaran SPP ${monthsPaid} bulan (${targetName})`
+                : 'Transaksi Akademi');
+
             const newTx = {
               id: `tx-${Date.now()}`,
               type: txType,
               category,
               targetName,
-              sppMonthsPaid: category === 'SPP' ? Number(sppMonthsPaid) || 1 : 0,
-              description: description || (category === 'SPP' ? `Pembayaran SPP (${sppMonthsPaid} Bulan)` : category),
-              amount: Number(amount) || 0,
-              date,
+              sppMonthsPaid: monthsPaid,
+              description: finalDesc,
+              amount: parsedAmount,
+              date: new Date().toISOString().slice(0, 10),
               status
             };
 
             setTransactions(prev => [newTx, ...prev]);
-
-            if (category === 'SPP' && athleteObj && status === 'Lunas') {
-              setAthletes(prev =>
-                prev.map(a =>
-                  a.id === athleteObj.id
-                    ? { ...a, unpaidMonths: Math.max(0, (Number(a.unpaidMonths) || 0) - Number(sppMonthsPaid)) }
-                    : a
-                )
-              );
-            }
-
             setDescription('');
             showToast('Transaksi keuangan berhasil dicatat.');
           };
 
           const handleDeleteTransaction = (tx) => {
+            const txSummary = `${tx.type} • ${tx.category} — ${tx.description} (${formatRupiah(tx.amount)})`;
             if (canDirectDelete) {
               setTransactions(prev => prev.filter(item => item.id !== tx.id));
               setPermanentDeletionLogs(prev => [
                 {
                   id: `log-${Date.now()}`,
-                  txDescription: `${tx.category} - ${tx.description} (${formatRupiah(tx.amount)})`,
+                  txDescription: txSummary,
                   deletedBy: `${currentUser.name} (${currentUser.role})`,
                   deletedAt: new Date().toLocaleString('id-ID')
                 },
                 ...prev
               ]);
-              showToast('Transaksi dihapus & dicatat pada log audit permanen.');
+              showToast('Transaksi dihapus dan dicatat ke log audit permanen.');
             } else {
               setDeleteTxRequests(prev => [
                 ...prev,
                 {
                   id: `delreq-${Date.now()}`,
                   txId: tx.id,
-                  txSummary: `${tx.category}: ${tx.description} (${formatRupiah(tx.amount)})`,
+                  txSummary,
                   requestedBy: `${currentUser.name} (${currentUser.role})`
                 }
               ]);
-              showToast('Permintaan hapus transaksi dikirim ke Ketua / Admin Utama.');
+              showToast('Permintaan hapus transaksi dikirim ke Ketua/Wakil/Admin.');
             }
           };
 
           return (
             <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h1 className="text-2xl font-bold text-slate-900">Manajemen Keuangan & Kas</h1>
-                  <p className="text-sm text-slate-500">Pencatatan SPP atlet, kas operasional, dan kalkulasi honor sesi pelatih.</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => exportToCSV('laporan-keuangan-akademi.csv', transactions)}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl"
-                >
-                  <Download className="w-4 h-4" />
-                  Unduh Laporan Kas (CSV)
-                </button>
-              </div>
-
-              {canDirectDelete && deleteTxRequests.length > 0 && (
-                <div className="bg-amber-50 border border-amber-200 p-4 rounded-2xl space-y-2">
-                  <h2 className="font-bold text-amber-900 text-sm">Permintaan Penghapusan Transaksi ({deleteTxRequests.length})</h2>
-                  {deleteTxRequests.map(req => (
-                    <div key={req.id} className="bg-white p-3 rounded-xl border border-amber-200 flex items-center justify-between gap-3">
-                      <div>
-                        <p className="text-sm font-bold text-slate-900">{req.txSummary}</p>
-                        <p className="text-xs text-slate-500">Pemohon: {req.requestedBy}</p>
-                      </div>
-                      <div className="flex gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setTransactions(prev => prev.filter(t => t.id !== req.txId));
-                            setPermanentDeletionLogs(prev => [
-                              {
-                                id: `log-${Date.now()}`,
-                                txDescription: req.txSummary,
-                                deletedBy: `${currentUser.name} (Menyetujui ${req.requestedBy})`,
-                                deletedAt: new Date().toLocaleString('id-ID')
-                              },
-                              ...prev
-                            ]);
-                            setDeleteTxRequests(prev => prev.filter(r => r.id !== req.id));
-                            showToast('Transaksi disetujui untuk dihapus.');
-                          }}
-                          className="px-3 py-1.5 bg-red-600 text-white text-xs font-semibold rounded-lg"
-                        >
-                          Setujui Hapus
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeleteTxRequests(prev => prev.filter(r => r.id !== req.id))}
-                          className="px-3 py-1.5 bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg"
-                        >
-                          Tolak
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <form onSubmit={handleAddTransaction} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                <h2 className="font-bold text-sm text-slate-900">Catat Transaksi Baru</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <select
-                    value={txType}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setTxType(val);
-                      setCategory(val === 'Pemasukan' ? 'SPP' : 'Honor Pelatih');
-                    }}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                  >
-                    <option value="Pemasukan">Pemasukan (+)</option>
-                    <option value="Pengeluaran">Pengeluaran (-)</option>
-                  </select>
-
-                  <select
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                  >
-                    {txType === 'Pemasukan' ? (
-                      <>
-                        <option value="SPP">Pembayaran SPP Atlet</option>
-                        <option value="Pendaftaran">Biaya Pendaftaran</option>
-                        <option value="Donasi">Sponsor / Donasi</option>
-                        <option value="Lainnya">Pemasukan Lainnya</option>
-                      </>
-                    ) : (
-                      <>
-                        <option value="Honor Pelatih">Honor Pelatih</option>
-                        <option value="Sewa">Sewa Lapangan / GOR</option>
-                        <option value="Perlengkapan">Pembelian Perlengkapan</option>
-                        <option value="Turnamen">Registrasi Turnamen</option>
-                      </>
-                    )}
-                  </select>
-
-                  {txType === 'Pemasukan' && category === 'SPP' ? (
-                    <select
-                      value={selectedAthleteId}
-                      onChange={(e) => setSelectedAthleteId(e.target.value)}
-                      className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                    >
-                      {athletes.map(a => (
-                        <option key={a.id} value={a.id}>
-                          {a.name} (Tunggakan: {a.unpaidMonths} bln)
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    <input
-                      type="text"
-                      placeholder="Keterangan transaksi..."
-                      value={description}
-                      onChange={(e) => setDescription(e.target.value)}
-                      className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                      required
-                    />
-                  )}
-
-                  <input
-                    type="number"
-                    placeholder="Nominal (Rp)"
-                    value={amount}
-                    onChange={(e) => setAmount(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                    required
-                  />
-
-                  {txType === 'Pemasukan' && category === 'SPP' && (
-                    <>
-                      <input
-                        type="number"
-                        min="1"
-                        max="12"
-                        placeholder="Jumlah Bulan"
-                        value={sppMonthsPaid}
-                        onChange={(e) => setSppMonthsPaid(e.target.value)}
-                        className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                      />
-                      <input
-                        type="text"
-                        placeholder="Catatan tambahan (opsional)"
-                        value={description}
-                        onChange={(e) => setDescription(e.target.value)}
-                        className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                      />
-                    </>
-                  )}
-
-                  <input
-                    type="date"
-                    value={date}
-                    onChange={(e) => setDate(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                  />
-
-                  <select
-                    value={status}
-                    onChange={(e) => setStatus(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                  >
-                    <option value="Lunas">Lunas</option>
-                    <option value="Belum Lunas">Belum Lunas (Pending)</option>
-                  </select>
-                </div>
-                <div className="flex justify-end">
-                  <button
-                    type="submit"
-                    className="px-5 py-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-xl text-sm"
-                  >
-                    Simpan Transaksi
-                  </button>
-                </div>
-              </form>
-
-              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                <h2 className="font-bold text-slate-900 text-sm mb-3">Kalkulasi Honor Pelatih Berdasarkan Kehadiran Sesi</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {coachPayrollSummary.map(cp => (
-                    <div key={cp.id} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                      <div>
-                        <p className="font-bold text-sm text-slate-900">{cp.name}</p>
-                        <p className="text-xs text-slate-500">{cp.sessionCount} sesi &times; {formatRupiah(cp.feePerSession)}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-bold text-sm text-orange-600">{formatRupiah(cp.totalHonor)}</p>
-                        {cp.totalHonor > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setTransactions(prev => [
-                                {
-                                  id: `tx-${Date.now()}`,
-                                  type: 'Pengeluaran',
-                                  category: 'Honor Pelatih',
-                                  targetName: cp.name,
-                                  sppMonthsPaid: 0,
-                                  description: `Pencairan Honor ${cp.name} (${cp.sessionCount} sesi)`,
-                                  amount: cp.totalHonor,
-                                  date: new Date().toISOString().slice(0, 10),
-                                  status: 'Lunas'
-                                },
-                                ...prev
-                              ]);
-                              showToast(`Honor ${cp.name} dicatat sebagai pengeluaran lunas.`);
-                            }}
-                            className="text-[11px] font-semibold text-emerald-700 hover:underline mt-0.5"
-                          >
-                            Catat Bayar
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
-                      <tr>
-                        <th className="px-4 py-3">Tanggal</th>
-                        <th className="px-4 py-3">Kategori & Keterangan</th>
-                        <th className="px-4 py-3">Nominal</th>
-                        <th className="px-4 py-3">Status</th>
-                        <th className="px-4 py-3 text-right">Aksi</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200">
-                      {transactions.map(tx => (
-                        <tr key={tx.id}>
-                          <td className="px-4 py-3 text-xs text-slate-500">{tx.date}</td>
-                          <td className="px-4 py-3">
-                            <span className="font-bold text-slate-900">{tx.category}</span>
-                            {tx.targetName && tx.targetName !== '-' && (
-                              <span className="text-xs font-semibold text-orange-600 ml-1.5">({tx.targetName})</span>
-                            )}
-                            <p className="text-xs text-slate-500">{tx.description}</p>
-                          </td>
-                          <td className={`px-4 py-3 font-bold ${tx.type === 'Pemasukan' ? 'text-emerald-600' : 'text-red-600'}`}>
-                            {tx.type === 'Pemasukan' ? '+' : '-'} {formatRupiah(tx.amount)}
-                          </td>
-                          <td className="px-4 py-3">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setTransactions(prev =>
-                                  prev.map(item =>
-                                    item.id === tx.id
-                                      ? { ...item, status: item.status === 'Lunas' ? 'Belum Lunas' : 'Lunas' }
-                                      : item
-                                  )
-                                );
-                              }}
-                              className={`px-2.5 py-1 text-xs font-semibold rounded-full ${
-                                tx.status === 'Lunas' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
-                              }`}
-                            >
-                              {tx.status}
-                            </button>
-                          </td>
-                          <td className="px-4 py-3 text-right">
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteTransaction(tx)}
-                              className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              {permanentDeletionLogs.length > 0 && (
-                <div className="bg-slate-900 text-slate-300 p-5 rounded-2xl space-y-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-orange-400 flex items-center gap-2">
-                    <History className="w-4 h-4" />
-                    Log Audit Penghapusan Transaksi (Tidak Dapat Diubah)
-                  </h3>
-                  <div className="space-y-1.5 text-xs">
-                    {permanentDeletionLogs.map(log => (
-                      <div key={log.id} className="flex flex-col sm:flex-row sm:justify-between border-b border-slate-800 pb-1.5">
-                        <span>{log.txDescription}</span>
-                        <span className="text-slate-400">Dihapus oleh {log.deletedBy} pada {log.deletedAt}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          );
-        }
-
-        // ============================================================================
-        // 7. JADWAL LATIHAN & ABSENSI ATLET
-        // ============================================================================
-        function TrainingsView({ trainings, setTrainings, athletes, coaches, locations, showToast }) {
-          const [title, setTitle] = useState('');
-          const [type, setType] = useState('Latihan Rutin');
-          const [groupLabel, setGroupLabel] = useState('KU-12 Putra');
-          const [selectedCoachId, setSelectedCoachId] = useState(coaches[0]?.id || '');
-          const [location, setLocation] = useState(locations[0] || 'GOR Bulungan Lapangan A');
-          const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
-          const [startTime, setStartTime] = useState('16:00');
-          const [endTime, setEndTime] = useState('18:00');
-          const [activeAttendanceId, setActiveAttendanceId] = useState(null);
-
-          const handleAddTraining = (e) => {
-            e.preventDefault();
-            if (!title) return;
-            const newTraining = {
-              id: `tr-${Date.now()}`,
-              title,
-              type,
-              groups: [groupLabel],
-              coachIds: selectedCoachId ? [selectedCoachId] : [],
-              absentCoachIds: [],
-              substituteCoaches: {},
-              location,
-              date,
-              startTime,
-              endTime,
-              notes: '',
-              attendance: {}
-            };
-            setTrainings(prev => [newTraining, ...prev]);
-            setTitle('');
-            showToast('Jadwal sesi latihan berhasil dibuat.');
-          };
-
-          const toggleAttendance = (trainingId, athleteId) => {
-            setTrainings(prev =>
-              prev.map(tr => {
-                if (tr.id !== trainingId) return tr;
-                const currentVal = Boolean(tr.attendance?.[athleteId]);
-                return {
-                  ...tr,
-                  attendance: { ...(tr.attendance || {}), [athleteId]: !currentVal }
-                };
-              })
-            );
-          };
-
-          return (
-            <div className="space-y-6">
               <div>
-                <h1 className="text-2xl font-bold text-slate-900">Jadwal Latihan & Absensi</h1>
-                <p className="text-sm text-slate-500">Atur sesi latihan mingguan, penugasan pelatih, serta presensi kehadiran atlet.</p>
+                <h1 className="text-2xl font-bold text-slate-900">Jadwal Latihan & Absensi Atlet</h1>
+                <p className="text-sm text-slate-500">Atur jadwal sesi latihan dan catat kehadiran atlet per sesi.</p>
               </div>
 
-              <form onSubmit={handleAddTraining} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                <h2 className="font-bold text-sm text-slate-900">Buat Jadwal Latihan Baru</h2>
+              <form onSubmit={handleCreateTraining} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <h2 className="font-bold text-sm text-slate-900">Buat Jadwal Sesi Baru</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <input
                     type="text"
-                    placeholder="Materi / Judul Sesi *"
+                    placeholder="Materi / Judul Latihan *"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
@@ -3026,12 +2632,12 @@
                     className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
                   >
                     <option value="Latihan Rutin">Latihan Rutin</option>
-                    <option value="Sparing">Sparing / Uji Coba</option>
-                    <option value="Physical Conditioning">Physical Conditioning</option>
+                    <option value="Sparing">Sparing</option>
+                    <option value="Fisik & Conditioning">Fisik & Conditioning</option>
                   </select>
                   <input
                     type="text"
-                    placeholder="Kelompok Umur (mis. KU-14 Putra)"
+                    placeholder="Kelompok Latihan (mis. KU-12 Putra)"
                     value={groupLabel}
                     onChange={(e) => setGroupLabel(e.target.value)}
                     className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
@@ -3063,105 +2669,76 @@
                       type="time"
                       value={startTime}
                       onChange={(e) => setStartTime(e.target.value)}
-                      className="flex-1 border border-slate-300 rounded-xl px-2.5 py-2 text-sm"
+                      className="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-sm"
                     />
                     <span className="text-slate-400">-</span>
                     <input
                       type="time"
                       value={endTime}
                       onChange={(e) => setEndTime(e.target.value)}
-                      className="flex-1 border border-slate-300 rounded-xl px-2.5 py-2 text-sm"
+                      className="w-full border border-slate-300 rounded-xl px-2.5 py-2 text-sm"
                     />
                   </div>
                   <button
                     type="submit"
                     className="bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-xl px-4 py-2 text-sm"
                   >
-                    Simpan Jadwal
+                    + Tambah Jadwal
                   </button>
                 </div>
               </form>
 
               <div className="space-y-4">
                 {trainings.map(tr => {
-                  const assignedCoaches = coaches.filter(c => (tr.coachIds || []).includes(c.id));
-                  const presentCount = Object.values(tr.attendance || {}).filter(Boolean).length;
-                  const isOpen = activeAttendanceId === tr.id;
-
+                  const assignedCoaches = coaches.filter(c => (tr.coachIds || []).includes(c.id)).map(c => c.name);
                   return (
                     <div key={tr.id} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                          <div className="flex items-center gap-2">
-                            <span className="px-2.5 py-0.5 text-xs font-bold rounded bg-orange-100 text-orange-700">
-                              {tr.type}
-                            </span>
-                            <span className="text-xs font-semibold text-slate-600">
-                              {tr.groups?.join(', ')}
-                            </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="px-2.5 py-0.5 text-xs font-bold rounded bg-orange-100 text-orange-700">{tr.type}</span>
+                            <span className="text-xs font-semibold text-slate-600">{(tr.groups || []).join(', ')}</span>
                           </div>
                           <h3 className="text-lg font-bold text-slate-900 mt-1">{tr.title}</h3>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            {tr.date} &bull; {tr.startTime} - {tr.endTime} &bull; {tr.location}
-                          </p>
-                          <p className="text-xs text-slate-700 mt-1">
-                            <strong>Pelatih:</strong> {assignedCoaches.map(c => c.name).join(', ') || 'Belum ditentukan'}
+                          <p className="text-xs text-slate-500">
+                            {tr.date} &bull; {tr.startTime}-{tr.endTime} &bull; {tr.location}
+                            {assignedCoaches.length > 0 ? ` • Pelatih: ${assignedCoaches.join(', ')}` : ''}
                           </p>
                         </div>
-
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setActiveAttendanceId(isOpen ? null : tr.id)}
-                            className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-xl"
-                          >
-                            {isOpen ? 'Tutup Absensi' : `Absensi Atlet (${presentCount}/${athletes.length})`}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setTrainings(prev => prev.filter(item => item.id !== tr.id));
-                              showToast('Jadwal latihan dihapus.');
-                            }}
-                            className="p-2 text-slate-400 hover:text-red-600 rounded-xl"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTrainings(prev => prev.filter(item => item.id !== tr.id));
+                            showToast('Jadwal latihan dihapus.');
+                          }}
+                          className="p-2 text-slate-400 hover:text-red-600 rounded-lg self-start"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
                       </div>
 
-                      {isOpen && (
-                        <div className="pt-4 border-t border-slate-200">
-                          <p className="text-xs font-bold text-slate-700 mb-3">Klik nama atlet untuk menandai kehadiran:</p>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-                            {athletes.map(a => {
-                              const isPresent = Boolean(tr.attendance?.[a.id]);
-                              return (
-                                <button
-                                  key={a.id}
-                                  type="button"
-                                  onClick={() => toggleAttendance(tr.id, a.id)}
-                                  className={`p-2.5 rounded-xl border text-left flex items-center justify-between transition-all ${
-                                    isPresent
-                                      ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                                      : 'bg-slate-50 border-slate-200 text-slate-600'
-                                  }`}
-                                >
-                                  <div>
-                                    <p className="text-xs font-bold">{a.name}</p>
-                                    <p className="text-[11px] opacity-75">{calculateKU(a.dob)} &bull; {a.gender}</p>
-                                  </div>
-                                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded ${
-                                    isPresent ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'
-                                  }`}>
-                                    {isPresent ? 'Hadir' : 'Absen'}
-                                  </span>
-                                </button>
-                              );
-                            })}
-                          </div>
+                      <div className="pt-3 border-t border-slate-100">
+                        <p className="text-xs font-semibold text-slate-600 mb-2">Absensi Atlet (Klik untuk ubah status hadir):</p>
+                        <div className="flex flex-wrap gap-2">
+                          {athletes.filter(a => a.active).map(a => {
+                            const isPresent = Boolean(tr.attendance?.[a.id]);
+                            return (
+                              <button
+                                key={a.id}
+                                type="button"
+                                onClick={() => toggleAthleteAttendance(tr.id, a.id)}
+                                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+                                  isPresent
+                                    ? 'bg-emerald-600 text-white border-emerald-600'
+                                    : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                                }`}
+                              >
+                                {isPresent ? '✓ ' : ''}{a.name} ({calculateKU(a.dob)})
+                              </button>
+                            );
+                          })}
                         </div>
-                      )}
+                      </div>
                     </div>
                   );
                 })}
@@ -3341,30 +2918,106 @@
         // 9. INVENTARIS PERALATAN & PEMINJAMAN SARPRAS
         // ============================================================================
         function InventoryView({ inventory, setInventory, equipmentLoans, setEquipmentLoans, athletes, coaches, showToast }) {
-          const [itemName, setItemName] = useState('');
+          const DEFAULT_EQUIPMENT_PRESETS = [
+            'Bola Basket Molten GG7X',
+            'Bola Basket Ukuran 6 (Putri/KU-12)',
+            'Cone Latihan (Kerucut)',
+            'Rompi Latihan (Bibs)',
+            'Agility Ladder (Tangga Ketangkasan)',
+            'Papan Strategi Pelatih (Coaching Board)',
+            'Pompa Bola & Jarum Pentil',
+            'Stopwatch & Peluit',
+            'Kotak P3K Lapangan'
+          ];
+
+          const DEFAULT_STORAGE_PRESETS = [
+            'Lemari GOR Bulungan',
+            'Kotak Peralatan 1',
+            'Tas Perlengkapan Pelatih',
+            'Gudang Utama Akademi',
+            'Ruang Admin / Sekretariat'
+          ];
+
+          const equipmentOptions = useMemo(() => {
+            const existingNames = inventory.map(i => i.name).filter(Boolean);
+            return Array.from(new Set([...existingNames, ...DEFAULT_EQUIPMENT_PRESETS]));
+          }, [inventory]);
+
+          const storageOptions = useMemo(() => {
+            const existingStorages = inventory.map(i => i.storage).filter(Boolean);
+            return Array.from(new Set([...existingStorages, ...DEFAULT_STORAGE_PRESETS]));
+          }, [inventory]);
+
+          const [selectedEquipmentOption, setSelectedEquipmentOption] = useState(equipmentOptions[0] || '__custom__');
+          const [customItemName, setCustomItemName] = useState('');
           const [usableQty, setUsableQty] = useState('10');
-          const [storage, setStorage] = useState('Lemari Utama GOR');
+          const [selectedStorageOption, setSelectedStorageOption] = useState(storageOptions[0] || '__custom__');
+          const [customStorage, setCustomStorage] = useState('');
 
           const [loanItemId, setLoanItemId] = useState(inventory[0]?.id || '');
           const [borrowerName, setBorrowerName] = useState('');
           const [loanQty, setLoanQty] = useState('1');
 
+          // State Modal Rincian Pengembalian Alat
+          const [returningLoan, setReturningLoan] = useState(null);
+          const [returnUsableQty, setReturnUsableQty] = useState(0);
+          const [returnDamagedQty, setReturnDamagedQty] = useState(0);
+          const [returnLostQty, setReturnLostQty] = useState(0);
+
+          useEffect(() => {
+            if (!loanItemId && inventory.length > 0) {
+              setLoanItemId(inventory[0].id);
+            }
+          }, [inventory, loanItemId]);
+
           const handleAddItem = (e) => {
             e.preventDefault();
-            if (!itemName) return;
-            const newItem = {
-              id: `inv-${Date.now()}`,
-              name: itemName,
-              usableQty: Number(usableQty) || 0,
-              damagedQty: 0,
-              lostQty: 0,
-              soldQty: 0,
-              storage
-            };
-            setInventory(prev => [...prev, newItem]);
-            if (!loanItemId) setLoanItemId(newItem.id);
-            setItemName('');
-            showToast(`Barang "${newItem.name}" ditambahkan ke inventaris.`);
+            const finalItemName =
+              selectedEquipmentOption === '__custom__' ? customItemName.trim() : selectedEquipmentOption;
+            const finalStorage =
+              selectedStorageOption === '__custom__' ? customStorage.trim() : selectedStorageOption;
+
+            if (!finalItemName) {
+              showToast('Pilih atau isi nama perlengkapan terlebih dahulu.', 'error');
+              return;
+            }
+            if (!finalStorage) {
+              showToast('Pilih atau isi tempat penyimpanan terlebih dahulu.', 'error');
+              return;
+            }
+
+            const qtyNum = Number(usableQty) || 0;
+            const existingMatch = inventory.find(
+              i =>
+                i.name.toLowerCase() === finalItemName.toLowerCase() &&
+                i.storage.toLowerCase() === finalStorage.toLowerCase()
+            );
+
+            if (existingMatch) {
+              setInventory(prev =>
+                prev.map(i =>
+                  i.id === existingMatch.id ? { ...i, usableQty: i.usableQty + qtyNum } : i
+                )
+              );
+              showToast(`Stok "${finalItemName}" di ${finalStorage} ditambahkan (+${qtyNum} unit).`);
+            } else {
+              const newItem = {
+                id: `inv-${Date.now()}`,
+                name: finalItemName,
+                usableQty: qtyNum,
+                damagedQty: 0,
+                lostQty: 0,
+                soldQty: 0,
+                storage: finalStorage
+              };
+              setInventory(prev => [...prev, newItem]);
+              if (!loanItemId) setLoanItemId(newItem.id);
+              showToast(`Barang "${newItem.name}" ditambahkan ke ${finalStorage}.`);
+            }
+
+            setCustomItemName('');
+            setCustomStorage('');
+            setUsableQty('10');
           };
 
           const handleCreateLoan = (e) => {
@@ -3385,25 +3038,80 @@
                 id: `loan-${Date.now()}`,
                 itemId: targetItem.id,
                 itemName: targetItem.name,
+                storage: targetItem.storage,
                 borrowerName,
                 qty,
                 loanDate: new Date().toISOString().slice(0, 10),
-                returned: false
+                returned: false,
+                returnSummary: null
               },
               ...prev
             ]);
             setBorrowerName('');
+            setLoanQty('1');
             showToast(`Peminjaman ${qty} ${targetItem.name} oleh ${borrowerName} dicatat.`);
           };
 
-          const handleReturnLoan = (loan) => {
+          const openReturnModal = (loan) => {
+            setReturningLoan(loan);
+            setReturnUsableQty(loan.qty);
+            setReturnDamagedQty(0);
+            setReturnLostQty(0);
+          };
+
+          const handleConfirmReturnLoan = (e) => {
+            e.preventDefault();
+            if (!returningLoan) return;
+
+            const layak = Math.max(0, Number(returnUsableQty) || 0);
+            const rusak = Math.max(0, Number(returnDamagedQty) || 0);
+            const hilang = Math.max(0, Number(returnLostQty) || 0);
+            const totalChecked = layak + rusak + hilang;
+
+            if (totalChecked !== returningLoan.qty) {
+              showToast(
+                `Total rincian (${totalChecked} unit) harus sama dengan jumlah pinjam (${returningLoan.qty} unit).`,
+                'error'
+              );
+              return;
+            }
+
+            const returnDate = new Date().toISOString().slice(0, 10);
+
             setEquipmentLoans(prev =>
-              prev.map(l => (l.id === loan.id ? { ...l, returned: true } : l))
+              prev.map(l =>
+                l.id === returningLoan.id
+                  ? {
+                      ...l,
+                      returned: true,
+                      returnDate,
+                      returnSummary: {
+                        usable: layak,
+                        damaged: rusak,
+                        lost: hilang
+                      }
+                    }
+                  : l
+              )
             );
+
             setInventory(prev =>
-              prev.map(i => (i.id === loan.itemId ? { ...i, usableQty: i.usableQty + loan.qty } : i))
+              prev.map(i =>
+                i.id === returningLoan.itemId
+                  ? {
+                      ...i,
+                      usableQty: i.usableQty + layak,
+                      damagedQty: i.damagedQty + rusak,
+                      lostQty: i.lostQty + hilang
+                    }
+                  : i
+              )
             );
-            showToast(`Barang ${loan.itemName} telah dikembalikan ke gudang.`);
+
+            showToast(
+              `Pengembalian ${returningLoan.itemName} dicatat: ${layak} layak, ${rusak} rusak, ${hilang} hilang.`
+            );
+            setReturningLoan(null);
           };
 
           const borrowerSuggestions = [
@@ -3415,42 +3123,81 @@
             <div className="space-y-6">
               <div>
                 <h1 className="text-2xl font-bold text-slate-900">Inventaris & Sarana Prasarana</h1>
-                <p className="text-sm text-slate-500">Pemantauan stok perlengkapan latihan, kondisi barang, dan sirkulasi peminjaman.</p>
+                <p className="text-sm text-slate-500">Pemantauan stok perlengkapan latihan, tempat penyimpanan, serta kondisi pengembalian alat.</p>
               </div>
 
               <form onSubmit={handleAddItem} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                <h2 className="font-bold text-sm text-slate-900">Tambah Aset Perlengkapan Baru</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                  <input
-                    type="text"
-                    placeholder="Nama Perlengkapan (mis. Bola Basket)"
-                    value={itemName}
-                    onChange={(e) => setItemName(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                    required
-                  />
-                  <input
-                    type="number"
-                    min="0"
-                    placeholder="Jumlah Layak Pakai"
-                    value={usableQty}
-                    onChange={(e) => setUsableQty(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                    required
-                  />
-                  <input
-                    type="text"
-                    placeholder="Lokasi Penyimpanan"
-                    value={storage}
-                    onChange={(e) => setStorage(e.target.value)}
-                    className="border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                  />
-                  <button
-                    type="submit"
-                    className="bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-xl px-4 py-2 text-sm"
-                  >
-                    Simpan Barang
-                  </button>
+                <h2 className="font-bold text-sm text-slate-900">Tambah / Restok Perlengkapan</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold text-slate-600">Nama Alat</label>
+                    <select
+                      value={selectedEquipmentOption}
+                      onChange={(e) => setSelectedEquipmentOption(e.target.value)}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
+                    >
+                      {equipmentOptions.map(opt => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                      <option value="__custom__">+ Tambah Nama Alat Baru...</option>
+                    </select>
+                    {selectedEquipmentOption === '__custom__' && (
+                      <input
+                        type="text"
+                        placeholder="Ketik nama alat baru..."
+                        value={customItemName}
+                        onChange={(e) => setCustomItemName(e.target.value)}
+                        className="w-full border border-orange-300 rounded-xl px-3 py-2 text-sm bg-orange-50/30"
+                        required
+                      />
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold text-slate-600">Tempat Penyimpanan</label>
+                    <select
+                      value={selectedStorageOption}
+                      onChange={(e) => setSelectedStorageOption(e.target.value)}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white"
+                    >
+                      {storageOptions.map(st => (
+                        <option key={st} value={st}>{st}</option>
+                      ))}
+                      <option value="__custom__">+ Tambah Tempat Baru...</option>
+                    </select>
+                    {selectedStorageOption === '__custom__' && (
+                      <input
+                        type="text"
+                        placeholder="Ketik tempat penyimpanan baru..."
+                        value={customStorage}
+                        onChange={(e) => setCustomStorage(e.target.value)}
+                        className="w-full border border-orange-300 rounded-xl px-3 py-2 text-sm bg-orange-50/30"
+                        required
+                      />
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold text-slate-600">Jumlah Layak Pakai</label>
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="Jumlah unit"
+                      value={usableQty}
+                      onChange={(e) => setUsableQty(e.target.value)}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                      required
+                    />
+                  </div>
+
+                  <div className="flex items-end">
+                    <button
+                      type="submit"
+                      className="w-full bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-xl px-4 py-2 text-sm h-[38px]"
+                    >
+                      Simpan Barang
+                    </button>
+                  </div>
                 </div>
               </form>
 
@@ -3459,8 +3206,8 @@
                   <table className="w-full text-left text-sm">
                     <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
                       <tr>
-                        <th className="px-4 py-3">Nama Barang</th>
-                        <th className="px-4 py-3">Penyimpanan</th>
+                        <th className="px-4 py-3">Nama Alat</th>
+                        <th className="px-4 py-3">Tempat Penyimpanan</th>
                         <th className="px-4 py-3">Layak Pakai</th>
                         <th className="px-4 py-3">Rusak</th>
                         <th className="px-4 py-3">Hilang</th>
@@ -3471,14 +3218,14 @@
                       {inventory.map(item => (
                         <tr key={item.id}>
                           <td className="px-4 py-3 font-bold text-slate-900">{item.name}</td>
-                          <td className="px-4 py-3 text-xs text-slate-500">{item.storage}</td>
+                          <td className="px-4 py-3 text-xs text-slate-600">{item.storage}</td>
                           <td className="px-4 py-3">
                             <span className="px-2.5 py-1 text-xs font-bold rounded-lg bg-emerald-100 text-emerald-700">
                               {item.usableQty} unit
                             </span>
                           </td>
-                          <td className="px-4 py-3 text-xs text-amber-700 font-semibold">{item.damagedQty}</td>
-                          <td className="px-4 py-3 text-xs text-red-600 font-semibold">{item.lostQty}</td>
+                          <td className="px-4 py-3 text-xs text-amber-700 font-semibold">{item.damagedQty} unit</td>
+                          <td className="px-4 py-3 text-xs text-red-600 font-semibold">{item.lostQty} unit</td>
                           <td className="px-4 py-3 text-right space-x-2">
                             <button
                               type="button"
@@ -3516,7 +3263,7 @@
               </div>
 
               <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                <h2 className="font-bold text-sm text-slate-900">Catat Peminjaman Perlengkapan</h2>
+                <h2 className="font-bold text-sm text-slate-900">Catat Peminjaman & Pengembalian Perlengkapan</h2>
                 <form onSubmit={handleCreateLoan} className="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
                   <select
                     value={loanItemId}
@@ -3525,7 +3272,7 @@
                   >
                     {inventory.map(item => (
                       <option key={item.id} value={item.id}>
-                        {item.name} (Tersedia: {item.usableQty})
+                        {item.name} — {item.storage} (Tersedia: {item.usableQty})
                       </option>
                     ))}
                   </select>
@@ -3561,24 +3308,40 @@
                 </form>
 
                 {equipmentLoans.length > 0 && (
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     {equipmentLoans.map(loan => (
-                      <div key={loan.id} className="p-3 rounded-xl border border-slate-200 flex items-center justify-between text-sm">
+                      <div key={loan.id} className="p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
                         <div>
                           <p className="font-bold text-slate-900">
                             {loan.itemName} ({loan.qty} unit) &mdash; <span className="text-orange-600">{loan.borrowerName}</span>
                           </p>
-                          <p className="text-xs text-slate-500">Tanggal pinjam: {loan.loanDate}</p>
+                          <p className="text-xs text-slate-500">
+                            Pinjam: {loan.loanDate} {loan.storage ? `• Lokasi: ${loan.storage}` : ''}
+                            {loan.returnDate ? ` • Kembali: ${loan.returnDate}` : ''}
+                          </p>
+                          {loan.returned && loan.returnSummary && (
+                            <div className="flex flex-wrap items-center gap-1.5 mt-2">
+                              <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-emerald-100 text-emerald-800">
+                                Layak Pakai: {loan.returnSummary.usable}
+                              </span>
+                              <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-100 text-amber-800">
+                                Rusak: {loan.returnSummary.damaged}
+                              </span>
+                              <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-red-100 text-red-800">
+                                Hilang: {loan.returnSummary.lost}
+                              </span>
+                            </div>
+                          )}
                         </div>
                         {loan.returned ? (
-                          <span className="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-700">
+                          <span className="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-700 self-start sm:self-center shrink-0">
                             Sudah Dikembalikan
                           </span>
                         ) : (
                           <button
                             type="button"
-                            onClick={() => handleReturnLoan(loan)}
-                            className="px-3 py-1.5 bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold rounded-lg"
+                            onClick={() => openReturnModal(loan)}
+                            className="px-3.5 py-1.5 bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold rounded-lg self-start sm:self-center shrink-0"
                           >
                             Tandai Kembali
                           </button>
@@ -3588,6 +3351,116 @@
                   </div>
                 )}
               </div>
+
+              {/* Modal Rincian Kondisi Pengembalian Alat */}
+              {returningLoan && (
+                <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+                  <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <h3 className="text-lg font-bold text-slate-900">Rincian Pengembalian Alat</h3>
+                        <p className="text-xs text-slate-500 mt-0.5">
+                          {returningLoan.itemName} &bull; Peminjam: <strong>{returningLoan.borrowerName}</strong>
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setReturningLoan(null)}
+                        className="p-1 text-slate-400 hover:text-slate-700 rounded-lg"
+                      >
+                        <X className="w-5 h-5" />
+                      </button>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                      <span className="text-slate-600">Total Unit Dipinjam:</span>
+                      <span className="font-bold text-slate-900 text-sm">{returningLoan.qty} Unit</span>
+                    </div>
+
+                    <form onSubmit={handleConfirmReturnLoan} className="space-y-3">
+                      <div>
+                        <label className="block text-xs font-bold text-emerald-700 mb-1">
+                          Jumlah Layak Pakai (Kembali ke Stok Tersedia)
+                        </label>
+                        <input
+                          type="number"
+                          min="0"
+                          max={returningLoan.qty}
+                          value={returnUsableQty}
+                          onChange={(e) => setReturnUsableQty(e.target.value)}
+                          className="w-full border border-emerald-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-emerald-500"
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-amber-700 mb-1">
+                          Jumlah Rusak
+                        </label>
+                        <input
+                          type="number"
+                          min="0"
+                          max={returningLoan.qty}
+                          value={returnDamagedQty}
+                          onChange={(e) => setReturnDamagedQty(e.target.value)}
+                          className="w-full border border-amber-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-500"
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-red-700 mb-1">
+                          Jumlah Hilang
+                        </label>
+                        <input
+                          type="number"
+                          min="0"
+                          max={returningLoan.qty}
+                          value={returnLostQty}
+                          onChange={(e) => setReturnLostQty(e.target.value)}
+                          className="w-full border border-red-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-red-500"
+                          required
+                        />
+                      </div>
+
+                      <div className="p-2.5 rounded-xl bg-slate-100 text-xs flex items-center justify-between">
+                        <span className="text-slate-600">Total Terdata:</span>
+                        <span
+                          className={`font-bold ${
+                            (Number(returnUsableQty) || 0) +
+                              (Number(returnDamagedQty) || 0) +
+                              (Number(returnLostQty) || 0) ===
+                            returningLoan.qty
+                              ? 'text-emerald-700'
+                              : 'text-red-600'
+                          }`}
+                        >
+                          {(Number(returnUsableQty) || 0) +
+                            (Number(returnDamagedQty) || 0) +
+                            (Number(returnLostQty) || 0)}{' '}
+                          / {returningLoan.qty} Unit
+                        </span>
+                      </div>
+
+                      <div className="flex justify-end gap-2 pt-2">
+                        <button
+                          type="button"
+                          onClick={() => setReturningLoan(null)}
+                          className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                        >
+                          Batal
+                        </button>
+                        <button
+                          type="submit"
+                          className="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold"
+                        >
+                          Simpan Pengembalian
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              )}
             </div>
           );
         }
