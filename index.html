@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>THF Basketball Academy — Sistem Manajemen Akademi & Keuangan</title>
+    <!-- Firebase Compat SDK untuk sinkronisasi online tanpa module import -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
         :root {
             --bg-app: #f1f5f9;
@@ -281,6 +284,20 @@
             const FULL_MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             const KU_OPTIONS = ['KU-8', 'KU-10', 'KU-12', 'KU-14', 'KU-16', 'KU-18', 'KU-20+'];
 
+            const firebaseConfig = {
+                apiKey: "AIzaSyC7Ao5rkO6m6uhpBjOSmBP8E6TNr6s3A1w",
+                authDomain: "basketball-academy-management.firebaseapp.com",
+                projectId: "basketball-academy-management",
+                storageBucket: "basketball-academy-management.firebasestorage.app",
+                messagingSenderId: "125264368505",
+                appId: "1:125264368505:web:2957d4322843eb6a74d5a8",
+                measurementId: "G-MS0PMBHNB5"
+            };
+
+            let stateDocRef = null;
+            let cloudStatus = 'Auto-Save Lokal';
+            let isApplyingRemote = false;
+
             const ROLE_PERMISSIONS = {
                 'Admin Utama': {
                     menus: ['dashboard', 'academy', 'athletes', 'coaches', 'finance', 'trainings', 'events', 'inventory', 'settings'],
@@ -433,13 +450,74 @@
 
             function persistState() {
                 try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+                if (stateDocRef && !isApplyingRemote) {
+                    try {
+                        stateDocRef.set({
+                            payload: JSON.stringify(state),
+                            updatedAt: Date.now()
+                        }).then(() => {
+                            if (cloudStatus !== 'Cloud Sync Aktif') {
+                                cloudStatus = 'Cloud Sync Aktif';
+                                safeRender();
+                            }
+                        }).catch((err) => {
+                            console.warn('Firestore save warning:', err);
+                        });
+                    } catch (_) {}
+                }
+            }
+
+            function initCloudSync() {
+                try {
+                    if (typeof firebase === 'undefined' || !firebaseConfig.apiKey) return;
+                    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+                    stateDocRef = firebase.firestore().collection('academy_erp').doc('main_state');
+                    stateDocRef.onSnapshot((snap) => {
+                        if (snap.exists) {
+                            const data = snap.data();
+                            if (data && data.payload) {
+                                try {
+                                    const remoteState = JSON.parse(data.payload);
+                                    isApplyingRemote = true;
+                                    const merged = Object.assign(cloneInitial(), remoteState);
+                                    merged.sppConfig = Object.assign(cloneInitial().sppConfig, remoteState.sppConfig || {});
+                                    merged.academy = Object.assign(cloneInitial().academy, remoteState.academy || {});
+                                    merged.resetApprovals = Object.assign({ Ketua: false, Wakil: false, Bendahara: false }, remoteState.resetApprovals || {});
+                                    merged.pendingLicenseApprovals = Array.isArray(remoteState.pendingLicenseApprovals) ? remoteState.pendingLicenseApprovals : [];
+                                    state = merged;
+                                    if (currentUser) {
+                                        const refreshed = state.users.find(u => u.id === currentUser.id);
+                                        if (refreshed) currentUser = refreshed;
+                                    }
+                                    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+                                    cloudStatus = 'Cloud Sync Aktif';
+                                    isApplyingRemote = false;
+                                    safeRender();
+                                } catch (_) {
+                                    isApplyingRemote = false;
+                                }
+                            }
+                        } else {
+                            cloudStatus = 'Cloud Sync Aktif';
+                            persistState();
+                            safeRender();
+                        }
+                    }, (err) => {
+                        console.warn('Firestore listener warning:', err);
+                        cloudStatus = 'Auto-Save Lokal';
+                        safeRender();
+                    });
+                } catch (e) {
+                    console.warn('Firebase init warning:', e);
+                    cloudStatus = 'Auto-Save Lokal';
+                }
             }
 
             function showToast(msg, type = 'success') {
                 toastData = { msg, type };
-                render();
+                safeRender();
                 if (toastTimer) clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => { toastData = null; render(); }, 3200);
+                toastTimer = setTimeout(() => { toastData = null; safeRender(); }, 3200);
             }
 
             function formatRp(num) { return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID'); }
@@ -1681,7 +1759,7 @@
                     `;
                 }
 
-                // Inventory tab (default)
+                // Inventory tab
                 const locations = getStorageLocations();
                 return `
                     <div class="card">
@@ -1938,7 +2016,7 @@
                                     </nav>
                                 </div>
                                 <div class="sidebar-footer">
-                                    <div class="status-pill"><span>Auto-Save Lokal Aktif</span></div>
+                                    <div class="status-pill"><span>${escapeHtml(cloudStatus)}</span></div>
                                     <button type="button" id="open-parent-portal-btn" class="btn btn-light btn-sm" style="width:100%;">Portal Wali Atlet</button>
                                     <button type="button" id="logout-btn" class="btn btn-dark btn-sm" style="width:100%;">Keluar / Ganti Akun</button>
                                 </div>
@@ -1964,6 +2042,20 @@
                 if (toastData) html += `<div class="toast ${toastData.type === 'error' ? 'error' : ''}">${escapeHtml(toastData.msg)}</div>`;
                 root.innerHTML = html;
                 bindEvents();
+            }
+
+            function safeRender() {
+                try {
+                    render();
+                } catch (err) {
+                    console.error('Render error:', err);
+                    const root = document.getElementById('app');
+                    if (root) {
+                        root.innerHTML = '<div style="padding:24px;font-family:sans-serif;background:#fff;color:#b91c1c;border:1px solid #fecaca;margin:20px;border-radius:12px;">' +
+                            '<h3 style="margin-bottom:8px;">Terjadi kesalahan tampilan</h3>' +
+                            '<pre style="white-space:pre-wrap;font-size:12px;">' + String(err && err.message ? err.message : err) + '</pre></div>';
+                    }
+                }
             }
 
             function bindEvents() {
@@ -2018,26 +2110,26 @@
                     });
                 }
 
-                document.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click', () => { authMode = tab.dataset.mode; render(); }));
+                document.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click', () => { authMode = tab.dataset.mode; safeRender(); }));
                 const parentLogout = document.getElementById('parent-logout-btn');
-                if (parentLogout) parentLogout.addEventListener('click', () => { parentPhone = null; isAuthenticated = false; authMode = 'login'; render(); });
+                if (parentLogout) parentLogout.addEventListener('click', () => { parentPhone = null; isAuthenticated = false; authMode = 'login'; safeRender(); });
                 const mobileBtn = document.getElementById('mobile-menu-btn');
-                if (mobileBtn) mobileBtn.addEventListener('click', () => { mobileMenuOpen = !mobileMenuOpen; render(); });
+                if (mobileBtn) mobileBtn.addEventListener('click', () => { mobileMenuOpen = !mobileMenuOpen; safeRender(); });
                 const backdrop = document.getElementById('sidebar-backdrop');
-                if (backdrop) backdrop.addEventListener('click', () => { mobileMenuOpen = false; render(); });
+                if (backdrop) backdrop.addEventListener('click', () => { mobileMenuOpen = false; safeRender(); });
                 const roleSwitcher = document.getElementById('role-switcher');
                 if (roleSwitcher) roleSwitcher.addEventListener('change', (e) => {
                     const found = state.users.find(u => u.id === e.target.value);
                     if (found) { currentUser = found; activeTab = getEffectiveRoleMenus(found)[0] || 'dashboard'; showToast('Peran aktif: ' + found.role); }
                 });
-                document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => { activeTab = btn.dataset.tab; mobileMenuOpen = false; render(); }));
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => { activeTab = btn.dataset.tab; mobileMenuOpen = false; safeRender(); }));
                 const openParentBtn = document.getElementById('open-parent-portal-btn');
-                if (openParentBtn) openParentBtn.addEventListener('click', () => { parentPhone = normalizePhone((state.athletes[0] && state.athletes[0].parentPhone) || '081298765401'); isAuthenticated = true; render(); });
+                if (openParentBtn) openParentBtn.addEventListener('click', () => { parentPhone = normalizePhone((state.athletes[0] && state.athletes[0].parentPhone) || '081298765401'); isAuthenticated = true; safeRender(); });
                 const logoutBtn = document.getElementById('logout-btn');
-                if (logoutBtn) logoutBtn.addEventListener('click', () => { isAuthenticated = false; authMode = 'login'; render(); });
+                if (logoutBtn) logoutBtn.addEventListener('click', () => { isAuthenticated = false; authMode = 'login'; safeRender(); });
 
                 // Academy
-                document.querySelectorAll('.academy-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeAcademySubTab = btn.dataset.subtab; render(); }));
+                document.querySelectorAll('.academy-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeAcademySubTab = btn.dataset.subtab; safeRender(); }));
                 const photoFileInput = document.getElementById('acad-photo-file');
                 if (photoFileInput) photoFileInput.addEventListener('change', (e) => {
                     const file = e.target.files && e.target.files[0]; if (!file) return;
@@ -2064,13 +2156,13 @@
                 document.querySelectorAll('.del-doc-btn').forEach(btn => btn.addEventListener('click', () => { state.academy.docs = state.academy.docs.filter(d => d.id !== btn.dataset.id); persistState(); showToast('Dokumentasi dihapus.'); }));
 
                 // Athletes
-                document.querySelectorAll('.athlete-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeAthleteSubTab = btn.dataset.subtab; render(); }));
+                document.querySelectorAll('.athlete-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeAthleteSubTab = btn.dataset.subtab; safeRender(); }));
                 const fKu = document.getElementById('filter-ath-ku');
-                if (fKu) fKu.addEventListener('change', () => { athleteFilterKu = fKu.value; render(); });
+                if (fKu) fKu.addEventListener('change', () => { athleteFilterKu = fKu.value; safeRender(); });
                 const fCat = document.getElementById('filter-ath-category');
-                if (fCat) fCat.addEventListener('change', () => { athleteFilterCategory = fCat.value; render(); });
+                if (fCat) fCat.addEventListener('change', () => { athleteFilterCategory = fCat.value; safeRender(); });
                 const fReset = document.getElementById('reset-ath-filter-btn');
-                if (fReset) fReset.addEventListener('click', () => { athleteFilterKu = 'Semua KU'; athleteFilterCategory = 'Semua'; render(); });
+                if (fReset) fReset.addEventListener('click', () => { athleteFilterKu = 'Semua KU'; athleteFilterCategory = 'Semua'; safeRender(); });
                 const athForm = document.getElementById('athlete-add-form');
                 if (athForm) athForm.addEventListener('submit', (e) => {
                     e.preventDefault();
@@ -2081,11 +2173,11 @@
                 });
                 const expAthBtn = document.getElementById('export-athletes-btn');
                 if (expAthBtn) expAthBtn.addEventListener('click', () => { exportCSV('data-atlet.csv', state.athletes); showToast('CSV atlet diunduh.'); });
-                document.querySelectorAll('.toggle-ath-btn').forEach(btn => btn.addEventListener('click', () => { state.athletes = state.athletes.map(a => a.id === btn.dataset.id ? Object.assign({}, a, { active: !a.active }) : a); persistState(); render(); }));
+                document.querySelectorAll('.toggle-ath-btn').forEach(btn => btn.addEventListener('click', () => { state.athletes = state.athletes.map(a => a.id === btn.dataset.id ? Object.assign({}, a, { active: !a.active }) : a); persistState(); safeRender(); }));
                 document.querySelectorAll('.del-ath-btn').forEach(btn => btn.addEventListener('click', () => { state.athletes = state.athletes.filter(a => a.id !== btn.dataset.id); persistState(); showToast('Atlet dihapus.'); }));
 
                 // Coaches & Partners
-                document.querySelectorAll('.coach-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeCoachSubTab = btn.dataset.subtab; render(); }));
+                document.querySelectorAll('.coach-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeCoachSubTab = btn.dataset.subtab; safeRender(); }));
                 const coachForm = document.getElementById('coach-add-form');
                 if (coachForm) coachForm.addEventListener('submit', (e) => {
                     e.preventDefault();
@@ -2098,9 +2190,9 @@
                     if (alsoPartner) state.partners.push({ id: 'p-' + (Date.now() + 1), name: nameVal, role: 'Sarpras', monthlySalary: 900000, phone: phoneVal, pin: pinVal });
                     persistState(); showToast('Pelatih ditambahkan.');
                 });
-                document.querySelectorAll('.open-edit-coach-btn').forEach(btn => btn.addEventListener('click', () => { editingCoachId = btn.dataset.id; render(); }));
+                document.querySelectorAll('.open-edit-coach-btn').forEach(btn => btn.addEventListener('click', () => { editingCoachId = btn.dataset.id; safeRender(); }));
                 const cancelEditCoachBtn = document.getElementById('cancel-edit-coach-btn');
-                if (cancelEditCoachBtn) cancelEditCoachBtn.addEventListener('click', () => { editingCoachId = null; render(); });
+                if (cancelEditCoachBtn) cancelEditCoachBtn.addEventListener('click', () => { editingCoachId = null; safeRender(); });
                 const editCoachForm = document.getElementById('edit-coach-form');
                 if (editCoachForm) editCoachForm.addEventListener('submit', (e) => {
                     e.preventDefault();
@@ -2126,9 +2218,9 @@
                     state.partners.push({ id: 'p-' + Date.now(), name: document.getElementById('partner-name').value.trim(), role: document.getElementById('partner-role').value, monthlySalary: Number(document.getElementById('partner-salary').value) || 0, phone: document.getElementById('partner-phone').value.trim(), pin: document.getElementById('partner-pin').value.trim() || '123456' });
                     persistState(); showToast('Mitra pengurus ditambahkan.');
                 });
-                document.querySelectorAll('.open-edit-partner-btn').forEach(btn => btn.addEventListener('click', () => { editingPartnerId = btn.dataset.id; render(); }));
+                document.querySelectorAll('.open-edit-partner-btn').forEach(btn => btn.addEventListener('click', () => { editingPartnerId = btn.dataset.id; safeRender(); }));
                 const cancelEditPartnerBtn = document.getElementById('cancel-edit-partner-btn');
-                if (cancelEditPartnerBtn) cancelEditPartnerBtn.addEventListener('click', () => { editingPartnerId = null; render(); });
+                if (cancelEditPartnerBtn) cancelEditPartnerBtn.addEventListener('click', () => { editingPartnerId = null; safeRender(); });
                 const editPartnerForm = document.getElementById('edit-partner-form');
                 if (editPartnerForm) editPartnerForm.addEventListener('submit', (e) => {
                     e.preventDefault();
@@ -2149,7 +2241,7 @@
                 document.querySelectorAll('.del-partner-btn').forEach(btn => btn.addEventListener('click', () => { state.partners = state.partners.filter(p => p.id !== btn.dataset.id); persistState(); showToast('Mitra dihapus.'); }));
 
                 // Finance
-                document.querySelectorAll('.finance-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeFinanceSubTab = btn.dataset.subtab; render(); }));
+                document.querySelectorAll('.finance-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeFinanceSubTab = btn.dataset.subtab; safeRender(); }));
                 const sppStdForm = document.getElementById('spp-standard-form');
                 if (sppStdForm) sppStdForm.addEventListener('submit', (e) => {
                     e.preventDefault();
@@ -2182,13 +2274,13 @@
                     persistState(); showToast(`Pembayaran SPP ${monthsCount} bulan (${formatRp(totalAmt)}) untuk ${ath.name} masuk ke Buku Kas.`);
                 });
                 const sppYearSel = document.getElementById('spp-year-select');
-                if (sppYearSel) sppYearSel.addEventListener('change', () => { state.sppConfig.selectedYear = Number(sppYearSel.value) || 2026; persistState(); render(); });
+                if (sppYearSel) sppYearSel.addEventListener('change', () => { state.sppConfig.selectedYear = Number(sppYearSel.value) || 2026; persistState(); safeRender(); });
                 document.querySelectorAll('.toggle-spp-month-btn').forEach(btn => btn.addEventListener('click', () => {
                     const ath = state.athletes.find(a => a.id === btn.dataset.ath); if (!ath) return;
                     const year = state.sppConfig.selectedYear || 2026;
                     const ledger = ensureAthleteYearLedger(ath, year);
                     ledger[btn.dataset.month] = !ledger[btn.dataset.month];
-                    syncUnpaidCountFromLedger(ath, year); persistState(); render();
+                    syncUnpaidCountFromLedger(ath, year); persistState(); safeRender();
                 }));
                 document.querySelectorAll('.wa-invoice-btn').forEach(btn => btn.addEventListener('click', () => {
                     const ath = state.athletes.find(a => a.id === btn.dataset.id);
@@ -2212,11 +2304,11 @@
                 });
                 const expTxBtn = document.getElementById('export-tx-btn');
                 if (expTxBtn) expTxBtn.addEventListener('click', () => { exportCSV('buku-kas.csv', state.transactions); showToast('CSV buku kas diunduh.'); });
-                document.querySelectorAll('.mark-paid-btn').forEach(btn => btn.addEventListener('click', () => { const tx = state.transactions.find(t => t.id === btn.dataset.id); if (tx) { tx.status = 'Lunas'; persistState(); render(); } }));
+                document.querySelectorAll('.mark-paid-btn').forEach(btn => btn.addEventListener('click', () => { const tx = state.transactions.find(t => t.id === btn.dataset.id); if (tx) { tx.status = 'Lunas'; persistState(); safeRender(); } }));
                 document.querySelectorAll('.del-tx-btn').forEach(btn => btn.addEventListener('click', () => { state.transactions = state.transactions.filter(t => t.id !== btn.dataset.id); persistState(); showToast('Transaksi dihapus.'); }));
 
                 // Trainings
-                document.querySelectorAll('.training-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeTrainingSubTab = btn.dataset.subtab; render(); }));
+                document.querySelectorAll('.training-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeTrainingSubTab = btn.dataset.subtab; safeRender(); }));
                 const trForm = document.getElementById('training-add-form');
                 if (trForm) trForm.addEventListener('submit', (e) => {
                     e.preventDefault();
@@ -2232,7 +2324,7 @@
                     const tr = state.trainings.find(t => t.id === btn.dataset.tr); if (!tr) return;
                     tr.coachAttendance = tr.coachAttendance || {};
                     const curr = tr.coachAttendance[btn.dataset.coach] !== undefined ? Boolean(tr.coachAttendance[btn.dataset.coach]) : true;
-                    tr.coachAttendance[btn.dataset.coach] = !curr; persistState(); render();
+                    tr.coachAttendance[btn.dataset.coach] = !curr; persistState(); safeRender();
                 }));
                 document.querySelectorAll('.replace-coach-select').forEach(sel => sel.addEventListener('change', () => {
                     const newCid = sel.value; if (!newCid) return;
@@ -2263,11 +2355,11 @@
                 document.querySelectorAll('.toggle-att-btn').forEach(btn => btn.addEventListener('click', () => {
                     const tr = state.trainings.find(t => t.id === btn.dataset.tr); if (!tr) return;
                     tr.attendance = tr.attendance || {}; tr.attendance[btn.dataset.ath] = !tr.attendance[btn.dataset.ath];
-                    persistState(); render();
+                    persistState(); safeRender();
                 }));
 
                 // Events
-                document.querySelectorAll('.ev-filter-trigger').forEach(el => el.addEventListener('change', () => render()));
+                document.querySelectorAll('.ev-filter-trigger').forEach(el => el.addEventListener('change', () => safeRender()));
                 document.querySelectorAll('.new-ev-player-cb').forEach(cb => cb.addEventListener('change', () => {
                     const maxP = Math.max(1, Number(document.getElementById('ev-max-players').value) || 8);
                     if (document.querySelectorAll('.new-ev-player-cb:checked').length > maxP) { cb.checked = false; showToast(`Maksimal ${maxP} pemain untuk event ini.`, 'error'); }
@@ -2283,9 +2375,9 @@
                     state.events.unshift({ id: 'ev-' + Date.now(), name: document.getElementById('ev-name').value.trim(), teamName: document.getElementById('ev-team').value.trim(), ku: kuVal, category: catVal, maxPlayers: maxP, playerIds: chosen });
                     persistState(); showToast('Turnamen & daftar pemain disimpan.');
                 });
-                document.querySelectorAll('.open-event-roster-btn').forEach(btn => btn.addEventListener('click', () => { editingEventId = btn.dataset.id; render(); }));
+                document.querySelectorAll('.open-event-roster-btn').forEach(btn => btn.addEventListener('click', () => { editingEventId = btn.dataset.id; safeRender(); }));
                 const cancelRosterBtn = document.getElementById('cancel-event-roster-btn');
-                if (cancelRosterBtn) cancelRosterBtn.addEventListener('click', () => { editingEventId = null; render(); });
+                if (cancelRosterBtn) cancelRosterBtn.addEventListener('click', () => { editingEventId = null; safeRender(); });
                 document.querySelectorAll('.edit-ev-player-cb').forEach(cb => cb.addEventListener('change', () => {
                     const ev = state.events.find(e => e.id === editingEventId); if (!ev) return;
                     const maxP = Number(ev.maxPlayers) || 12;
@@ -2339,9 +2431,9 @@
                     state.equipmentLoans.unshift({ id: 'loan-' + Date.now(), itemId: item.id, itemName: item.name, borrowerName: document.getElementById('loan-borrower').value.trim(), qty, loanDate: new Date().toISOString().slice(0, 10), returned: false, returnSummary: null });
                     persistState(); showToast('Peminjaman dicatat.');
                 });
-                document.querySelectorAll('.open-return-btn').forEach(btn => btn.addEventListener('click', () => { returningLoanId = btn.dataset.id; render(); }));
+                document.querySelectorAll('.open-return-btn').forEach(btn => btn.addEventListener('click', () => { returningLoanId = btn.dataset.id; safeRender(); }));
                 const cancelRetBtn = document.getElementById('cancel-return-btn');
-                if (cancelRetBtn) cancelRetBtn.addEventListener('click', () => { returningLoanId = null; render(); });
+                if (cancelRetBtn) cancelRetBtn.addEventListener('click', () => { returningLoanId = null; safeRender(); });
                 const retForm = document.getElementById('return-loan-form');
                 if (retForm) retForm.addEventListener('submit', (e) => {
                     e.preventDefault();
@@ -2409,7 +2501,7 @@
                     persistState(); showToast('Pengaturan akun (Email, Nomor HP, PIN) disimpan.');
                 });
                 const setLogout = document.getElementById('settings-logout-btn');
-                if (setLogout) setLogout.addEventListener('click', () => { isAuthenticated = false; authMode = 'login'; render(); });
+                if (setLogout) setLogout.addEventListener('click', () => { isAuthenticated = false; authMode = 'login'; safeRender(); });
                 const toggleResetAppr = document.getElementById('toggle-reset-approval-btn');
                 if (toggleResetAppr) toggleResetAppr.addEventListener('click', () => {
                     const role = currentUser.role;
@@ -2426,7 +2518,15 @@
                 });
             }
 
-            if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', render); } else { render(); }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => {
+                    safeRender();
+                    setTimeout(initCloudSync, 300);
+                });
+            } else {
+                safeRender();
+                setTimeout(initCloudSync, 300);
+            }
         })();
     </script>
 </body>
