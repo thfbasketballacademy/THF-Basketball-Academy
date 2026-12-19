@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THF Basketball Academy — Sistem Manajemen Akademi & Keuangan</title>
+    <title>Basketball Academy Management — Sistem Manajemen Akademi & Keuangan</title>
     <!-- Firebase Compat SDK untuk sinkronisasi online tanpa module import -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -281,10 +281,29 @@
     <script>
         (function () {
             const STORAGE_KEY = 'THF_BASKETBALL_STANDALONE_V6';
+            const SESSION_KEY = 'THF_BASKETBALL_SESSION_V1';
             const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
             const FULL_MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             const KU_OPTIONS = ['KU-8', 'KU-10', 'KU-12', 'KU-14', 'KU-16', 'KU-18', 'KU-20+'];
             const PARTNER_ROLES = ['Ketua', 'Wakil', 'Sekretaris', 'Bendahara', 'Sarpras', 'Admin Sosmed'];
+            const DEFAULT_BAM_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+                <rect width="200" height="200" rx="28" fill="#0b132b"/>
+                <path d="M100 22 L116 38 L138 30 L134 52 L168 48 L152 88 L174 102 L156 126 L160 156 L100 182 L40 156 L44 126 L26 102 L48 88 L32 48 L66 52 L62 30 L84 38 Z" fill="#0b132b" stroke="#06b6d4" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M38 56 L72 78 L70 98 L44 82 Z M162 56 L128 78 L130 98 L156 82 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+                <path d="M84 44 L100 28 L116 44 L112 58 L88 58 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="100" cy="86" r="28" fill="#f97316" stroke="#0f172a" stroke-width="4"/>
+                <path d="M72 86 Q100 86 128 86 M100 58 Q100 86 100 114 M78 68 Q100 86 78 104 M122 68 Q100 86 122 104" fill="none" stroke="#0f172a" stroke-width="3"/>
+                <path d="M34 94 L166 94 L158 134 L100 150 L42 134 Z" fill="#0b132b" stroke="#06b6d4" stroke-width="4" stroke-linejoin="round"/>
+                <text x="100" y="128" font-family="Arial Black, sans-serif" font-size="42" font-weight="900" text-anchor="middle" fill="#ffffff" stroke="#ea580c" stroke-width="2">BAM</text>
+                <text x="100" y="144" font-family="Arial, sans-serif" font-size="7.2" font-weight="800" text-anchor="middle" fill="#e2e8f0" letter-spacing="0.5">BASKETBALL ACADEMY MANAGEMENT</text>
+            </svg>`;
+            function renderLogoImgOrSvg(photoUrl) {
+                if (photoUrl) {
+                    return `<img src="${escapeHtml(photoUrl)}" alt="Logo BAM" onerror="this.style.display='none';this.parentNode.innerHTML=window._BAM_FALLBACK_SVG;">`;
+                }
+                return DEFAULT_BAM_LOGO_SVG;
+            }
+            window._BAM_FALLBACK_SVG = DEFAULT_BAM_LOGO_SVG;
 
             const firebaseConfig = {
                 apiKey: "AIzaSyC7Ao5rkO6m6uhpBjOSmBP8E6TNr6s3A1w",
@@ -354,8 +373,8 @@
                 ],
                 academy: {
                     id: 'acad-1',
-                    name: 'THF Basketball Academy',
-                    photoUrl: 'https://placehold.co/160x160/ea580c/ffffff?text=THF',
+                    name: 'Basketball Academy Management',
+                    photoUrl: '',
                     district: 'Kebayoran Baru',
                     city: 'Jakarta Selatan',
                     docs: [
@@ -416,6 +435,32 @@
 
             function cloneInitial() { return JSON.parse(JSON.stringify(INITIAL_DATA)); }
 
+            function saveSession() {
+                try {
+                    window.localStorage.setItem(SESSION_KEY, JSON.stringify({
+                        isAuthenticated,
+                        currentUser,
+                        parentPhone,
+                        activeTab
+                    }));
+                } catch (_) {}
+            }
+
+            function loadSession() {
+                try {
+                    const raw = window.localStorage.getItem(SESSION_KEY);
+                    return raw ? JSON.parse(raw) : null;
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            function clearSession() {
+                try {
+                    window.localStorage.removeItem(SESSION_KEY);
+                } catch (_) {}
+            }
+
             function loadState() {
                 try {
                     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -434,12 +479,13 @@
                 }
             }
 
+            const savedSession = loadSession();
             let state = loadState();
-            let currentUser = null;
-            let parentPhone = null;
-            let isAuthenticated = false;
+            let currentUser = savedSession && savedSession.currentUser ? savedSession.currentUser : null;
+            let parentPhone = savedSession && savedSession.parentPhone ? savedSession.parentPhone : null;
+            let isAuthenticated = Boolean(savedSession && savedSession.isAuthenticated && (currentUser || parentPhone));
             let authMode = 'login';
-            let activeTab = 'dashboard';
+            let activeTab = savedSession && savedSession.activeTab ? savedSession.activeTab : 'dashboard';
             let activeAcademySubTab = 'profile';
             let activeAthleteSubTab = 'list';
             let athleteFilterKu = 'Semua KU';
@@ -498,7 +544,10 @@
                                     state = merged;
                                     if (currentUser) {
                                         const refreshed = state.users.find(u => u.id === currentUser.id);
-                                        if (refreshed) currentUser = refreshed;
+                                        if (refreshed) {
+                                            currentUser = refreshed;
+                                            saveSession();
+                                        }
                                     }
                                     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
                                     cloudStatus = 'Cloud Sync Aktif';
@@ -841,13 +890,13 @@
                 return `
                     <div class="auth-screen">
                         <div class="auth-card">
-                            <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
-                                <div class="brand-badge">
-                                    ${state.academy.photoUrl ? `<img src="${escapeHtml(state.academy.photoUrl)}" alt="Foto Akademi" onerror="this.style.display='none';this.parentNode.textContent='THF';">` : 'THF'}
+                            <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:20px;">
+                                <div class="brand-badge" style="width:108px;height:108px;border-radius:20px;background:#0b132b;border:2px solid #06b6d4;box-shadow:0 8px 24px rgba(6,182,212,0.22);padding:4px;">
+                                    ${renderLogoImgOrSvg(state.academy.photoUrl)}
                                 </div>
                                 <div>
-                                    <div class="brand-title" style="font-size:17px;">${escapeHtml(state.academy.name)}</div>
-                                    <div class="brand-sub">Sistem Manajemen Akademi & Keuangan</div>
+                                    <div class="brand-title" style="font-size:19px;letter-spacing:0.01em;">Basketball Academy Management</div>
+                                    <div class="brand-sub" style="margin-top:2px;">Sistem Manajemen Akademi &amp; Keuangan</div>
                                 </div>
                             </div>
                             <div class="auth-tabs">
@@ -876,7 +925,7 @@
                         <header style="background:#0b132b;color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;">
                             <div style="display:flex;align-items:center;gap:10px;">
                                 <div class="brand-badge" style="width:36px;height:36px;font-size:13px;">
-                                    ${state.academy.photoUrl ? `<img src="${escapeHtml(state.academy.photoUrl)}" alt="Foto Akademi" onerror="this.style.display='none';this.parentNode.textContent='THF';">` : 'THF'}
+                                    ${renderLogoImgOrSvg(state.academy.photoUrl)}
                                 </div>
                                 <div>
                                     <div style="font-size:11px;color:#fb923c;font-weight:700;">PORTAL ORANG TUA / WALI ATLET</div>
@@ -1024,7 +1073,7 @@
                                 <h3 class="card-title">Profil & Foto Akademi</h3>
                                 <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
                                     <div class="brand-badge" style="width:84px;height:84px;font-size:24px;border-radius:16px;">
-                                        ${state.academy.photoUrl ? `<img src="${escapeHtml(state.academy.photoUrl)}" alt="Foto Akademi" onerror="this.style.display='none';this.parentNode.textContent='THF';">` : 'THF'}
+                                        ${renderLogoImgOrSvg(state.academy.photoUrl)}
                                     </div>
                                     <div style="display:flex;flex-direction:column;gap:6px;">
                                         <label style="display:block;font-size:12px;font-weight:700;">Pilih Foto dari Galeri / Perangkat (Otomatis Terkompresi & Tersimpan)</label>
@@ -2298,9 +2347,9 @@
                             <aside class="sidebar ${mobileMenuOpen ? 'open' : ''}">
                                 <div>
                                     <div class="sidebar-brand">
-                                        <div class="brand-badge">${state.academy.photoUrl ? `<img src="${escapeHtml(state.academy.photoUrl)}" alt="Foto Akademi" onerror="this.style.display='none';this.parentNode.textContent='THF';">` : 'THF'}</div>
-                                        <div>
-                                            <div class="brand-title">${escapeHtml(state.academy.name)}</div>
+                                    <div class="brand-badge">${renderLogoImgOrSvg(state.academy.photoUrl)}</div>
+                                    <div>
+                                        <div class="brand-title">${escapeHtml(state.academy.name)}</div>
                                             <div class="brand-sub">${escapeHtml(state.academy.city)}</div>
                                         </div>
                                     </div>
@@ -2397,13 +2446,14 @@
                         if (!found) { showToast('Email/No. HP atau PIN salah.', 'error'); return; }
                         currentUser = found; parentPhone = null; isAuthenticated = true;
                         activeTab = getEffectiveRoleMenus(found)[0] || 'dashboard';
+                        saveSession();
                         showToast('Selamat datang, ' + found.name);
                     });
                 }
 
                 document.querySelectorAll('.quick-role-btn').forEach(btn => btn.addEventListener('click', () => {
                     const found = state.users.find(u => u.id === btn.dataset.uid);
-                    if (found) { currentUser = found; parentPhone = null; isAuthenticated = true; activeTab = getEffectiveRoleMenus(found)[0] || 'dashboard'; showToast('Masuk sebagai ' + found.role); }
+                    if (found) { currentUser = found; parentPhone = null; isAuthenticated = true; activeTab = getEffectiveRoleMenus(found)[0] || 'dashboard'; saveSession(); showToast('Masuk sebagai ' + found.role); }
                 }));
 
                 const parentForm = document.getElementById('auth-parent-form');
@@ -2412,7 +2462,7 @@
                         e.preventDefault();
                         const phoneVal = normalizePhone(document.getElementById('parent-phone-input').value);
                         if (!state.athletes.some(a => normalizePhone(a.parentPhone) === phoneVal)) { showToast('Nomor HP Wali tidak ditemukan.', 'error'); return; }
-                        parentPhone = phoneVal; isAuthenticated = true; showToast('Masuk ke Portal Wali Atlet');
+                        parentPhone = phoneVal; isAuthenticated = true; saveSession(); showToast('Masuk ke Portal Wali Atlet');
                     });
                 }
 
@@ -2426,13 +2476,14 @@
                         state.academy = { id: 'acad-' + Date.now(), name: acadName, photoUrl: 'https://placehold.co/160x160/ea580c/ffffff?text=KLUB', district: document.getElementById('reg-district').value.trim() || '-', city: document.getElementById('reg-city').value.trim() || '-', docs: [] };
                         state.athletes = []; state.coaches = []; state.partners = []; state.transactions = []; state.pendingTxDeletions = []; state.deletedTransactionsHistory = []; state.trainings = []; state.events = []; state.inventory = []; state.equipmentLoans = [];
                         currentUser = admUser; isAuthenticated = true; activeTab = 'academy';
+                        saveSession();
                         persistState(); showToast('Akademi ' + acadName + ' didaftarkan.');
                     });
                 }
 
                 document.querySelectorAll('.auth-tab').forEach(tab => tab.addEventListener('click', () => { authMode = tab.dataset.mode; safeRender(); }));
                 const parentLogout = document.getElementById('parent-logout-btn');
-                if (parentLogout) parentLogout.addEventListener('click', () => { parentPhone = null; isAuthenticated = false; authMode = 'login'; safeRender(); });
+                if (parentLogout) parentLogout.addEventListener('click', () => { currentUser = null; parentPhone = null; isAuthenticated = false; authMode = 'login'; clearSession(); safeRender(); });
                 const mobileBtn = document.getElementById('mobile-menu-btn');
                 if (mobileBtn) mobileBtn.addEventListener('click', () => { mobileMenuOpen = !mobileMenuOpen; safeRender(); });
                 const backdrop = document.getElementById('sidebar-backdrop');
@@ -2440,15 +2491,13 @@
                 const roleSwitcher = document.getElementById('role-switcher');
                 if (roleSwitcher) roleSwitcher.addEventListener('change', (e) => {
                     const found = state.users.find(u => u.id === e.target.value);
-                    if (found) { currentUser = found; activeTab = getEffectiveRoleMenus(found)[0] || 'dashboard'; showToast('Peran aktif: ' + found.role); }
+                    if (found) { currentUser = found; activeTab = getEffectiveRoleMenus(found)[0] || 'dashboard'; saveSession(); showToast('Peran aktif: ' + found.role); }
                 });
-                document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => { activeTab = btn.dataset.tab; mobileMenuOpen = false; safeRender(); }));
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => { activeTab = btn.dataset.tab; mobileMenuOpen = false; saveSession(); safeRender(); }));
                 const openParentBtn = document.getElementById('open-parent-portal-btn');
-                if (openParentBtn) openParentBtn.addEventListener('click', () => { parentPhone = normalizePhone((state.athletes[0] && state.athletes[0].parentPhone) || '081298765401'); isAuthenticated = true; safeRender(); });
+                if (openParentBtn) openParentBtn.addEventListener('click', () => { parentPhone = normalizePhone((state.athletes[0] && state.athletes[0].parentPhone) || '081298765401'); isAuthenticated = true; saveSession(); safeRender(); });
                 const logoutBtn = document.getElementById('logout-btn');
-                if (logoutBtn) logoutBtn.addEventListener('click', () => { isAuthenticated = false; authMode = 'login'; safeRender(); });
-
-                // Academy
+                if (logoutBtn) logoutBtn.addEventListener('click', () => { currentUser = null; parentPhone = null; isAuthenticated = false; authMode = 'login'; clearSession(); safeRender(); });
                 document.querySelectorAll('.academy-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeAcademySubTab = btn.dataset.subtab; safeRender(); }));
                 const photoFileInput = document.getElementById('acad-photo-file');
                 if (photoFileInput) photoFileInput.addEventListener('change', (e) => {
@@ -3049,7 +3098,7 @@
                     persistState(); showToast('Pengaturan akun (Email, Nomor HP, PIN) disimpan.');
                 });
                 const setLogout = document.getElementById('settings-logout-btn');
-                if (setLogout) setLogout.addEventListener('click', () => { isAuthenticated = false; authMode = 'login'; safeRender(); });
+                if (setLogout) setLogout.addEventListener('click', () => { currentUser = null; parentPhone = null; isAuthenticated = false; authMode = 'login'; clearSession(); safeRender(); });
                 const toggleResetAppr = document.getElementById('toggle-reset-approval-btn');
                 if (toggleResetAppr) toggleResetAppr.addEventListener('click', () => {
                     const role = currentUser.role;
