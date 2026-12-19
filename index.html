@@ -156,9 +156,10 @@
 
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
         .field label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
-        .field input, .field select {
+        .field input, .field select, .field textarea {
             width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1;
             border-radius: 10px; font-size: 13px; background: #ffffff; color: var(--text-main);
+            font-family: inherit;
         }
 
         .btn {
@@ -173,7 +174,6 @@
         .btn-light { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
         .btn-light:hover { background: #e2e8f0; }
         .btn-danger { background: var(--danger); color: #ffffff; }
-        .btn-success { background: var(--success); color: #ffffff; }
         .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 8px; }
 
         .table-wrap { overflow-x: auto; }
@@ -195,13 +195,12 @@
         .list-item {
             padding: 12px; border: 1px solid var(--border); border-radius: 12px;
             background: #f8fafc; display: flex; align-items: center; justify-content: space-between;
-            gap: 12px; margin-bottom: 10px;
+            gap: 12px; margin-bottom: 10px; flex-wrap: wrap;
         }
 
         .month-pill {
             display: inline-block; padding: 3px 7px; border-radius: 7px;
             font-size: 10.5px; font-weight: 700; border: none; cursor: pointer;
-            white-space: nowrap;
         }
         .month-pill.paid { background: var(--success-soft); color: var(--success); }
         .month-pill.unpaid { background: var(--danger-soft); color: var(--danger); }
@@ -262,13 +261,10 @@
             z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px;
         }
         .modal-box {
-            width: 100%; max-width: 540px; background: #ffffff;
+            width: 100%; max-width: 520px; background: #ffffff;
             border-radius: 16px; padding: 20px; box-shadow: var(--shadow-md);
             max-height: 90vh; overflow-y: auto;
         }
-
-        .salary-cell { min-width: 118px; }
-        .salary-cell-amt { font-weight: 700; font-size: 11.5px; color: #0f172a; margin-bottom: 4px; white-space: nowrap; }
 
         @media (max-width: 900px) {
             .grid-4, .grid-2 { grid-template-columns: 1fr; }
@@ -374,6 +370,7 @@
                     appliedScheduledDate: '',
                     selectedYear: 2026
                 },
+                partnerPayrollYear: 2026,
                 athletes: [
                     { id: 'ath-1', name: 'Rafi Pratama', dob: '2014-05-12', gender: 'Putra', phone: '081234567801', parentPhone: '081298765401', address: 'Jl. Melawai No.12, Jakarta Selatan', active: true, unpaidMonths: 0, sppLedger: { 2026: buildInitialSppLedger(0) } },
                     { id: 'ath-2', name: 'Alya Putri Ramadhani', dob: '2012-08-21', gender: 'Putri', phone: '', parentPhone: '081298765402', address: 'Jl. Radio Dalam No.45, Jakarta Selatan', active: true, unpaidMonths: 2, sppLedger: { 2026: buildInitialSppLedger(2) } },
@@ -381,16 +378,16 @@
                     { id: 'ath-4', name: 'Dimas Anggara', dob: '2014-11-03', gender: 'Putra', phone: '', parentPhone: '081298765404', address: 'Jl. Gandaria Tengah No.22, Jakarta Selatan', active: true, unpaidMonths: 1, sppLedger: { 2026: buildInitialSppLedger(1) } }
                 ],
                 coaches: [
-                    { id: 'c-1', name: 'Coach Rizky Ramadhan', license: 'Lisensi B', feePerSession: 250000, monthlySalary: 2000000, phone: '081311112222', pin: '112233', alsoPartner: true, partnerRole: 'Sarpras', photoUrl: '' },
-                    { id: 'c-2', name: 'Coach Andi Saputra', license: 'Lisensi C', feePerSession: 175000, monthlySalary: 1400000, phone: '081333334444', pin: '445566', alsoPartner: false, partnerRole: '', photoUrl: '' },
-                    { id: 'c-3', name: 'Coach Sarah Wijaya', license: 'Lisensi A', feePerSession: 350000, monthlySalary: 2800000, phone: '081355556666', pin: '778899', alsoPartner: false, partnerRole: '', photoUrl: '' }
+                    { id: 'c-1', name: 'Coach Rizky Ramadhan', license: 'Lisensi B', feePerSession: 250000, monthlySalary: 2000000, phone: '081311112222', pin: '112233', alsoPartner: true },
+                    { id: 'c-2', name: 'Coach Andi Saputra', license: 'Lisensi C', feePerSession: 175000, monthlySalary: 1400000, phone: '081333334444', pin: '445566', alsoPartner: false },
+                    { id: 'c-3', name: 'Coach Sarah Wijaya', license: 'Lisensi A', feePerSession: 350000, monthlySalary: 2800000, phone: '081355556666', pin: '778899', alsoPartner: false }
                 ],
                 partners: [
-                    { id: 'p-1', name: 'Hendra Wijaya', role: 'Ketua', monthlySalary: 1500000, phone: '081111110001', pin: '123456', photoUrl: '', salaryByYear: {} },
-                    { id: 'p-2', name: 'Rina Kusuma', role: 'Wakil', monthlySalary: 1200000, phone: '081111110002', pin: '123456', photoUrl: '', salaryByYear: {} },
-                    { id: 'p-3', name: 'Dewi Lestari', role: 'Bendahara', monthlySalary: 1200000, phone: '081111110003', pin: '123456', photoUrl: '', salaryByYear: {} },
-                    { id: 'p-4', name: 'Siti Aminah', role: 'Sekretaris', monthlySalary: 1100000, phone: '081111110004', pin: '123456', photoUrl: '', salaryByYear: {} },
-                    { id: 'p-5', name: 'Coach Rizky Ramadhan', role: 'Sarpras', monthlySalary: 900000, phone: '081311112222', pin: '112233', photoUrl: '', salaryByYear: {} }
+                    { id: 'p-1', name: 'Hendra Wijaya', role: 'Ketua', monthlySalary: 1500000, phone: '081111110001', pin: '123456', customSalaries: {} },
+                    { id: 'p-2', name: 'Rina Kusuma', role: 'Wakil', monthlySalary: 1200000, phone: '081111110002', pin: '123456', customSalaries: {} },
+                    { id: 'p-3', name: 'Dewi Lestari', role: 'Bendahara', monthlySalary: 1200000, phone: '081111110003', pin: '123456', customSalaries: {} },
+                    { id: 'p-4', name: 'Siti Aminah', role: 'Sekretaris', monthlySalary: 1100000, phone: '081111110004', pin: '123456', customSalaries: {} },
+                    { id: 'p-5', name: 'Coach Rizky Ramadhan', role: 'Sarpras', monthlySalary: 900000, phone: '081311112222', pin: '112233', customSalaries: {} }
                 ],
                 transactions: [
                     { id: 'tx-1', type: 'Pemasukan', category: 'SPP', targetName: 'Rafi Pratama', sppMonthsPaid: 1, description: 'SPP 1 Bulan (Des) - Rafi Pratama', amount: 450000, date: '2026-12-02', status: 'Lunas' },
@@ -398,6 +395,8 @@
                     { id: 'tx-3', type: 'Pemasukan', category: 'Donasi', targetName: '-', sppMonthsPaid: 0, description: 'Sponsor Jersey Tahunan PT Sinar Jaya', amount: 5000000, date: '2026-12-01', status: 'Lunas' },
                     { id: 'tx-4', type: 'Pengeluaran', category: 'Sewa', targetName: '-', sppMonthsPaid: 0, description: 'Sewa GOR Bulungan 4 Sesi', amount: 1600000, date: '2026-12-04', status: 'Lunas' }
                 ],
+                pendingTxDeletions: [],
+                deletedTransactionsHistory: [],
                 trainings: [
                     { id: 'tr-1', title: 'Fundamental Dribbling & Shooting', type: 'Latihan Rutin', category: 'Mix', group: 'KU-12', kuList: ['KU-12'], coachIds: ['c-1', 'c-2'], coachAttendance: { 'c-1': true, 'c-2': true }, location: 'GOR Bulungan Lapangan A', date: '2026-12-16', startTime: '16:00', endTime: '18:00', attendance: { 'ath-1': true, 'ath-4': false } },
                     { id: 'tr-2', title: 'Scrimmage & Transition Defense', type: 'Sparing', category: 'Putra', group: 'KU-16', kuList: ['KU-16'], coachIds: ['c-1', 'c-3'], coachAttendance: { 'c-1': true, 'c-3': false }, location: 'Hall Basket Blok S', date: '2026-12-18', startTime: '18:30', endTime: '20:30', attendance: { 'ath-3': true } }
@@ -427,6 +426,8 @@
                     merged.academy = Object.assign(cloneInitial().academy, parsed.academy || {});
                     merged.resetApprovals = Object.assign({ Ketua: false, Wakil: false, Bendahara: false }, parsed.resetApprovals || {});
                     merged.pendingLicenseApprovals = Array.isArray(parsed.pendingLicenseApprovals) ? parsed.pendingLicenseApprovals : [];
+                    merged.pendingTxDeletions = Array.isArray(parsed.pendingTxDeletions) ? parsed.pendingTxDeletions : [];
+                    merged.deletedTransactionsHistory = Array.isArray(parsed.deletedTransactionsHistory) ? parsed.deletedTransactionsHistory : [];
                     return merged;
                 } catch (_) {
                     return cloneInitial();
@@ -446,13 +447,13 @@
             let activeCoachSubTab = 'coaches';
             let activeFinanceSubTab = 'input';
             let activeTrainingSubTab = 'list';
-            let partnerPayrollYear = 2026;
-            let editingPartnerSalaryId = null;
             let mobileMenuOpen = false;
             let returningLoanId = null;
             let editingEventId = null;
             let editingCoachId = null;
             let editingPartnerId = null;
+            let editingPartnerSalaryId = null;
+            let deletingTxId = null;
             let toastData = null;
             let toastTimer = null;
 
@@ -492,6 +493,8 @@
                                     merged.academy = Object.assign(cloneInitial().academy, remoteState.academy || {});
                                     merged.resetApprovals = Object.assign({ Ketua: false, Wakil: false, Bendahara: false }, remoteState.resetApprovals || {});
                                     merged.pendingLicenseApprovals = Array.isArray(remoteState.pendingLicenseApprovals) ? remoteState.pendingLicenseApprovals : [];
+                                    merged.pendingTxDeletions = Array.isArray(remoteState.pendingTxDeletions) ? remoteState.pendingTxDeletions : [];
+                                    merged.deletedTransactionsHistory = Array.isArray(remoteState.deletedTransactionsHistory) ? remoteState.deletedTransactionsHistory : [];
                                     state = merged;
                                     if (currentUser) {
                                         const refreshed = state.users.find(u => u.id === currentUser.id);
@@ -531,101 +534,90 @@
             function formatRp(num) { return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID'); }
             function normalizePhone(val) { return String(val || '').replace(/\D/g, ''); }
 
-            function compressImageFile(file, maxDim = 480, quality = 0.78) {
-                return new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-                    reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
-                    reader.onload = () => {
-                        const img = new Image();
-                        img.onerror = () => resolve(String(reader.result || ''));
-                        img.onload = () => {
-                            try {
-                                let w = img.width;
-                                let h = img.height;
-                                if (w > maxDim || h > maxDim) {
-                                    if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-                                    else { w = Math.round((w * maxDim) / h); h = maxDim; }
-                                }
-                                const canvas = document.createElement('canvas');
-                                canvas.width = w;
-                                canvas.height = h;
-                                const ctx = canvas.getContext('2d');
-                                ctx.drawImage(img, 0, 0, w, h);
-                                resolve(canvas.toDataURL('image/jpeg', quality));
-                            } catch (_) {
-                                resolve(String(reader.result || ''));
-                            }
-                        };
-                        img.src = String(reader.result || '');
+            function compressImage(file, maxSize, callback) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > height) {
+                            if (width > maxSize) { height = Math.round(height * (maxSize / width)); width = maxSize; }
+                        } else {
+                            if (height > maxSize) { width = Math.round(width * (maxSize / height)); height = maxSize; }
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        callback(canvas.toDataURL('image/jpeg', 0.8));
                     };
-                    reader.readAsDataURL(file);
-                });
+                    img.onerror = () => callback(String(e.target.result || ''));
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
             }
 
-            function downloadImageDataUrl(dataUrl, filename) {
-                if (!dataUrl) { showToast('Belum ada foto untuk diunduh.', 'error'); return; }
-                try {
-                    const a = document.createElement('a');
-                    a.href = dataUrl;
-                    a.download = filename || 'foto.jpg';
-                    a.target = '_blank';
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    showToast('Foto sedang diunduh ke perangkat Anda.');
-                } catch (_) {
-                    showToast('Gagal mengunduh foto.', 'error');
-                }
+            function downloadImage(dataUrl, filename) {
+                if (!dataUrl) return;
+                const a = document.createElement('a');
+                a.href = dataUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
             }
 
-            function getCoachLinkedPartner(coach) {
-                if (!coach) return null;
-                const cPhone = normalizePhone(coach.phone);
-                if (cPhone) {
-                    const byPhone = state.partners.find(p => normalizePhone(p.phone) === cPhone);
-                    if (byPhone) return byPhone;
-                }
-                return state.partners.find(p => p.name.toLowerCase() === coach.name.toLowerCase()) || null;
+            function getPartnerMatchByPhone(phone) {
+                const clean = normalizePhone(phone);
+                if (!clean) return null;
+                return state.partners.find(p => normalizePhone(p.phone) === clean) || null;
             }
 
-            function getPartnerLinkedCoach(partner) {
-                if (!partner) return null;
-                const pPhone = normalizePhone(partner.phone);
-                if (pPhone) {
-                    const byPhone = state.coaches.find(c => normalizePhone(c.phone) === pPhone);
-                    if (byPhone) return byPhone;
-                }
-                return state.coaches.find(c => c.name.toLowerCase() === partner.name.toLowerCase()) || null;
-            }
-
-            function ensurePartnerYearSalaries(partner, year) {
-                partner.salaryByYear = partner.salaryByYear || {};
-                const yKey = String(year || partnerPayrollYear || 2026);
-                if (!partner.salaryByYear[yKey]) {
-                    const base = Number(partner.monthlySalary) || 0;
-                    const map = {};
-                    FULL_MONTHS.forEach(m => { map[m] = base; });
-                    partner.salaryByYear[yKey] = map;
-                }
-                return partner.salaryByYear[yKey];
+            function getCoachMatchByPhone(phone) {
+                const clean = normalizePhone(phone);
+                if (!clean) return null;
+                return state.coaches.find(c => normalizePhone(c.phone) === clean) || null;
             }
 
             function getPartnerMonthSalary(partner, year, monthName) {
-                const map = ensurePartnerYearSalaries(partner, year);
-                return Number(map[monthName] !== undefined ? map[monthName] : partner.monthlySalary) || 0;
+                const yKey = String(year || state.partnerPayrollYear || 2026);
+                if (partner.customSalaries && partner.customSalaries[yKey] && partner.customSalaries[yKey][monthName] !== undefined) {
+                    return Number(partner.customSalaries[yKey][monthName]) || 0;
+                }
+                return Number(partner.monthlySalary) || 0;
             }
 
-            function isPartnerMonthPaid(partnerName, monthLabel, year) {
-                const yStr = String(year || partnerPayrollYear || 2026);
-                return state.transactions.some(tx =>
-                    tx.category === 'Honor' &&
-                    String(tx.targetName || '').toLowerCase() === String(partnerName || '').toLowerCase() &&
-                    (
-                        (tx.payrollMonth === monthLabel && (!tx.payrollYear || String(tx.payrollYear) === yStr)) ||
-                        (String(tx.description || '').includes(`(${monthLabel} ${yStr})`)) ||
-                        (String(tx.description || '').includes(`(${monthLabel})`) && String(tx.date || '').startsWith(yStr))
-                    )
+            function isPartnerMonthPaid(partnerName, year, monthName) {
+                const yStr = String(year || state.partnerPayrollYear || 2026);
+                return state.transactions.some(
+                    tx => tx.category === 'Honor' &&
+                        String(tx.targetName || '').toLowerCase() === String(partnerName || '').toLowerCase() &&
+                        (
+                            (tx.payrollMonth === monthName && (!tx.payrollYear || String(tx.payrollYear) === yStr)) ||
+                            (String(tx.description || '').includes('(' + monthName + ')') && String(tx.date || '').startsWith(yStr)) ||
+                            (String(tx.description || '').includes('(' + monthName + ' ' + yStr + ')'))
+                        )
                 );
+            }
+
+            function getRequiredTxDeleteApproverLabel(role) {
+                if (role === 'Bendahara') return 'Ketua / Admin Utama';
+                if (role === 'Ketua' || role === 'Admin Utama') return 'Bendahara';
+                if (role === 'Wakil') return 'Ketua / Admin Utama / Bendahara';
+                return 'Ketua / Admin Utama / Bendahara';
+            }
+
+            function canUserApproveTxDeletion(user, req) {
+                if (!user || !req) return false;
+                if (user.id === req.requestedById) return false;
+                const uRole = user.role;
+                const reqRole = req.requestedByRole;
+                if (reqRole === 'Bendahara') return uRole === 'Ketua' || uRole === 'Admin Utama';
+                if (reqRole === 'Ketua' || reqRole === 'Admin Utama') return uRole === 'Bendahara';
+                if (reqRole === 'Wakil') return uRole === 'Ketua' || uRole === 'Admin Utama' || uRole === 'Bendahara';
+                return uRole === 'Ketua' || uRole === 'Admin Utama' || uRole === 'Bendahara';
             }
 
             function calculateKU(dobStr) {
@@ -795,7 +787,7 @@
                         </form>
                         ${isDemoAccount ? `
                             <div style="margin-top:16px;padding-top:14px;border-top:1px solid #1e293b;">
-                                <p style="font-size:11px;color:#94a3b8;margin-bottom:8px;">Akses Cepat Peran Demo (PIN: 123456):</p>
+                                <p style="font-size:11px;color:#94a3b8;margin-bottom:8px;">Akses Cepat Peran (Demo PIN: 123456):</p>
                                 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;">
                                     ${state.users.map(u => `
                                         <button type="button" class="btn btn-light btn-sm quick-role-btn" data-uid="${escapeHtml(u.id)}" style="justify-content:flex-start;text-align:left;background:#1e293b;color:#f8fafc;border-color:#334155;">
@@ -981,7 +973,7 @@
                         </div>
 
                         <div class="card">
-                            <h3 class="card-title" style="margin-bottom:2px;">Rekap Tabel Kehadiran Pelatih & Rincian Gaji (${escapeHtml(defaultMonth)} 2026)</h3>
+                            <h3 class="card-title" style="margin-bottom:2px;">Rekap Tabel Kehadiran Pelatih & Rincian Gaji (${escapeHtml(defaultMonth)} ${state.sppConfig.selectedYear || 2026})</h3>
                             <div class="stat-note" style="margin-bottom:12px;">Rincian otomatis dihitung dari sesi latihan yang dihadiri (0 sesi = Rp 0).</div>
                             <div class="table-wrap">
                                 <table>
@@ -1031,17 +1023,15 @@
                             <div class="card">
                                 <h3 class="card-title">Profil & Foto Akademi</h3>
                                 <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
-                                    <div class="brand-badge" style="width:76px;height:76px;font-size:22px;border-radius:16px;">
+                                    <div class="brand-badge" style="width:84px;height:84px;font-size:24px;border-radius:16px;">
                                         ${state.academy.photoUrl ? `<img src="${escapeHtml(state.academy.photoUrl)}" alt="Foto Akademi" onerror="this.style.display='none';this.parentNode.textContent='THF';">` : 'THF'}
                                     </div>
-                                    <div style="display:flex;flex-direction:column;gap:8px;">
-                                        <div>
-                                            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Unggah Foto / Logo dari Galeri (Otomatis Terkompresi & Tersimpan)</label>
-                                            <input type="file" id="acad-photo-file" accept="image/*" style="font-size:12px;">
-                                        </div>
-                                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                                            <button type="button" id="download-acad-photo-btn" class="btn btn-light btn-sm">Unduh Foto</button>
-                                            <button type="button" id="remove-acad-photo-btn" class="btn btn-danger btn-sm">Hapus Foto</button>
+                                    <div style="display:flex;flex-direction:column;gap:6px;">
+                                        <label style="display:block;font-size:12px;font-weight:700;">Pilih Foto dari Galeri / Perangkat (Otomatis Terkompresi & Tersimpan)</label>
+                                        <input type="file" id="acad-photo-file" accept="image/*" style="font-size:12px;">
+                                        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                                            ${state.academy.photoUrl ? `<button type="button" id="download-acad-photo-btn" class="btn btn-light btn-sm">Unduh Foto</button>` : ''}
+                                            ${state.academy.photoUrl ? `<button type="button" id="remove-acad-photo-btn" class="btn btn-danger btn-sm">Hapus Foto</button>` : ''}
                                         </div>
                                     </div>
                                 </div>
@@ -1242,14 +1232,10 @@
                                             <label for="coach-also-partner" style="margin:0;cursor:pointer;">Rangkap sbg Mitra</label>
                                         </div>
                                         <div class="field hidden" id="coach-partner-role-wrap">
-                                            <label>Pilih Jabatan Mitra *</label>
+                                            <label>Jabatan Mitra *</label>
                                             <select id="coach-partner-role">
                                                 ${PARTNER_ROLES.map(r => `<option value="${r}" ${r === 'Sarpras' ? 'selected' : ''}>${r}</option>`).join('')}
                                             </select>
-                                        </div>
-                                        <div class="field hidden" id="coach-partner-salary-wrap">
-                                            <label>Gaji Mitra / Bulan (Rp)</label>
-                                            <input type="number" id="coach-partner-salary" value="900000" min="0">
                                         </div>
                                         <div class="field" style="display:flex;align-items:flex-end;">
                                             <button type="submit" class="btn btn-primary" style="width:100%;">+ Simpan Pelatih</button>
@@ -1271,13 +1257,12 @@
                                             ${state.coaches.map(c => {
                                                 const s = getCoachSessionSummary(c.id);
                                                 const paidMonth = getPaidMonthNote(c.name, defaultMonth);
-                                                const linkedPartner = getCoachLinkedPartner(c);
+                                                const matchedPartner = getPartnerMatchByPhone(c.phone);
+                                                const isDual = Boolean(c.alsoPartner || matchedPartner);
+                                                const partnerRoleLabel = matchedPartner ? matchedPartner.role : (c.partnerRole || 'Mitra');
                                                 return `
                                                     <tr>
-                                                        <td>
-                                                            <strong>${escapeHtml(c.name)}</strong>
-                                                            ${linkedPartner ? `<br><span class="badge badge-blue">Pelatih &amp; Mitra (${escapeHtml(linkedPartner.role)})</span>` : (c.alsoPartner ? `<br><span class="badge badge-blue">Pelatih &amp; Mitra (${escapeHtml(c.partnerRole || 'Mitra')})</span>` : '')}
-                                                        </td>
+                                                        <td><strong>${escapeHtml(c.name)}</strong>${isDual ? `<br><span class="badge badge-blue">Pelatih &amp; Mitra (${escapeHtml(partnerRoleLabel)})</span>` : ''}</td>
                                                         <td><span class="badge badge-orange">${escapeHtml(c.license)}</span></td>
                                                         <td>${escapeHtml(c.phone || '-')}</td>
                                                         <td><strong>${formatRp(c.feePerSession)}</strong><br><span class="stat-note">${s.attendedSessions} sesi hadir</span></td>
@@ -1335,13 +1320,10 @@
                                         <tbody>
                                             ${state.partners.map(p => {
                                                 const paidMonth = getPaidMonthNote(p.name, defaultMonth);
-                                                const linkedCoach = getPartnerLinkedCoach(p);
+                                                const matchedCoach = getCoachMatchByPhone(p.phone);
                                                 return `
                                                     <tr>
-                                                        <td>
-                                                            <strong>${escapeHtml(p.name)}</strong>
-                                                            ${linkedCoach ? `<br><span class="badge badge-orange">Rangkap Pelatih &amp; Mitra (${escapeHtml(p.role)})</span>` : ''}
-                                                        </td>
+                                                        <td><strong>${escapeHtml(p.name)}</strong>${matchedCoach ? `<br><span class="badge badge-blue">Pelatih &amp; Mitra (${escapeHtml(p.role)})</span>` : ''}</td>
                                                         <td><span class="badge badge-blue">${escapeHtml(p.role)}</span></td>
                                                         <td>${escapeHtml(p.phone || '-')}</td>
                                                         <td><strong>${formatRp(p.monthlySalary)}</strong></td>
@@ -1369,7 +1351,7 @@
                             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
                                 <div>
                                     <h3 class="card-title" style="margin-bottom:2px;">Pembayaran Gaji Pelatih & Mitra (1 Klik)</h3>
-                                    <div class="stat-note">${isTreasurerOnly ? 'Mode Bendahara: Anda hanya dapat melakukan transaksi pembayaran gaji.' : 'Jika nomor HP pelatih dan mitra sama, sistem otomatis menandai keduanya saling merangkap jabatan.'}</div>
+                                    <div class="stat-note">${isTreasurerOnly ? 'Mode Bendahara: Anda hanya dapat melakukan transaksi pembayaran gaji.' : 'Pilih bulan pembayaran untuk langsung menandai status terbayar dan mencatat ke Buku Kas.'}</div>
                                 </div>
                                 <div style="display:flex;align-items:center;gap:8px;">
                                     <label style="font-size:12px;font-weight:700;">Bulan Gaji:</label>
@@ -1391,8 +1373,11 @@
                     const totals = getFinanceTotals();
                     const cfg = state.sppConfig;
                     const year = cfg.selectedYear || 2026;
+                    const pYear = state.partnerPayrollYear || 2026;
                     const defaultSppTotal = Number(cfg.monthlyFee) || 450000;
                     const defaultMonth = FULL_MONTHS[new Date().getMonth()] || 'Desember';
+                    const pendingDels = state.pendingTxDeletions || [];
+                    const delHistory = state.deletedTransactionsHistory || [];
 
                     let financeContentHtml = '';
                     if (activeFinanceSubTab === 'input') {
@@ -1481,6 +1466,35 @@
                         `;
                     } else if (activeFinanceSubTab === 'kas') {
                         financeContentHtml = `
+                            ${pendingDels.length > 0 ? `
+                                <div class="card" style="border-color:#fde68a;background:#fffbeb;">
+                                    <h3 class="card-title" style="color:#b45309;margin-bottom:4px;">Persetujuan Penghapusan Transaksi (${pendingDels.length} Menunggu)</h3>
+                                    <p class="stat-note" style="margin-bottom:12px;">Bendahara/Wakil butuh persetujuan Ketua/Admin Utama. Ketua/Wakil/Admin Utama butuh persetujuan Bendahara.</p>
+                                    ${pendingDels.map(req => {
+                                        const tx = req.txSnapshot || {};
+                                        const canApprove = canUserApproveTxDeletion(currentUser, req);
+                                        const neededLabel = getRequiredTxDeleteApproverLabel(req.requestedByRole);
+                                        return `
+                                            <div class="list-item" style="background:#ffffff;">
+                                                <div>
+                                                    <span class="badge badge-amber">Menunggu: ${escapeHtml(neededLabel)}</span>
+                                                    <div style="font-weight:700;margin-top:4px;">${escapeHtml(tx.description || '-')} &mdash; <span style="color:${tx.type === 'Pemasukan' ? '#059669' : '#dc2626'};">${formatRp(tx.amount)}</span></div>
+                                                    <div class="stat-note">Tanggal Tx: ${escapeHtml(tx.date || '-')} &bull; Kategori: ${escapeHtml(tx.category || '-')}</div>
+                                                    <div class="stat-note">Diajukan oleh: <strong>${escapeHtml(req.requestedByName)} (${escapeHtml(req.requestedByRole)})</strong> pada ${escapeHtml(req.requestedAt)}</div>
+                                                    <div class="stat-note" style="color:#b91c1c;margin-top:2px;"><strong>Alasan:</strong> ${escapeHtml(req.reason)}</div>
+                                                </div>
+                                                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                                    ${canApprove ? `
+                                                        <button type="button" class="btn btn-primary btn-sm approve-tx-del-btn" data-id="${escapeHtml(req.id)}">Setujui Hapus</button>
+                                                        <button type="button" class="btn btn-danger btn-sm reject-tx-del-btn" data-id="${escapeHtml(req.id)}">Tolak</button>
+                                                    ` : `<span class="badge badge-blue">Menunggu ${escapeHtml(neededLabel)}</span>`}
+                                                </div>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            ` : ''}
+
                             <div class="card">
                                 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
                                     <h3 class="card-title" style="margin-bottom:0;">Buku Kas & Riwayat Transaksi</h3>
@@ -1498,16 +1512,60 @@
                                     <table>
                                         <thead><tr><th>Tanggal</th><th>Kategori</th><th>Uraian</th><th>Nominal</th><th>Status</th><th>Aksi</th></tr></thead>
                                         <tbody>
-                                            ${state.transactions.map(tx => `
-                                                <tr>
-                                                    <td>${escapeHtml(tx.date)}</td>
-                                                    <td><span class="badge ${tx.type === 'Pemasukan' ? 'badge-green' : 'badge-red'}">${escapeHtml(tx.category)}</span></td>
-                                                    <td><strong>${escapeHtml(tx.description)}</strong>${tx.targetName && tx.targetName !== '-' ? '<br><span class="stat-note">Pihak: ' + escapeHtml(tx.targetName) + '</span>' : ''}</td>
-                                                    <td style="font-weight:700;color:${tx.type === 'Pemasukan' ? '#059669' : '#dc2626'};">${tx.type === 'Pemasukan' ? '+' : '-'} ${formatRp(tx.amount)}</td>
-                                                    <td>${tx.status === 'Lunas' ? '<span class="badge badge-green">Lunas</span>' : `<button type="button" class="btn btn-light btn-sm mark-paid-btn" data-id="${escapeHtml(tx.id)}">Tandai Lunas</button>`}</td>
-                                                    <td><button type="button" class="btn btn-danger btn-sm del-tx-btn" data-id="${escapeHtml(tx.id)}">Hapus</button></td>
-                                                </tr>
-                                            `).join('')}
+                                            ${state.transactions.map(tx => {
+                                                const isPendingDel = pendingDels.some(r => r.txId === tx.id);
+                                                return `
+                                                    <tr>
+                                                        <td>${escapeHtml(tx.date)}</td>
+                                                        <td><span class="badge ${tx.type === 'Pemasukan' ? 'badge-green' : 'badge-red'}">${escapeHtml(tx.category)}</span></td>
+                                                        <td><strong>${escapeHtml(tx.description)}</strong>${tx.targetName && tx.targetName !== '-' ? '<br><span class="stat-note">Pihak: ' + escapeHtml(tx.targetName) + '</span>' : ''}</td>
+                                                        <td style="font-weight:700;color:${tx.type === 'Pemasukan' ? '#059669' : '#dc2626'};">${tx.type === 'Pemasukan' ? '+' : '-'} ${formatRp(tx.amount)}</td>
+                                                        <td>${tx.status === 'Lunas' ? '<span class="badge badge-green">Lunas</span>' : `<button type="button" class="btn btn-light btn-sm mark-paid-btn" data-id="${escapeHtml(tx.id)}">Tandai Lunas</button>`}</td>
+                                                        <td>
+                                                            ${isPendingDel
+                                                                ? `<span class="badge badge-amber">Menunggu Hapus</span>`
+                                                                : `<button type="button" class="btn btn-danger btn-sm open-del-tx-btn" data-id="${escapeHtml(tx.id)}">Hapus</button>`}
+                                                        </td>
+                                                    </tr>
+                                                `;
+                                            }).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        `;
+                    } else if (activeFinanceSubTab === 'histori_hapus') {
+                        financeContentHtml = `
+                            <div class="card">
+                                <div style="margin-bottom:12px;">
+                                    <h3 class="card-title" style="margin-bottom:2px;">Histori Penghapusan Transaksi (Permanen &amp; Transparan)</h3>
+                                    <div class="stat-note">Catatan penghapusan transaksi tidak dapat dihapus oleh siapa pun untuk menjaga transparansi keuangan.</div>
+                                </div>
+                                <div class="table-wrap">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Waktu Hapus</th>
+                                                <th>Transaksi Dihapus</th>
+                                                <th>Nominal</th>
+                                                <th>Diajukan Oleh</th>
+                                                <th>Disetujui Oleh</th>
+                                                <th>Keterangan Penghapusan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${delHistory.length === 0
+                                                ? '<tr><td colspan="6" class="stat-note">Belum ada transaksi yang dihapus.</td></tr>'
+                                                : delHistory.map(h => `
+                                                    <tr>
+                                                        <td style="white-space:nowrap;">${escapeHtml(h.deletedAt)}</td>
+                                                        <td><strong>${escapeHtml(h.txDescription)}</strong><br><span class="stat-note">${escapeHtml(h.txDate)} &bull; ${escapeHtml(h.txCategory)}</span></td>
+                                                        <td style="font-weight:700;color:${h.txType === 'Pemasukan' ? '#059669' : '#dc2626'};white-space:nowrap;">${formatRp(h.txAmount)}</td>
+                                                        <td>${escapeHtml(h.requestedByName)}<br><span class="badge badge-blue">${escapeHtml(h.requestedByRole)}</span></td>
+                                                        <td>${escapeHtml(h.approvedByName)}<br><span class="badge badge-green">${escapeHtml(h.approvedByRole)}</span></td>
+                                                        <td>${escapeHtml(h.reason)}</td>
+                                                    </tr>
+                                                `).join('')}
                                         </tbody>
                                     </table>
                                 </div>
@@ -1557,24 +1615,16 @@
                             </div>
                         `;
                     } else {
-                        // Tabel Gaji Mitra
-                        const pYear = Number(partnerPayrollYear) || 2026;
                         financeContentHtml = `
                             <div class="card">
-                                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+                                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
                                     <div>
                                         <h3 class="card-title" style="margin-bottom:2px;">Tabel Gaji Mitra (${pYear})</h3>
-                                        <div class="stat-note">Kelola nominal gaji bulanan tiap mitra dari Januari hingga Desember. Klik <strong>Bayar</strong> untuk mencatat langsung ke Buku Kas.</div>
+                                        <div class="stat-note">Klik tombol Bayar pada bulan tertentu atau Bayar Semua untuk langsung mencatat ke Buku Kas.</div>
                                     </div>
                                     <div style="display:flex;align-items:center;gap:8px;">
-                                        <label for="partner-payroll-year-input" style="font-size:12px;font-weight:700;">Tahun:</label>
-                                        <select id="partner-payroll-year-input" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;background:#fff;">
-                                            <option value="2024" ${pYear === 2024 ? 'selected' : ''}>2024</option>
-                                            <option value="2025" ${pYear === 2025 ? 'selected' : ''}>2025</option>
-                                            <option value="2026" ${pYear === 2026 ? 'selected' : ''}>2026</option>
-                                            <option value="2027" ${pYear === 2027 ? 'selected' : ''}>2027</option>
-                                            <option value="2028" ${pYear === 2028 ? 'selected' : ''}>2028</option>
-                                        </select>
+                                        <label style="font-size:12px;font-weight:700;">Cari Tahun:</label>
+                                        <input type="number" id="partner-payroll-year-input" value="${pYear}" min="2020" max="2035" style="width:92px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;">
                                     </div>
                                 </div>
                                 <div class="table-wrap">
@@ -1583,37 +1633,37 @@
                                             <tr>
                                                 <th>Nama</th>
                                                 <th>Jabatan</th>
-                                                ${FULL_MONTHS.map(m => `<th>${m}</th>`).join('')}
-                                                <th>Aksi</th>
+                                                ${FULL_MONTHS.map(m => `<th style="text-align:center;">${m}</th>`).join('')}
+                                                <th style="text-align:center;">Aksi</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             ${state.partners.length === 0
-                                                ? `<tr><td colspan="15" class="stat-note">Belum ada mitra terdaftar.</td></tr>`
+                                                ? '<tr><td colspan="15" class="stat-note">Belum ada data mitra pengurus.</td></tr>'
                                                 : state.partners.map(p => {
-                                                    const allPaid = FULL_MONTHS.every(m => isPartnerMonthPaid(p.name, m, pYear));
+                                                    const allPaid = FULL_MONTHS.every(m => isPartnerMonthPaid(p.name, pYear, m));
                                                     return `
                                                         <tr>
                                                             <td style="white-space:nowrap;"><strong>${escapeHtml(p.name)}</strong></td>
                                                             <td style="white-space:nowrap;"><span class="badge badge-blue">${escapeHtml(p.role)}</span></td>
                                                             ${FULL_MONTHS.map(m => {
                                                                 const amt = getPartnerMonthSalary(p, pYear, m);
-                                                                const paid = isPartnerMonthPaid(p.name, m, pYear);
+                                                                const paid = isPartnerMonthPaid(p.name, pYear, m);
                                                                 return `
-                                                                    <td class="salary-cell">
-                                                                        <div class="salary-cell-amt">${formatRp(amt)}</div>
+                                                                    <td style="text-align:center;white-space:nowrap;">
+                                                                        <div style="font-size:11px;font-weight:700;margin-bottom:4px;">${formatRp(amt)}</div>
                                                                         ${paid
-                                                                            ? `<span class="month-pill paid">Lunas</span>`
-                                                                            : `<button type="button" class="btn btn-primary btn-sm pay-partner-table-btn" data-id="${escapeHtml(p.id)}" data-month="${m}" data-year="${pYear}" data-amount="${amt}" style="padding:3px 8px;font-size:10.5px;">Bayar</button>`}
+                                                                            ? `<span class="badge badge-green">Lunas</span>`
+                                                                            : `<button type="button" class="btn btn-primary btn-sm pay-partner-table-btn" data-id="${escapeHtml(p.id)}" data-month="${m}" data-year="${pYear}" data-amount="${amt}">Bayar</button>`}
                                                                     </td>
                                                                 `;
                                                             }).join('')}
-                                                            <td style="white-space:nowrap;">
+                                                            <td style="white-space:nowrap;text-align:center;">
                                                                 <div style="display:flex;flex-direction:column;gap:6px;">
                                                                     ${allPaid
-                                                                        ? `<span class="badge badge-green" style="text-align:center;">Lunas Semua</span>`
-                                                                        : `<button type="button" class="btn btn-success btn-sm pay-all-partner-months-btn" data-id="${escapeHtml(p.id)}" data-year="${pYear}">Bayar Semua</button>`}
-                                                                    <button type="button" class="btn btn-dark btn-sm open-edit-partner-salary-btn" data-id="${escapeHtml(p.id)}" data-year="${pYear}">Edit Gaji</button>
+                                                                        ? `<span class="badge badge-green">Lunas Semua</span>`
+                                                                        : `<button type="button" class="btn btn-primary btn-sm pay-all-partner-btn" data-id="${escapeHtml(p.id)}" data-year="${pYear}">Bayar Semua</button>`}
+                                                                    <button type="button" class="btn btn-dark btn-sm open-edit-partner-salary-btn" data-id="${escapeHtml(p.id)}">Edit Gaji</button>
                                                                 </div>
                                                             </td>
                                                         </tr>
@@ -1640,9 +1690,10 @@
                         <div class="sub-tabs">
                             <button type="button" class="sub-tab-btn finance-subtab-btn ${activeFinanceSubTab === 'input' ? 'active' : ''}" data-subtab="input">Input & Pengaturan SPP</button>
                             <button type="button" class="sub-tab-btn finance-subtab-btn ${activeFinanceSubTab === 'monitoring' ? 'active' : ''}" data-subtab="monitoring">Monitoring SPP 1 Tahun</button>
-                            <button type="button" class="sub-tab-btn finance-subtab-btn ${activeFinanceSubTab === 'kas' ? 'active' : ''}" data-subtab="kas">Buku Kas</button>
+                            <button type="button" class="sub-tab-btn finance-subtab-btn ${activeFinanceSubTab === 'kas' ? 'active' : ''}" data-subtab="kas">Buku Kas${pendingDels.length ? ' (' + pendingDels.length + ')' : ''}</button>
+                            <button type="button" class="sub-tab-btn finance-subtab-btn ${activeFinanceSubTab === 'histori_hapus' ? 'active' : ''}" data-subtab="histori_hapus">Histori Hapus${delHistory.length ? ' (' + delHistory.length + ')' : ''}</button>
                             <button type="button" class="sub-tab-btn finance-subtab-btn ${activeFinanceSubTab === 'gaji' ? 'active' : ''}" data-subtab="gaji">Gaji Pelatih</button>
-                            <button type="button" class="sub-tab-btn finance-subtab-btn ${activeFinanceSubTab === 'gaji-mitra' ? 'active' : ''}" data-subtab="gaji-mitra">Gaji Mitra</button>
+                            <button type="button" class="sub-tab-btn finance-subtab-btn ${activeFinanceSubTab === 'gaji_mitra' ? 'active' : ''}" data-subtab="gaji_mitra">Gaji Mitra</button>
                         </div>
                         ${financeContentHtml}
                     `;
@@ -1866,18 +1917,13 @@
                             <div class="card" style="margin-bottom:0;">
                                 <h3 class="card-title">Edit Profil</h3>
                                 <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap;">
-                                    <div class="brand-badge" style="width:64px;height:64px;font-size:18px;border-radius:14px;">
+                                    <div class="brand-badge" style="width:68px;height:68px;font-size:20px;border-radius:14px;">
                                         ${currentUser.photoUrl ? `<img src="${escapeHtml(currentUser.photoUrl)}" alt="Foto Profil">` : escapeHtml((currentUser.name || 'U').slice(0, 2).toUpperCase())}
                                     </div>
-                                    <div style="display:flex;flex-direction:column;gap:8px;">
-                                        <div>
-                                            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Unggah Foto Profil dari Galeri</label>
-                                            <input type="file" id="set-photo-file" accept="image/*" style="font-size:12px;">
-                                        </div>
-                                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                                            <button type="button" id="download-profile-photo-btn" class="btn btn-light btn-sm">Unduh Foto</button>
-                                            <button type="button" id="remove-profile-photo-btn" class="btn btn-danger btn-sm">Hapus Foto</button>
-                                        </div>
+                                    <div style="display:flex;flex-direction:column;gap:6px;">
+                                        <label style="display:block;font-size:12px;font-weight:700;">Pilih Foto dari Galeri (Terkompresi Otomatis)</label>
+                                        <input type="file" id="set-photo-file" accept="image/*" style="font-size:12px;">
+                                        ${currentUser.photoUrl ? `<button type="button" id="download-user-photo-btn" class="btn btn-light btn-sm" style="width:fit-content;">Unduh Foto Profil</button>` : ''}
                                     </div>
                                 </div>
                                 <form id="settings-profile-form" class="form-grid">
@@ -2029,6 +2075,63 @@
                 `;
             }
 
+            function renderDeleteTxModal() {
+                if (!deletingTxId) return '';
+                const tx = state.transactions.find(t => t.id === deletingTxId);
+                if (!tx) return '';
+                const neededLabel = getRequiredTxDeleteApproverLabel(currentUser && currentUser.role);
+                return `
+                    <div class="modal-backdrop">
+                        <div class="modal-box">
+                            <h3 class="card-title" style="color:#dc2626;">Ajukan Penghapusan Transaksi</h3>
+                            <p class="stat-note" style="margin-bottom:10px;">
+                                Transaksi: <strong>${escapeHtml(tx.description)}</strong> (${formatRp(tx.amount)} &bull; ${escapeHtml(tx.date)})<br>
+                                Penghapusan membutuhkan persetujuan dari: <strong>${escapeHtml(neededLabel)}</strong>.
+                            </p>
+                            <form id="request-del-tx-form">
+                                <div class="field" style="margin-bottom:14px;">
+                                    <label>Keterangan / Alasan Penghapusan *</label>
+                                    <textarea id="del-tx-reason" rows="3" placeholder="Contoh: Salah input nominal / duplikasi pencatatan..." required></textarea>
+                                </div>
+                                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                                    <button type="button" id="cancel-del-tx-btn" class="btn btn-light">Batal</button>
+                                    <button type="submit" class="btn btn-danger">Ajukan Penghapusan</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderEditPartnerSalaryModal() {
+                if (!editingPartnerSalaryId) return '';
+                const partner = state.partners.find(p => p.id === editingPartnerSalaryId);
+                if (!partner) return '';
+                const pYear = state.partnerPayrollYear || 2026;
+                return `
+                    <div class="modal-backdrop">
+                        <div class="modal-box">
+                            <h3 class="card-title">Edit Gaji Per Bulan: ${escapeHtml(partner.name)} (${pYear})</h3>
+                            <p class="stat-note" style="margin-bottom:12px;">Ubah nominal gaji untuk masing-masing bulan. Perubahan akan langsung tampil pada Tabel Gaji Mitra.</p>
+                            <form id="edit-partner-salary-form">
+                                <div class="form-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:14px;">
+                                    ${FULL_MONTHS.map(m => `
+                                        <div class="field">
+                                            <label>${m} (Rp)</label>
+                                            <input type="number" class="partner-month-salary-input" data-month="${m}" value="${getPartnerMonthSalary(partner, pYear, m)}" min="0" required>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                                    <button type="button" id="cancel-edit-partner-salary-btn" class="btn btn-light">Batal</button>
+                                    <button type="submit" class="btn btn-primary">Simpan Semua Bulan</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }
+
             function renderEditCoachModal() {
                 if (!editingCoachId) return '';
                 const coach = state.coaches.find(c => c.id === editingCoachId);
@@ -2083,35 +2186,6 @@
                                 <div style="display:flex;justify-content:flex-end;gap:8px;">
                                     <button type="button" id="cancel-edit-partner-btn" class="btn btn-light">Batal</button>
                                     <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                `;
-            }
-
-            function renderEditPartnerSalaryModal() {
-                if (!editingPartnerSalaryId) return '';
-                const partner = state.partners.find(p => p.id === editingPartnerSalaryId);
-                if (!partner) return '';
-                const pYear = Number(partnerPayrollYear) || 2026;
-                return `
-                    <div class="modal-backdrop">
-                        <div class="modal-box">
-                            <h3 class="card-title">Edit Gaji Per Bulan (${pYear}) &mdash; ${escapeHtml(partner.name)}</h3>
-                            <p class="stat-note" style="margin-bottom:12px;">Jabatan: <strong>${escapeHtml(partner.role)}</strong>. Ubah nominal gaji untuk masing-masing bulan di bawah ini.</p>
-                            <form id="edit-partner-salary-form">
-                                <div class="form-grid" style="margin-bottom:14px;">
-                                    ${FULL_MONTHS.map((m, idx) => `
-                                        <div class="field">
-                                            <label>${m} (Rp)</label>
-                                            <input type="number" class="partner-month-salary-input" data-month="${m}" value="${getPartnerMonthSalary(partner, pYear, m)}" min="0" required>
-                                        </div>
-                                    `).join('')}
-                                </div>
-                                <div style="display:flex;justify-content:flex-end;gap:8px;">
-                                    <button type="button" id="cancel-edit-partner-salary-btn" class="btn btn-light">Batal</button>
-                                    <button type="submit" class="btn btn-primary">Simpan Gaji Tahunan</button>
                                 </div>
                             </form>
                         </div>
@@ -2242,7 +2316,7 @@
                                         <div class="role-box">
                                             <label>Akun Aktif</label>
                                             <div style="font-size:13px;font-weight:700;color:#fff;">${escapeHtml(currentUser.name)}</div>
-                                            <div class="role-desc">${escapeHtml(currentUser.displayRole || currentUser.role)}</div>
+                                            <div class="role-desc">${escapeHtml(currentUser.role)} &bull; ${escapeHtml(roleDesc)}</div>
                                         </div>
                                     `}
                                     <nav class="nav-list">
@@ -2258,7 +2332,7 @@
                             <main class="main-content">
                                 <div class="page-header">
                                     <div>
-                                        <span class="badge badge-orange">${escapeHtml(currentUser.displayRole || currentUser.role)}</span>
+                                        <span class="badge badge-orange">${escapeHtml(currentUser.role)}</span>
                                         <h1 class="page-title" style="margin-top:6px;">${escapeHtml(currentMenuLabel)}</h1>
                                         <p class="page-subtitle">${escapeHtml(state.academy.name)} &bull; ${escapeHtml(state.academy.district)}, ${escapeHtml(state.academy.city)}</p>
                                     </div>
@@ -2266,9 +2340,10 @@
                                 ${renderActiveSection()}
                             </main>
                         </div>
+                        ${renderDeleteTxModal()}
+                        ${renderEditPartnerSalaryModal()}
                         ${renderEditCoachModal()}
                         ${renderEditPartnerModal()}
-                        ${renderEditPartnerSalaryModal()}
                         ${renderReturnModal()}
                         ${renderEventRosterModal()}
                     `;
@@ -2301,37 +2376,26 @@
                         const idVal = document.getElementById('login-id').value.trim().toLowerCase();
                         const pinVal = document.getElementById('login-pin').value.trim();
                         const cleanPhone = normalizePhone(idVal);
-
-                        let found = state.users.find(u =>
-                            ((u.email && u.email.toLowerCase() === idVal) || (cleanPhone && normalizePhone(u.phone) === cleanPhone)) &&
-                            (u.pin || '123456') === pinVal
-                        );
-
+                        let found = state.users.find(u => ((u.email && u.email.toLowerCase() === idVal) || (cleanPhone && normalizePhone(u.phone) === cleanPhone)) && (u.pin || '123456') === pinVal);
                         if (!found && cleanPhone) {
                             const coachMatch = state.coaches.find(c => normalizePhone(c.phone) === cleanPhone && (c.pin || '123456') === pinVal);
                             const partnerMatch = state.partners.find(p => normalizePhone(p.phone) === cleanPhone && (p.pin || '123456') === pinVal);
                             if (coachMatch || partnerMatch) {
-                                const displayRole = (coachMatch && partnerMatch)
-                                    ? `Pelatih & Mitra (${partnerMatch.role})`
-                                    : (coachMatch ? 'Pelatih' : partnerMatch.role);
+                                const assignedRole = partnerMatch ? partnerMatch.role : 'Pelatih';
                                 found = {
-                                    id: 'login-' + cleanPhone,
+                                    id: coachMatch ? ('coach-' + coachMatch.id) : ('partner-' + partnerMatch.id),
                                     name: (coachMatch && coachMatch.name) || (partnerMatch && partnerMatch.name) || 'Pengurus',
                                     email: '',
                                     phone: cleanPhone,
                                     pin: pinVal,
-                                    role: partnerMatch ? partnerMatch.role : 'Pelatih',
-                                    displayRole: displayRole,
+                                    role: assignedRole,
                                     license: (coachMatch && coachMatch.license) || '-',
-                                    photoUrl: (coachMatch && coachMatch.photoUrl) || (partnerMatch && partnerMatch.photoUrl) || ''
+                                    photoUrl: ''
                                 };
                             }
                         }
-
                         if (!found) { showToast('Email/No. HP atau PIN salah.', 'error'); return; }
-                        currentUser = found;
-                        parentPhone = null;
-                        isAuthenticated = true;
+                        currentUser = found; parentPhone = null; isAuthenticated = true;
                         activeTab = getEffectiveRoleMenus(found)[0] || 'dashboard';
                         showToast('Selamat datang, ' + found.name);
                     });
@@ -2360,7 +2424,7 @@
                         const admUser = { id: 'u-' + Date.now(), name: document.getElementById('reg-admin-name').value.trim(), email: document.getElementById('reg-email').value.trim(), phone: '', pin: '123456', role: 'Admin Utama', license: '-', photoUrl: '' };
                         state.users = [admUser];
                         state.academy = { id: 'acad-' + Date.now(), name: acadName, photoUrl: 'https://placehold.co/160x160/ea580c/ffffff?text=KLUB', district: document.getElementById('reg-district').value.trim() || '-', city: document.getElementById('reg-city').value.trim() || '-', docs: [] };
-                        state.athletes = []; state.coaches = []; state.partners = []; state.transactions = []; state.trainings = []; state.events = []; state.inventory = []; state.equipmentLoans = [];
+                        state.athletes = []; state.coaches = []; state.partners = []; state.transactions = []; state.pendingTxDeletions = []; state.deletedTransactionsHistory = []; state.trainings = []; state.events = []; state.inventory = []; state.equipmentLoans = [];
                         currentUser = admUser; isAuthenticated = true; activeTab = 'academy';
                         persistState(); showToast('Akademi ' + acadName + ' didaftarkan.');
                     });
@@ -2389,16 +2453,23 @@
                 const photoFileInput = document.getElementById('acad-photo-file');
                 if (photoFileInput) photoFileInput.addEventListener('change', (e) => {
                     const file = e.target.files && e.target.files[0]; if (!file) return;
-                    compressImageFile(file, 480, 0.78).then(dataUrl => {
+                    compressImage(file, 480, (dataUrl) => {
                         state.academy.photoUrl = dataUrl;
                         persistState();
-                        showToast('Foto akademi dikompresi dan tersimpan.');
-                    }).catch(() => showToast('Gagal memproses foto.', 'error'));
+                        showToast('Foto akademi berhasil diunggah & disimpan.');
+                    });
                 });
                 const dlAcadPhoto = document.getElementById('download-acad-photo-btn');
-                if (dlAcadPhoto) dlAcadPhoto.addEventListener('click', () => downloadImageDataUrl(state.academy.photoUrl, 'foto-akademi.jpg'));
+                if (dlAcadPhoto) dlAcadPhoto.addEventListener('click', () => {
+                    downloadImage(state.academy.photoUrl, 'logo-akademi.jpg');
+                    showToast('Mengunduh foto akademi.');
+                });
                 const rmAcadPhoto = document.getElementById('remove-acad-photo-btn');
-                if (rmAcadPhoto) rmAcadPhoto.addEventListener('click', () => { state.academy.photoUrl = ''; persistState(); showToast('Foto akademi dihapus.'); });
+                if (rmAcadPhoto) rmAcadPhoto.addEventListener('click', () => {
+                    state.academy.photoUrl = '';
+                    persistState();
+                    showToast('Foto akademi dihapus.');
+                });
                 const acadForm = document.getElementById('academy-profile-form');
                 if (acadForm) acadForm.addEventListener('submit', (e) => {
                     e.preventDefault();
@@ -2441,12 +2512,10 @@
                 // Coaches & Partners
                 document.querySelectorAll('.coach-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeCoachSubTab = btn.dataset.subtab; safeRender(); }));
                 const alsoPartnerCb = document.getElementById('coach-also-partner');
-                const pRoleWrap = document.getElementById('coach-partner-role-wrap');
-                const pSalWrap = document.getElementById('coach-partner-salary-wrap');
-                if (alsoPartnerCb && pRoleWrap && pSalWrap) {
+                const partnerRoleWrap = document.getElementById('coach-partner-role-wrap');
+                if (alsoPartnerCb && partnerRoleWrap) {
                     alsoPartnerCb.addEventListener('change', () => {
-                        pRoleWrap.classList.toggle('hidden', !alsoPartnerCb.checked);
-                        pSalWrap.classList.toggle('hidden', !alsoPartnerCb.checked);
+                        partnerRoleWrap.classList.toggle('hidden', !alsoPartnerCb.checked);
                     });
                 }
                 const coachForm = document.getElementById('coach-add-form');
@@ -2455,15 +2524,12 @@
                     const nameVal = document.getElementById('coach-name').value.trim();
                     const feeVal = Number(document.getElementById('coach-fee').value) || 0;
                     const phoneVal = document.getElementById('coach-phone').value.trim();
-                    const cleanPhone = normalizePhone(phoneVal);
                     const pinVal = document.getElementById('coach-pin').value.trim() || '123456';
                     const alsoPartner = document.getElementById('coach-also-partner').checked;
                     const partnerRoleVal = document.getElementById('coach-partner-role') ? document.getElementById('coach-partner-role').value : 'Sarpras';
-                    const partnerSalaryVal = document.getElementById('coach-partner-salary') ? (Number(document.getElementById('coach-partner-salary').value) || 900000) : 900000;
-
-                    const existingPartnerByPhone = cleanPhone ? state.partners.find(p => normalizePhone(p.phone) === cleanPhone) : null;
-                    const isAlsoPartner = alsoPartner || Boolean(existingPartnerByPhone);
-                    const finalPartnerRole = existingPartnerByPhone ? existingPartnerByPhone.role : (alsoPartner ? partnerRoleVal : '');
+                    const existingPartner = getPartnerMatchByPhone(phoneVal);
+                    const finalDual = Boolean(alsoPartner || existingPartner);
+                    const finalPartnerRole = existingPartner ? existingPartner.role : partnerRoleVal;
 
                     state.coaches.push({
                         id: 'c-' + Date.now(),
@@ -2473,25 +2539,22 @@
                         monthlySalary: feeVal * 8,
                         phone: phoneVal,
                         pin: pinVal,
-                        alsoPartner: isAlsoPartner,
-                        partnerRole: finalPartnerRole,
-                        photoUrl: ''
+                        alsoPartner: finalDual,
+                        partnerRole: finalDual ? finalPartnerRole : ''
                     });
-
-                    if (alsoPartner && !existingPartnerByPhone) {
+                    if (alsoPartner && !existingPartner) {
                         state.partners.push({
                             id: 'p-' + (Date.now() + 1),
                             name: nameVal,
                             role: partnerRoleVal,
-                            monthlySalary: partnerSalaryVal,
+                            monthlySalary: 900000,
                             phone: phoneVal,
                             pin: pinVal,
-                            photoUrl: '',
-                            salaryByYear: {}
+                            customSalaries: {}
                         });
                     }
                     persistState();
-                    showToast(isAlsoPartner ? `Pelatih ${nameVal} ditambahkan & merangkap Mitra (${finalPartnerRole}).` : 'Pelatih ditambahkan.');
+                    showToast(finalDual ? `Pelatih ditambahkan & otomatis merangkap Mitra (${finalPartnerRole}).` : 'Pelatih ditambahkan.');
                 });
                 document.querySelectorAll('.open-edit-coach-btn').forEach(btn => btn.addEventListener('click', () => { editingCoachId = btn.dataset.id; safeRender(); }));
                 const cancelEditCoachBtn = document.getElementById('cancel-edit-coach-btn');
@@ -2503,8 +2566,8 @@
                     c.name = document.getElementById('edit-coach-name').value.trim(); c.license = document.getElementById('edit-coach-license').value;
                     c.phone = document.getElementById('edit-coach-phone').value.trim(); c.feePerSession = Math.max(0, Number(document.getElementById('edit-coach-fee').value) || 0);
                     c.pin = document.getElementById('edit-coach-pin').value.trim() || '123456';
-                    const matchedPartner = normalizePhone(c.phone) ? state.partners.find(p => normalizePhone(p.phone) === normalizePhone(c.phone)) : null;
-                    if (matchedPartner) { c.alsoPartner = true; c.partnerRole = matchedPartner.role; }
+                    const matchedP = getPartnerMatchByPhone(c.phone);
+                    if (matchedP) { c.alsoPartner = true; c.partnerRole = matchedP.role; }
                     editingCoachId = null; persistState(); showToast(`Data pelatih ${c.name} diperbarui.`);
                 });
                 document.querySelectorAll('.pay-coach-month-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -2522,19 +2585,14 @@
                     e.preventDefault();
                     const pName = document.getElementById('partner-name').value.trim();
                     const pRole = document.getElementById('partner-role').value;
-                    const pPhone = document.getElementById('partner-phone').value.trim();
-                    const pClean = normalizePhone(pPhone);
                     const pSalary = Number(document.getElementById('partner-salary').value) || 0;
+                    const pPhone = document.getElementById('partner-phone').value.trim();
                     const pPin = document.getElementById('partner-pin').value.trim() || '123456';
-                    state.partners.push({ id: 'p-' + Date.now(), name: pName, role: pRole, monthlySalary: pSalary, phone: pPhone, pin: pPin, photoUrl: '', salaryByYear: {} });
-                    if (pClean) {
-                        const matchedCoach = state.coaches.find(c => normalizePhone(c.phone) === pClean);
-                        if (matchedCoach) {
-                            matchedCoach.alsoPartner = true;
-                            matchedCoach.partnerRole = pRole;
-                        }
-                    }
-                    persistState(); showToast('Mitra pengurus ditambahkan.');
+                    state.partners.push({ id: 'p-' + Date.now(), name: pName, role: pRole, monthlySalary: pSalary, phone: pPhone, pin: pPin, customSalaries: {} });
+                    const matchedCoach = getCoachMatchByPhone(pPhone);
+                    if (matchedCoach) { matchedCoach.alsoPartner = true; matchedCoach.partnerRole = pRole; }
+                    persistState();
+                    showToast(matchedCoach ? `Mitra ditambahkan & otomatis ditandai merangkap dengan ${matchedCoach.name}.` : 'Mitra pengurus ditambahkan.');
                 });
                 document.querySelectorAll('.open-edit-partner-btn').forEach(btn => btn.addEventListener('click', () => { editingPartnerId = btn.dataset.id; safeRender(); }));
                 const cancelEditPartnerBtn = document.getElementById('cancel-edit-partner-btn');
@@ -2546,7 +2604,7 @@
                     p.name = document.getElementById('edit-partner-name').value.trim(); p.role = document.getElementById('edit-partner-role').value;
                     p.phone = document.getElementById('edit-partner-phone').value.trim(); p.monthlySalary = Math.max(0, Number(document.getElementById('edit-partner-salary').value) || 0);
                     p.pin = document.getElementById('edit-partner-pin').value.trim() || '123456';
-                    const matchedCoach = normalizePhone(p.phone) ? state.coaches.find(c => normalizePhone(c.phone) === normalizePhone(p.phone)) : null;
+                    const matchedCoach = getCoachMatchByPhone(p.phone);
                     if (matchedCoach) { matchedCoach.alsoPartner = true; matchedCoach.partnerRole = p.role; }
                     editingPartnerId = null; persistState(); showToast(`Data mitra ${p.name} diperbarui.`);
                 });
@@ -2555,7 +2613,7 @@
                     const monthSel = document.getElementById('payroll-month-select');
                     const monthLabel = monthSel ? monthSel.value : 'Desember';
                     const amt = Math.max(0, Number(p.monthlySalary) || 0);
-                    state.transactions.unshift({ id: 'tx-' + Date.now(), type: 'Pengeluaran', category: 'Honor', targetName: p.name, payrollMonth: monthLabel, payrollYear: partnerPayrollYear || 2026, sppMonthsPaid: 0, description: `Gaji Mitra 1 Bulan (${monthLabel}) - ${p.name}`, amount: amt, date: new Date().toISOString().slice(0, 10), status: 'Lunas' });
+                    state.transactions.unshift({ id: 'tx-' + Date.now(), type: 'Pengeluaran', category: 'Honor', targetName: p.name, payrollMonth: monthLabel, sppMonthsPaid: 0, description: `Gaji Mitra 1 Bulan (${monthLabel}) - ${p.name}`, amount: amt, date: new Date().toISOString().slice(0, 10), status: 'Lunas' });
                     persistState(); showToast(`Gaji ${p.name} bulan ${monthLabel} (${formatRp(amt)}) masuk ke Buku Kas.`);
                 }));
                 document.querySelectorAll('.del-partner-btn').forEach(btn => btn.addEventListener('click', () => { state.partners = state.partners.filter(p => p.id !== btn.dataset.id); persistState(); showToast('Mitra dihapus.'); }));
@@ -2563,13 +2621,16 @@
                 // Finance
                 document.querySelectorAll('.finance-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeFinanceSubTab = btn.dataset.subtab; safeRender(); }));
                 const pYearInput = document.getElementById('partner-payroll-year-input');
-                if (pYearInput) pYearInput.addEventListener('change', () => { partnerPayrollYear = Number(pYearInput.value) || 2026; safeRender(); });
+                if (pYearInput) pYearInput.addEventListener('change', () => {
+                    state.partnerPayrollYear = Math.max(2020, Number(pYearInput.value) || 2026);
+                    persistState();
+                    safeRender();
+                });
                 document.querySelectorAll('.pay-partner-table-btn').forEach(btn => btn.addEventListener('click', () => {
                     const p = state.partners.find(x => x.id === btn.dataset.id); if (!p) return;
                     const m = btn.dataset.month;
-                    const y = Number(btn.dataset.year) || partnerPayrollYear || 2026;
+                    const y = Number(btn.dataset.year) || state.partnerPayrollYear || 2026;
                     const amt = Math.max(0, Number(btn.dataset.amount) || 0);
-                    if (isPartnerMonthPaid(p.name, m, y)) return;
                     state.transactions.unshift({
                         id: 'tx-' + Date.now(),
                         type: 'Pengeluaran',
@@ -2584,18 +2645,18 @@
                         status: 'Lunas'
                     });
                     persistState();
-                    showToast(`Gaji ${p.name} bulan ${m} ${y} (${formatRp(amt)}) Lunas & masuk ke Buku Kas.`);
+                    showToast(`Gaji ${p.name} (${m} ${y}) lunas & masuk Buku Kas.`);
                 }));
-                document.querySelectorAll('.pay-all-partner-months-btn').forEach(btn => btn.addEventListener('click', () => {
+                document.querySelectorAll('.pay-all-partner-btn').forEach(btn => btn.addEventListener('click', () => {
                     const p = state.partners.find(x => x.id === btn.dataset.id); if (!p) return;
-                    const y = Number(btn.dataset.year) || partnerPayrollYear || 2026;
+                    const y = Number(btn.dataset.year) || state.partnerPayrollYear || 2026;
                     let count = 0;
                     let total = 0;
-                    FULL_MONTHS.forEach(m => {
-                        if (!isPartnerMonthPaid(p.name, m, y)) {
+                    FULL_MONTHS.forEach((m, idx) => {
+                        if (!isPartnerMonthPaid(p.name, y, m)) {
                             const amt = getPartnerMonthSalary(p, y, m);
                             state.transactions.unshift({
-                                id: 'tx-' + Date.now() + '-' + count,
+                                id: 'tx-' + (Date.now() + idx),
                                 type: 'Pengeluaran',
                                 category: 'Honor',
                                 targetName: p.name,
@@ -2611,30 +2672,110 @@
                             total += amt;
                         }
                     });
-                    if (count > 0) {
-                        persistState();
-                        showToast(`Seluruh sisa gaji ${p.name} tahun ${y} (${count} bulan, ${formatRp(total)}) dibayar.`);
-                    }
+                    persistState();
+                    showToast(count > 0 ? `Berhasil membayar ${count} bulan (${formatRp(total)}) untuk ${p.name}.` : 'Semua bulan sudah lunas.');
                 }));
                 document.querySelectorAll('.open-edit-partner-salary-btn').forEach(btn => btn.addEventListener('click', () => {
                     editingPartnerSalaryId = btn.dataset.id;
                     safeRender();
                 }));
-                const cancelEditSalBtn = document.getElementById('cancel-edit-partner-salary-btn');
-                if (cancelEditSalBtn) cancelEditSalBtn.addEventListener('click', () => { editingPartnerSalaryId = null; safeRender(); });
-                const editSalForm = document.getElementById('edit-partner-salary-form');
-                if (editSalForm) editSalForm.addEventListener('submit', (e) => {
+                const cancelEditPartnerSalBtn = document.getElementById('cancel-edit-partner-salary-btn');
+                if (cancelEditPartnerSalBtn) cancelEditPartnerSalBtn.addEventListener('click', () => {
+                    editingPartnerSalaryId = null;
+                    safeRender();
+                });
+                const editPartnerSalForm = document.getElementById('edit-partner-salary-form');
+                if (editPartnerSalForm) editPartnerSalForm.addEventListener('submit', (e) => {
                     e.preventDefault();
                     const p = state.partners.find(x => x.id === editingPartnerSalaryId); if (!p) return;
-                    const y = Number(partnerPayrollYear) || 2026;
-                    const map = ensurePartnerYearSalaries(p, y);
+                    const yKey = String(state.partnerPayrollYear || 2026);
+                    p.customSalaries = p.customSalaries || {};
+                    p.customSalaries[yKey] = p.customSalaries[yKey] || {};
                     document.querySelectorAll('.partner-month-salary-input').forEach(inp => {
-                        map[inp.dataset.month] = Math.max(0, Number(inp.value) || 0);
+                        p.customSalaries[yKey][inp.dataset.month] = Math.max(0, Number(inp.value) || 0);
                     });
                     editingPartnerSalaryId = null;
                     persistState();
-                    showToast(`Gaji bulanan ${p.name} tahun ${y} berhasil diperbarui.`);
+                    showToast(`Nominal gaji bulanan ${p.name} (${yKey}) berhasil disimpan.`);
                 });
+
+                // Transaction Deletion Approval & History
+                document.querySelectorAll('.open-del-tx-btn').forEach(btn => btn.addEventListener('click', () => {
+                    deletingTxId = btn.dataset.id;
+                    safeRender();
+                }));
+                const cancelDelTxBtn = document.getElementById('cancel-del-tx-btn');
+                if (cancelDelTxBtn) cancelDelTxBtn.addEventListener('click', () => {
+                    deletingTxId = null;
+                    safeRender();
+                });
+                const reqDelTxForm = document.getElementById('request-del-tx-form');
+                if (reqDelTxForm) reqDelTxForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const tx = state.transactions.find(t => t.id === deletingTxId);
+                    if (!tx) return;
+                    const reason = document.getElementById('del-tx-reason').value.trim();
+                    if (!reason) { showToast('Keterangan penghapusan wajib diisi.', 'error'); return; }
+                    state.pendingTxDeletions = state.pendingTxDeletions || [];
+                    if (state.pendingTxDeletions.some(r => r.txId === tx.id)) {
+                        showToast('Permintaan penghapusan transaksi ini sudah ada.', 'error');
+                        deletingTxId = null;
+                        safeRender();
+                        return;
+                    }
+                    state.pendingTxDeletions.unshift({
+                        id: 'delreq-' + Date.now(),
+                        txId: tx.id,
+                        txSnapshot: Object.assign({}, tx),
+                        requestedById: currentUser.id,
+                        requestedByName: currentUser.name,
+                        requestedByRole: currentUser.role,
+                        requestedAt: new Date().toLocaleString('id-ID'),
+                        reason
+                    });
+                    deletingTxId = null;
+                    persistState();
+                    showToast(`Permintaan hapus diajukan. Menunggu persetujuan ${getRequiredTxDeleteApproverLabel(currentUser.role)}.`);
+                });
+                document.querySelectorAll('.approve-tx-del-btn').forEach(btn => btn.addEventListener('click', () => {
+                    const req = (state.pendingTxDeletions || []).find(r => r.id === btn.dataset.id);
+                    if (!req) return;
+                    if (!canUserApproveTxDeletion(currentUser, req)) {
+                        showToast('Anda tidak memiliki hak untuk menyetujui penghapusan ini.', 'error');
+                        return;
+                    }
+                    const tx = req.txSnapshot || {};
+                    state.transactions = state.transactions.filter(t => t.id !== req.txId);
+                    state.pendingTxDeletions = state.pendingTxDeletions.filter(r => r.id !== req.id);
+                    state.deletedTransactionsHistory = state.deletedTransactionsHistory || [];
+                    state.deletedTransactionsHistory.unshift({
+                        id: 'delhist-' + Date.now(),
+                        deletedAt: new Date().toLocaleString('id-ID'),
+                        txDate: tx.date || '-',
+                        txCategory: tx.category || '-',
+                        txType: tx.type || '-',
+                        txDescription: tx.description || '-',
+                        txAmount: Number(tx.amount) || 0,
+                        requestedByName: req.requestedByName,
+                        requestedByRole: req.requestedByRole,
+                        approvedByName: currentUser.name,
+                        approvedByRole: currentUser.role,
+                        reason: req.reason
+                    });
+                    persistState();
+                    showToast('Transaksi dihapus & dicatat permanen ke Histori Penghapusan.');
+                }));
+                document.querySelectorAll('.reject-tx-del-btn').forEach(btn => btn.addEventListener('click', () => {
+                    const req = (state.pendingTxDeletions || []).find(r => r.id === btn.dataset.id);
+                    if (!req) return;
+                    if (!canUserApproveTxDeletion(currentUser, req)) {
+                        showToast('Anda tidak memiliki hak untuk menolak permintaan ini.', 'error');
+                        return;
+                    }
+                    state.pendingTxDeletions = state.pendingTxDeletions.filter(r => r.id !== req.id);
+                    persistState();
+                    showToast('Permintaan penghapusan transaksi ditolak.');
+                }));
 
                 const sppStdForm = document.getElementById('spp-standard-form');
                 if (sppStdForm) sppStdForm.addEventListener('submit', (e) => {
@@ -2699,7 +2840,6 @@
                 const expTxBtn = document.getElementById('export-tx-btn');
                 if (expTxBtn) expTxBtn.addEventListener('click', () => { exportCSV('buku-kas.csv', state.transactions); showToast('CSV buku kas diunduh.'); });
                 document.querySelectorAll('.mark-paid-btn').forEach(btn => btn.addEventListener('click', () => { const tx = state.transactions.find(t => t.id === btn.dataset.id); if (tx) { tx.status = 'Lunas'; persistState(); safeRender(); } }));
-                document.querySelectorAll('.del-tx-btn').forEach(btn => btn.addEventListener('click', () => { state.transactions = state.transactions.filter(t => t.id !== btn.dataset.id); persistState(); showToast('Transaksi dihapus.'); }));
 
                 // Trainings
                 document.querySelectorAll('.training-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeTrainingSubTab = btn.dataset.subtab; safeRender(); }));
@@ -2848,30 +2988,18 @@
                 const setPhotoFile = document.getElementById('set-photo-file');
                 if (setPhotoFile) setPhotoFile.addEventListener('change', (e) => {
                     const file = e.target.files && e.target.files[0]; if (!file) return;
-                    compressImageFile(file, 480, 0.78).then(dataUrl => {
+                    compressImage(file, 360, (dataUrl) => {
                         currentUser.photoUrl = dataUrl;
                         const u = state.users.find(x => x.id === currentUser.id);
                         if (u) u.photoUrl = dataUrl;
-                        const cPhone = normalizePhone(currentUser.phone);
-                        if (cPhone) {
-                            const cm = state.coaches.find(x => normalizePhone(x.phone) === cPhone);
-                            if (cm) cm.photoUrl = dataUrl;
-                            const pm = state.partners.find(x => normalizePhone(x.phone) === cPhone);
-                            if (pm) pm.photoUrl = dataUrl;
-                        }
                         persistState();
-                        showToast('Foto profil dikompresi & tersimpan.');
-                    }).catch(() => showToast('Gagal memproses foto profil.', 'error'));
+                        showToast('Foto profil berhasil diunggah & disimpan.');
+                    });
                 });
-                const dlProfPhoto = document.getElementById('download-profile-photo-btn');
-                if (dlProfPhoto) dlProfPhoto.addEventListener('click', () => downloadImageDataUrl(currentUser.photoUrl, 'foto-profil.jpg'));
-                const rmProfPhoto = document.getElementById('remove-profile-photo-btn');
-                if (rmProfPhoto) rmProfPhoto.addEventListener('click', () => {
-                    currentUser.photoUrl = '';
-                    const u = state.users.find(x => x.id === currentUser.id);
-                    if (u) u.photoUrl = '';
-                    persistState();
-                    showToast('Foto profil dihapus.');
+                const dlUserPhoto = document.getElementById('download-user-photo-btn');
+                if (dlUserPhoto) dlUserPhoto.addEventListener('click', () => {
+                    downloadImage(currentUser.photoUrl, 'foto-profil.jpg');
+                    showToast('Mengunduh foto profil.');
                 });
                 const setProfForm = document.getElementById('settings-profile-form');
                 if (setProfForm) setProfForm.addEventListener('submit', (e) => {
@@ -2915,10 +3043,8 @@
                     const u = state.users.find(x => x.id === currentUser.id);
                     if (u) { u.email = currentUser.email; u.phone = currentUser.phone; u.pin = currentUser.pin; }
                     if (oldPhone) {
-                        const cm = state.coaches.find(x => normalizePhone(x.phone) === oldPhone);
-                        if (cm) { cm.phone = currentUser.phone; cm.pin = currentUser.pin; }
-                        const pm = state.partners.find(x => normalizePhone(x.phone) === oldPhone);
-                        if (pm) { pm.phone = currentUser.phone; pm.pin = currentUser.pin; }
+                        state.coaches.forEach(c => { if (normalizePhone(c.phone) === oldPhone) { c.phone = currentUser.phone; c.pin = currentUser.pin; } });
+                        state.partners.forEach(p => { if (normalizePhone(p.phone) === oldPhone) { p.phone = currentUser.phone; p.pin = currentUser.pin; } });
                     }
                     persistState(); showToast('Pengaturan akun (Email, Nomor HP, PIN) disimpan.');
                 });
