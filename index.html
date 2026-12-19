@@ -490,11 +490,14 @@
             let activeAthleteSubTab = 'list';
             let athleteFilterKu = 'Semua KU';
             let athleteFilterCategory = 'Semua';
+            let sppSearchName = '';
+            let sppFilterKu = 'Semua KU';
             let activeCoachSubTab = 'coaches';
             let activeFinanceSubTab = 'input';
             let activeTrainingSubTab = 'list';
             let mobileMenuOpen = false;
             let returningLoanId = null;
+            let editingAthleteId = null;
             let editingEventId = null;
             let editingCoachId = null;
             let editingPartnerId = null;
@@ -1240,7 +1243,10 @@
                                                             <td>${escapeHtml(a.parentPhone || '-')}</td>
                                                             <td><span class="badge ${unpaidNames.length > 0 ? 'badge-red' : 'badge-green'}">${unpaidNames.length > 0 ? unpaidNames.length + ' Bulan' : 'Lunas'}</span></td>
                                                             <td><button type="button" class="btn btn-light btn-sm toggle-ath-btn" data-id="${escapeHtml(a.id)}">${a.active ? 'Aktif' : 'Nonaktif'}</button></td>
-                                                            <td><button type="button" class="btn btn-danger btn-sm del-ath-btn" data-id="${escapeHtml(a.id)}">Hapus</button></td>
+                                                            <td style="white-space:nowrap;">
+                                                                <button type="button" class="btn btn-dark btn-sm open-edit-ath-btn" data-id="${escapeHtml(a.id)}">Edit</button>
+                                                                <button type="button" class="btn btn-danger btn-sm del-ath-btn" data-id="${escapeHtml(a.id)}">Hapus</button>
+                                                            </td>
                                                         </tr>
                                                     `;
                                                 }).join('')}
@@ -1463,10 +1469,15 @@
                             </div>
                         `;
                     } else if (activeFinanceSubTab === 'monitoring') {
+                        const filteredSppAthletes = state.athletes.filter(a => {
+                            const nameOk = !sppSearchName.trim() || String(a.name || '').toLowerCase().includes(sppSearchName.trim().toLowerCase());
+                            const kuOk = sppFilterKu === 'Semua KU' || calculateKU(a.dob) === sppFilterKu;
+                            return nameOk && kuOk;
+                        });
                         financeContentHtml = `
                             <div class="card">
                                 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
-                                    <h3 class="card-title" style="margin-bottom:0;">Rekapitulasi & Monitoring SPP 1 Tahun (${year})</h3>
+                                    <h3 class="card-title" style="margin-bottom:0;">Rekapitulasi & Monitoring SPP 1 Tahun (${year}) &mdash; ${filteredSppAthletes.length} / ${state.athletes.length} Atlet</h3>
                                     <div style="display:flex;align-items:center;gap:8px;">
                                         <label style="font-size:12px;font-weight:600;">Tahun:</label>
                                         <select id="spp-year-select" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;">
@@ -1474,6 +1485,22 @@
                                             <option value="2026" ${year === 2026 ? 'selected' : ''}>2026</option>
                                             <option value="2027" ${year === 2027 ? 'selected' : ''}>2027</option>
                                         </select>
+                                    </div>
+                                </div>
+                                <div class="form-grid" style="margin-bottom:14px;">
+                                    <div class="field">
+                                        <label>Cari Nama Atlet</label>
+                                        <input type="text" id="spp-search-name" value="${escapeHtml(sppSearchName)}" placeholder="Ketik nama atlet...">
+                                    </div>
+                                    <div class="field">
+                                        <label>Cari / Filter Berdasarkan KU</label>
+                                        <select id="spp-filter-ku">
+                                            <option value="Semua KU" ${sppFilterKu === 'Semua KU' ? 'selected' : ''}>Semua KU</option>
+                                            ${KU_OPTIONS.map(ku => `<option value="${ku}" ${sppFilterKu === ku ? 'selected' : ''}>${ku}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div class="field" style="display:flex;align-items:flex-end;">
+                                        <button type="button" id="reset-spp-filter-btn" class="btn btn-light" style="width:100%;">Reset Pencarian</button>
                                     </div>
                                 </div>
                                 <div class="table-wrap">
@@ -1486,28 +1513,30 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            ${state.athletes.map(a => {
-                                                const ledger = ensureAthleteYearLedger(a, year);
-                                                const unpaidNames = getUnpaidMonthNames(a, year);
-                                                const paidCount = 12 - unpaidNames.length;
-                                                const totalDue = unpaidNames.length * (Number(cfg.monthlyFee) || 0);
-                                                return `
-                                                    <tr>
-                                                        <td><strong>${escapeHtml(a.name)}</strong></td>
-                                                        <td>${unpaidNames.length === 0 ? '<span class="badge badge-green">Tidak Ada</span>' : `<span class="badge badge-red">${escapeHtml(unpaidNames.join(', '))}</span>`}</td>
-                                                        ${MONTHS.map(m => {
-                                                            const isPaid = Boolean(ledger[m]);
-                                                            return `<td><button type="button" class="month-pill toggle-spp-month-btn ${isPaid ? 'paid' : 'unpaid'}" data-ath="${escapeHtml(a.id)}" data-month="${m}">${isPaid ? 'Lunas' : 'Tunggak'}</button></td>`;
-                                                        }).join('')}
-                                                        <td><span class="badge ${paidCount === 12 ? 'badge-green' : 'badge-amber'}">${paidCount}/12 Bln Lunas (${formatRp(paidCount * (Number(cfg.monthlyFee) || 0))})</span></td>
-                                                        <td>
-                                                            ${unpaidNames.length > 0 && a.parentPhone
-                                                                ? `<button type="button" class="btn btn-sm wa-invoice-btn" data-id="${escapeHtml(a.id)}" style="background:#16a34a;color:#fff;white-space:nowrap;">WA Invoice (${formatRp(totalDue)})</button>`
-                                                                : (unpaidNames.length === 0 ? '<span class="badge badge-green">Lunas</span>' : '<span class="stat-note">No. Wali kosong</span>')}
-                                                        </td>
-                                                    </tr>
-                                                `;
-                                            }).join('')}
+                                            ${filteredSppAthletes.length === 0
+                                                ? '<tr><td colspan="16" class="stat-note">Tidak ada atlet yang sesuai pencarian nama atau KU.</td></tr>'
+                                                : filteredSppAthletes.map(a => {
+                                                    const ledger = ensureAthleteYearLedger(a, year);
+                                                    const unpaidNames = getUnpaidMonthNames(a, year);
+                                                    const paidCount = 12 - unpaidNames.length;
+                                                    const totalDue = unpaidNames.length * (Number(cfg.monthlyFee) || 0);
+                                                    return `
+                                                        <tr>
+                                                            <td><strong>${escapeHtml(a.name)}</strong><br><span class="badge badge-orange" style="margin-top:2px;">${escapeHtml(calculateKU(a.dob))}</span></td>
+                                                            <td>${unpaidNames.length === 0 ? '<span class="badge badge-green">Tidak Ada</span>' : `<span class="badge badge-red">${escapeHtml(unpaidNames.join(', '))}</span>`}</td>
+                                                            ${MONTHS.map(m => {
+                                                                const isPaid = Boolean(ledger[m]);
+                                                                return `<td><button type="button" class="month-pill toggle-spp-month-btn ${isPaid ? 'paid' : 'unpaid'}" data-ath="${escapeHtml(a.id)}" data-month="${m}">${isPaid ? 'Lunas' : 'Tunggak'}</button></td>`;
+                                                            }).join('')}
+                                                            <td><span class="badge ${paidCount === 12 ? 'badge-green' : 'badge-amber'}">${paidCount}/12 Bln Lunas (${formatRp(paidCount * (Number(cfg.monthlyFee) || 0))})</span></td>
+                                                            <td>
+                                                                ${unpaidNames.length > 0 && a.parentPhone
+                                                                    ? `<button type="button" class="btn btn-sm wa-invoice-btn" data-id="${escapeHtml(a.id)}" style="background:#16a34a;color:#fff;white-space:nowrap;">WA Invoice (${formatRp(totalDue)})</button>`
+                                                                    : (unpaidNames.length === 0 ? '<span class="badge badge-green">Lunas</span>' : '<span class="stat-note">No. Wali kosong</span>')}
+                                                            </td>
+                                                        </tr>
+                                                    `;
+                                                }).join('')}
                                         </tbody>
                                     </table>
                                 </div>
@@ -2124,6 +2153,36 @@
                 `;
             }
 
+            function renderEditAthleteModal() {
+                if (!editingAthleteId) return '';
+                const ath = state.athletes.find(a => a.id === editingAthleteId);
+                if (!ath) return '';
+                return `
+                    <div class="modal-backdrop">
+                        <div class="modal-box">
+                            <h3 class="card-title">Edit Data Atlet</h3>
+                            <form id="edit-athlete-form">
+                                <div class="field" style="margin-bottom:10px;"><label>Nama Lengkap *</label><input type="text" id="edit-ath-name" value="${escapeHtml(ath.name)}" required></div>
+                                <div class="field" style="margin-bottom:10px;"><label>Tanggal Lahir *</label><input type="date" id="edit-ath-dob" value="${escapeHtml(ath.dob)}" required></div>
+                                <div class="field" style="margin-bottom:10px;">
+                                    <label>Jenis Kelamin</label>
+                                    <select id="edit-ath-gender">
+                                        <option value="Putra" ${ath.gender === 'Putra' ? 'selected' : ''}>Putra</option>
+                                        <option value="Putri" ${ath.gender === 'Putri' ? 'selected' : ''}>Putri</option>
+                                    </select>
+                                </div>
+                                <div class="field" style="margin-bottom:10px;"><label>No. HP Atlet (Opsional)</label><input type="tel" id="edit-ath-phone" value="${escapeHtml(ath.phone || '')}" placeholder="Boleh dikosongkan"></div>
+                                <div class="field" style="margin-bottom:14px;"><label>No. HP Wali *</label><input type="tel" id="edit-ath-parent-phone" value="${escapeHtml(ath.parentPhone || '')}" required></div>
+                                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                                    <button type="button" id="cancel-edit-ath-btn" class="btn btn-light">Batal</button>
+                                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }
+
             function renderDeleteTxModal() {
                 if (!deletingTxId) return '';
                 const tx = state.transactions.find(t => t.id === deletingTxId);
@@ -2389,6 +2448,7 @@
                                 ${renderActiveSection()}
                             </main>
                         </div>
+                        ${renderEditAthleteModal()}
                         ${renderDeleteTxModal()}
                         ${renderEditPartnerSalaryModal()}
                         ${renderEditCoachModal()}
@@ -2553,6 +2613,22 @@
                     state.athletes.unshift(newAth); activeAthleteSubTab = 'list';
                     persistState(); showToast('Atlet baru disimpan.');
                 });
+                document.querySelectorAll('.open-edit-ath-btn').forEach(btn => btn.addEventListener('click', () => { editingAthleteId = btn.dataset.id; safeRender(); }));
+                const cancelEditAthBtn = document.getElementById('cancel-edit-ath-btn');
+                if (cancelEditAthBtn) cancelEditAthBtn.addEventListener('click', () => { editingAthleteId = null; safeRender(); });
+                const editAthForm = document.getElementById('edit-athlete-form');
+                if (editAthForm) editAthForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const ath = state.athletes.find(x => x.id === editingAthleteId); if (!ath) return;
+                    ath.name = document.getElementById('edit-ath-name').value.trim();
+                    ath.dob = document.getElementById('edit-ath-dob').value;
+                    ath.gender = document.getElementById('edit-ath-gender').value;
+                    ath.phone = document.getElementById('edit-ath-phone').value.trim();
+                    ath.parentPhone = document.getElementById('edit-ath-parent-phone').value.trim();
+                    editingAthleteId = null;
+                    persistState();
+                    showToast(`Data atlet ${ath.name} berhasil diperbarui.`);
+                });
                 const expAthBtn = document.getElementById('export-athletes-btn');
                 if (expAthBtn) expAthBtn.addEventListener('click', () => { exportCSV('data-atlet.csv', state.athletes); showToast('CSV atlet diunduh.'); });
                 document.querySelectorAll('.toggle-ath-btn').forEach(btn => btn.addEventListener('click', () => { state.athletes = state.athletes.map(a => a.id === btn.dataset.id ? Object.assign({}, a, { active: !a.active }) : a); persistState(); safeRender(); }));
@@ -2669,6 +2745,20 @@
 
                 // Finance
                 document.querySelectorAll('.finance-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeFinanceSubTab = btn.dataset.subtab; safeRender(); }));
+                const sppSearchInput = document.getElementById('spp-search-name');
+                if (sppSearchInput) {
+                    sppSearchInput.addEventListener('input', () => {
+                        const pos = sppSearchInput.selectionStart;
+                        sppSearchName = sppSearchInput.value;
+                        safeRender();
+                        const ref = document.getElementById('spp-search-name');
+                        if (ref) { ref.focus(); try { ref.setSelectionRange(pos, pos); } catch (_) {} }
+                    });
+                }
+                const sppKuFilterSel = document.getElementById('spp-filter-ku');
+                if (sppKuFilterSel) sppKuFilterSel.addEventListener('change', () => { sppFilterKu = sppKuFilterSel.value; safeRender(); });
+                const resetSppFilterBtn = document.getElementById('reset-spp-filter-btn');
+                if (resetSppFilterBtn) resetSppFilterBtn.addEventListener('click', () => { sppSearchName = ''; sppFilterKu = 'Semua KU'; safeRender(); });
                 const pYearInput = document.getElementById('partner-payroll-year-input');
                 if (pYearInput) pYearInput.addEventListener('change', () => {
                     state.partnerPayrollYear = Math.max(2020, Number(pYearInput.value) || 2026);
