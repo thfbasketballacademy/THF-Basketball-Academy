@@ -284,7 +284,7 @@
             const SESSION_KEY = 'THF_BASKETBALL_SESSION_V1';
             const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
             const FULL_MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-            const KU_OPTIONS = ['KU-8', 'KU-10', 'KU-12', 'KU-14', 'KU-16', 'KU-18', 'KU-20+'];
+            const KU_OPTIONS = ['KU-8', 'KU-10', 'KU-12', 'KU-15', 'KU-17', 'KU-18', 'KU-20+'];
             const PARTNER_ROLES = ['Ketua', 'Wakil', 'Sekretaris', 'Bendahara', 'Sarpras', 'Admin Sosmed'];
             const DEFAULT_BAM_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
                 <rect width="200" height="200" rx="28" fill="#0b132b"/>
@@ -378,7 +378,7 @@
                     district: 'Kebayoran Baru',
                     city: 'Jakarta Selatan',
                     docs: [
-                        { id: 'doc-1', title: 'Latihan Gabungan KU-14 & KU-16', date: '2026-12-05', note: 'GOR Bulungan Lapangan A' },
+                        { id: 'doc-1', title: 'Latihan Gabungan KU-15 & KU-17', date: '2026-12-05', note: 'GOR Bulungan Lapangan A' },
                         { id: 'doc-2', title: 'Juara 1 Kejurkot Jakarta Selatan KU-12', date: '2026-11-20', note: 'Tim Putra THF Garuda' }
                     ]
                 },
@@ -418,7 +418,7 @@
                 deletedTransactionsHistory: [],
                 trainings: [
                     { id: 'tr-1', title: 'Fundamental Dribbling & Shooting', type: 'Latihan Rutin', category: 'Mix', group: 'KU-12', kuList: ['KU-12'], coachIds: ['c-1', 'c-2'], coachAttendance: { 'c-1': true, 'c-2': true }, location: 'GOR Bulungan Lapangan A', date: '2026-12-16', startTime: '16:00', endTime: '18:00', attendance: { 'ath-1': true, 'ath-4': false } },
-                    { id: 'tr-2', title: 'Scrimmage & Transition Defense', type: 'Sparing', category: 'Putra', group: 'KU-16', kuList: ['KU-16'], coachIds: ['c-1', 'c-3'], coachAttendance: { 'c-1': true, 'c-3': false }, location: 'Hall Basket Blok S', date: '2026-12-18', startTime: '18:30', endTime: '20:30', attendance: { 'ath-3': true } }
+                    { id: 'tr-2', title: 'Scrimmage & Transition Defense', type: 'Sparing', category: 'Putra', group: 'KU-17', kuList: ['KU-17'], coachIds: ['c-1', 'c-3'], coachAttendance: { 'c-1': true, 'c-3': false }, location: 'Hall Basket Blok S', date: '2026-12-18', startTime: '18:30', endTime: '20:30', attendance: { 'ath-3': true } }
                 ],
                 events: [
                     { id: 'ev-1', name: 'Jakarta Junior Basketball Cup 2026', teamName: 'THF Garuda A', ku: 'KU-12', category: 'Putra', maxPlayers: 8, playerIds: ['ath-1', 'ath-4'] }
@@ -680,8 +680,8 @@
                 if (age <= 8) return 'KU-8';
                 if (age <= 10) return 'KU-10';
                 if (age <= 12) return 'KU-12';
-                if (age <= 14) return 'KU-14';
-                if (age <= 16) return 'KU-16';
+                if (age <= 15) return 'KU-15';
+                if (age <= 17) return 'KU-17';
                 if (age <= 18) return 'KU-18';
                 return 'KU-20+';
             }
@@ -1115,7 +1115,7 @@
                                 <form id="doc-add-form" class="form-grid" style="margin-bottom:14px;">
                                     <div class="field">
                                         <label>Judul Kegiatan *</label>
-                                        <input type="text" id="doc-title" placeholder="Contoh: Uji Coba KU-14" required>
+                                        <input type="text" id="doc-title" placeholder="Contoh: Uji Coba KU-15" required>
                                     </div>
                                     <div class="field">
                                         <label>Tanggal</label>
@@ -1921,11 +1921,20 @@
                                     <div class="field">
                                         <label>Kelompok Umur (KU)</label>
                                         <select id="ev-ku" class="ev-filter-trigger">
-                                            <option value="KU-10">KU-10</option>
-                                            <option value="KU-12" selected>KU-12</option>
-                                            <option value="KU-14">KU-14</option>
-                                            <option value="KU-16">KU-16</option>
-                                            <option value="KU-18">KU-18</option>
+                                            <option value="KU-8" ${draftKu === 'KU-8' ? 'selected' : ''}>KU-8</option>
+                                            <option value="KU-10" ${draftKu === 'KU-10' ? 'selected' : ''}>KU-10</option>
+                                            <option value="KU-12" ${draftKu === 'KU-12' ? 'selected' : ''}>KU-12</option>
+                                            <option value="KU-15" ${draftKu === 'KU-15' ? 'selected' : ''}>KU-15</option>
+                                            <option value="KU-17" ${draftKu === 'KU-17' ? 'selected' : ''}>KU-17</option>
+                                            <option value="KU-18" ${draftKu === 'KU-18' ? 'selected' : ''}>KU-18</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label>Kategori</label>
+                                        <select id="ev-category" class="ev-filter-trigger">
+                                            <option value="Putra" ${draftCat === 'Putra' ? 'selected' : ''}>Putra</option>
+                                            <option value="Putri" ${draftCat === 'Putri' ? 'selected' : ''}>Putri</option>
+                                            ${['KU-8', 'KU-10', 'KU-12'].includes(draftKu) ? `<option value="Campuran" ${draftCat === 'Campuran' ? 'selected' : ''}>Campuran (Mix)</option>` : ''}
                                         </select>
                                     </div>
                                     <div class="field">
@@ -2075,6 +2084,7 @@
                                     </button>
                                 ` : ''}
                                 ${isMainAdmin ? `
+                                    <button type="button" id="backup-data-btn" class="btn btn-dark">Backup Data (JSON)</button>
                                     <button type="button" id="execute-reset-btn" class="btn btn-danger" ${allApproved ? '' : 'disabled style="opacity:0.45;cursor:not-allowed;"'}>
                                         Jalankan Reset Data Sistem
                                     </button>
@@ -2988,6 +2998,11 @@
                     const selectedKus = Array.from(document.querySelectorAll('.new-tr-ku-cb:checked')).map(cb => cb.value);
                     if (selectedKus.length === 0) { showToast('Pilih minimal 1 KU untuk sesi latihan ini.', 'error'); return; }
                     const categoryVal = document.getElementById('tr-category').value;
+                    const hasSeniorKu = selectedKus.some(ku => ['KU-15', 'KU-17', 'KU-18', 'KU-20+'].includes(ku));
+                    if (hasSeniorKu && categoryVal === 'Mix') {
+                        showToast('KU-15 dan KU-17 ke atas harus memilih kategori Putra atau Putri (tidak bisa Mix).', 'error');
+                        return;
+                    }
                     const selectedCoachIds = Array.from(document.querySelectorAll('.new-tr-coach-cb:checked')).map(cb => cb.value);
                     const initialCoachAtt = {}; selectedCoachIds.forEach(cid => { initialCoachAtt[cid] = true; });
                     state.trainings.unshift({ id: 'tr-' + Date.now(), title: document.getElementById('tr-title').value.trim(), type: document.getElementById('tr-type').value, category: categoryVal, group: selectedKus.join(', '), kuList: selectedKus, coachIds: selectedCoachIds, coachAttendance: initialCoachAtt, location: document.getElementById('tr-location').value.trim(), date: document.getElementById('tr-date').value, startTime: '16:00', endTime: '18:00', attendance: {} });
@@ -3032,7 +3047,14 @@
                 }));
 
                 // Events
-                document.querySelectorAll('.ev-filter-trigger').forEach(el => el.addEventListener('change', () => safeRender()));
+                document.querySelectorAll('.ev-filter-trigger').forEach(el => el.addEventListener('change', () => {
+                    const kuEl = document.getElementById('ev-ku');
+                    const catEl = document.getElementById('ev-category');
+                    if (kuEl && catEl && !['KU-8', 'KU-10', 'KU-12'].includes(kuEl.value) && catEl.value === 'Campuran') {
+                        catEl.value = 'Putra';
+                    }
+                    safeRender();
+                }));
                 document.querySelectorAll('.new-ev-player-cb').forEach(cb => cb.addEventListener('change', () => {
                     const maxP = Math.max(1, Number(document.getElementById('ev-max-players').value) || 8);
                     if (document.querySelectorAll('.new-ev-player-cb:checked').length > maxP) { cb.checked = false; showToast(`Maksimal ${maxP} pemain untuk event ini.`, 'error'); }
@@ -3202,6 +3224,24 @@
                     if (!(appr.Ketua && appr.Wakil && appr.Bendahara)) { showToast('Harus disetujui Ketua, Wakil, dan Bendahara terlebih dahulu.', 'error'); return; }
                     state = cloneInitial(); currentUser = state.users[0]; activeTab = 'dashboard';
                     persistState(); showToast('Sistem berhasil di-reset ke data awal.');
+                });
+                const backupBtn = document.getElementById('backup-data-btn');
+                if (backupBtn) backupBtn.addEventListener('click', () => {
+                    try {
+                        const dateStr = new Date().toISOString().slice(0, 10);
+                        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `backup-academy-${dateStr}.json`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                        showToast('Backup data berhasil diunduh.');
+                    } catch (err) {
+                        showToast('Gagal membuat file backup.', 'error');
+                    }
                 });
             }
 
