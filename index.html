@@ -264,6 +264,19 @@
             max-height: 90vh; overflow-y: auto;
         }
 
+        .rapor-cat-row td {
+            background: #fff7ed;
+            font-weight: 800;
+            color: #9a3412;
+            border-top: 2px solid #fdba74;
+        }
+        .rapor-overall-row td {
+            background: #f0f9ff;
+            font-weight: 800;
+            color: #0369a1;
+            border-top: 2px solid #7dd3fc;
+        }
+
         @media (max-width: 900px) {
             .grid-4, .grid-2 { grid-template-columns: 1fr; }
             .mobile-header { display: flex; }
@@ -432,7 +445,7 @@
                     { id: 'ind-11', category: 'Penilaian Pelatih', name: 'Disiplin', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Penilaian ketepatan waktu hadir, kerapian seragam, fokus, dan kepatuhan terhadap instruksi pelatih.' },
                     { id: 'ind-12', category: 'Penilaian Pelatih', name: 'Basketball Awarness', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Pemahaman posisi di lapangan, spacing, membaca pergerakan bola dan lawan (off-ball & defense).' },
                     { id: 'ind-13', category: 'Penilaian Pelatih', name: 'Decision Making', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Ketepatan mengambil keputusan saat memegang bola (shoot, pass, atau drive) dalam situasi permainan.' },
-                    { id: 'ind-14', category: 'Penilaian Pelatih', name: 'Tanctical Understanding', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Kemampuan memahami dan menjalankan instruksi taktik, set play, serta rotasi pertahanan tim.' }
+                    { id: 'ind-14', category: 'Penilaian Pelatih', name: 'Tactical Understanding', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Kemampuan memahami dan menjalankan instruksi taktik, set play, serta rotasi pertahanan tim.' }
                 ],
                 evalRecords: [
                     { id: 'evr-1', athleteId: 'ath-1', period: 'Januari-Juni 2026', scores: { 'ind-1': 7, 'ind-2': 6, 'ind-3': 6, 'ind-4': 5, 'ind-5': 5, 'ind-6': 7, 'ind-7': 3.8, 'ind-8': 11.2, 'ind-9': 38, 'ind-10': 10, 'ind-11': 8, 'ind-12': 7, 'ind-13': 6, 'ind-14': 7 } },
@@ -444,6 +457,73 @@
             };
 
             function cloneInitial() { return JSON.parse(JSON.stringify(INITIAL_DATA)); }
+
+            function getPointPredicate(avg) {
+                if (avg === null || avg === undefined || Number.isNaN(Number(avg))) {
+                    return { label: '-', badge: 'badge-amber', color: '#64748b' };
+                }
+                const val = Number(avg);
+                if (val < 4) return { label: 'Pemula', badge: 'badge-red', color: '#dc2626' };
+                if (val < 7) return { label: 'Menengah', badge: 'badge-amber', color: '#d97706' };
+                if (val < 9) return { label: 'Lanjut', badge: 'badge-blue', color: '#0284c7' };
+                return { label: 'Ahli', badge: 'badge-green', color: '#059669' };
+            }
+
+            function getCategoryAverage(inds, rec) {
+                if (!rec || !rec.scores || !inds.length) return null;
+                const vals = [];
+                inds.forEach(ind => {
+                    const v = rec.scores[ind.id];
+                    if (v !== undefined && v !== '' && v !== null && !Number.isNaN(Number(v))) {
+                        vals.push(Number(v));
+                    }
+                });
+                if (!vals.length) return null;
+                const sum = vals.reduce((a, b) => a + b, 0);
+                return Number((sum / vals.length).toFixed(2));
+            }
+
+            function buildRaporTableData(ath, periodName, prevPeriodName) {
+                const categories = state.evalCategories || ['Teknik', 'Fisik', 'Penilaian Pelatih'];
+                const indicators = state.evalIndicators || [];
+                const prevRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === prevPeriodName);
+                const currRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === periodName);
+
+                const allCurrScores = [];
+                const groups = categories.map(cat => {
+                    const catInds = indicators.filter(i => i.category === cat);
+                    const avgCurr = getCategoryAverage(catInds, currRec);
+                    if (avgCurr !== null) allCurrScores.push(avgCurr);
+                    return {
+                        category: cat,
+                        avgCurr,
+                        predicate: getPointPredicate(avgCurr),
+                        rows: catInds.map((ind, idx) => {
+                            const pVal = prevRec && prevRec.scores ? prevRec.scores[ind.id] : undefined;
+                            const cVal = currRec && currRec.scores ? currRec.scores[ind.id] : undefined;
+                            let ket = '-';
+                            let badge = 'badge-amber';
+                            let color = '#64748b';
+                            if (pVal !== undefined && pVal !== '' && pVal !== null && cVal !== undefined && cVal !== '' && cVal !== null) {
+                                const diff = Number(cVal) - Number(pVal);
+                                if (diff === 0) { ket = 'Tetap'; badge = 'badge-blue'; color = '#0284c7'; }
+                                else {
+                                    const isBetter = ind.better === 'lower' ? diff < 0 : diff > 0;
+                                    ket = isBetter ? 'Meningkat' : 'Menurun';
+                                    badge = isBetter ? 'badge-green' : 'badge-red';
+                                    color = isBetter ? '#059669' : '#dc2626';
+                                }
+                            }
+                            return { num: idx + 1, ind, pVal, cVal, ket, badge, color };
+                        })
+                    };
+                });
+
+                const overallAvg = allCurrScores.length
+                    ? Number((allCurrScores.reduce((a, b) => a + b, 0) / allCurrScores.length).toFixed(2))
+                    : null;
+                return { groups, overallAvg, overallPredicate: getPointPredicate(overallAvg) };
+            }
 
             function saveSession() {
                 try {
@@ -2094,15 +2174,14 @@
                         const targetAth = filteredAthletes[0] || state.athletes[0];
                         const idxCurr = periods.indexOf(raporPeriod);
                         const prevPeriodName = idxCurr > 0 ? periods[idxCurr - 1] : evalPeriodPrev;
-                        const prevRec = targetAth ? getRecord(targetAth.id, prevPeriodName) : null;
-                        const currRec = targetAth ? getRecord(targetAth.id, raporPeriod) : null;
+                        const raporData = targetAth ? buildRaporTableData(targetAth, raporPeriod, prevPeriodName) : null;
 
                         evalContentHtml = `
                             <div class="card">
                                 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
                                     <div>
-                                        <h3 class="card-title" style="margin-bottom:2px;">Rapor Perkembangan Atlet</h3>
-                                        <div class="stat-note">Bandingkan hasil tes periode terpilih dengan periode sebelumnya, lalu unduh atau kirim ke WA Ortu.</div>
+                                        <h3 class="card-title" style="margin-bottom:2px;font-size:17px;">Rapor Perkembangan Atlit - THF Basketball Akademy</h3>
+                                        ${targetAth ? `<div class="stat-note" style="font-size:13px;color:#0f172a;margin-top:4px;"><strong>${escapeHtml(targetAth.name)}</strong> | <strong>${escapeHtml(calculateKU(targetAth.dob))}</strong> | <strong>${escapeHtml(raporPeriod)}</strong> (vs ${escapeHtml(prevPeriodName)})</div>` : ''}
                                     </div>
                                     ${targetAth ? `
                                         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -2123,19 +2202,11 @@
                                         </select>
                                     </div>
                                 </div>
-                                ${targetAth ? `
-                                    <div class="list-item" style="margin-bottom:14px;">
-                                        <div>
-                                            <span class="badge badge-orange">${escapeHtml(calculateKU(targetAth.dob))} &bull; ${escapeHtml(targetAth.gender)}</span>
-                                            <div style="font-size:16px;font-weight:800;margin-top:4px;">${escapeHtml(targetAth.name)}</div>
-                                            <div class="stat-note">Periode Rapor: <strong>${escapeHtml(raporPeriod)}</strong> (Pembanding: ${escapeHtml(prevPeriodName)}) &bull; No. WA Wali: ${escapeHtml(targetAth.parentPhone || '-')}</div>
-                                        </div>
-                                    </div>
+                                ${targetAth && raporData ? `
                                     <div class="table-wrap">
                                         <table>
                                             <thead>
                                                 <tr>
-                                                    <th>Kategori</th>
                                                     <th>Indikator</th>
                                                     <th>Periode Sebelum (${escapeHtml(prevPeriodName)})</th>
                                                     <th>Periode Ini (${escapeHtml(raporPeriod)})</th>
@@ -2143,20 +2214,24 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                ${indicators.map(ind => {
-                                                    const pVal = prevRec && prevRec.scores ? prevRec.scores[ind.id] : undefined;
-                                                    const cVal = currRec && currRec.scores ? currRec.scores[ind.id] : undefined;
-                                                    const cmp = compareScore(pVal, cVal, ind.better);
-                                                    return `
+                                                ${raporData.groups.map(grp => `
+                                                    <tr class="rapor-cat-row">
+                                                        <td colspan="3">Kategori ${escapeHtml(grp.category)}${grp.avgCurr !== null ? ` <span class="stat-note" style="font-weight:600;color:#9a3412;">(Rata-rata: ${grp.avgCurr})</span>` : ''}</td>
+                                                        <td><span class="badge ${grp.predicate.badge}">${escapeHtml(grp.predicate.label)}</span></td>
+                                                    </tr>
+                                                    ${grp.rows.map(r => `
                                                         <tr>
-                                                            <td><span class="badge badge-orange">${escapeHtml(ind.category)}</span></td>
-                                                            <td><strong>${escapeHtml(ind.name)}</strong></td>
-                                                            <td>${pVal !== undefined && pVal !== '' ? escapeHtml(pVal) + ' ' + escapeHtml(ind.unit || '') : '-'}</td>
-                                                            <td><strong>${cVal !== undefined && cVal !== '' ? escapeHtml(cVal) + ' ' + escapeHtml(ind.unit || '') : '-'}</strong></td>
-                                                            <td><span class="badge ${cmp.badge}">${escapeHtml(cmp.label)}</span></td>
+                                                            <td>${r.num}. ${escapeHtml(r.ind.name)}</td>
+                                                            <td>${r.pVal !== undefined && r.pVal !== '' ? escapeHtml(r.pVal) + ' ' + escapeHtml(r.ind.unit || '') : '-'}</td>
+                                                            <td><strong>${r.cVal !== undefined && r.cVal !== '' ? escapeHtml(r.cVal) + ' ' + escapeHtml(r.ind.unit || '') : '-'}</strong></td>
+                                                            <td><span class="badge ${r.badge}">${escapeHtml(r.ket)}</span></td>
                                                         </tr>
-                                                    `;
-                                                }).join('')}
+                                                    `).join('')}
+                                                `).join('')}
+                                                <tr class="rapor-overall-row">
+                                                    <td colspan="3">Kategori Atlit Keseluruhan${raporData.overallAvg !== null ? ` <span class="stat-note" style="font-weight:600;color:#0369a1;">(Rata-rata: ${raporData.overallAvg})</span>` : ''}</td>
+                                                    <td><span class="badge ${raporData.overallPredicate.badge}">${escapeHtml(raporData.overallPredicate.label)}</span></td>
+                                                </tr>
                                             </tbody>
                                         </table>
                                     </div>
@@ -2715,31 +2790,25 @@
                 const periods = Array.from(new Set(['Januari-Juni 2026', 'Juli-Desember 2026', evalPeriodPrev, evalPeriodCurrent, ...(state.evalRecords || []).map(r => r.period)])).filter(Boolean).sort();
                 const idxCurr = periods.indexOf(periodName);
                 const prevPeriodName = idxCurr > 0 ? periods[idxCurr - 1] : evalPeriodPrev;
-                const prevRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === prevPeriodName);
-                const currRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === periodName);
+                const raporData = buildRaporTableData(ath, periodName, prevPeriodName);
 
-                const rowsHtml = (state.evalIndicators || []).map(ind => {
-                    const pVal = prevRec && prevRec.scores && prevRec.scores[ind.id] !== undefined ? prevRec.scores[ind.id] : '-';
-                    const cVal = currRec && currRec.scores && currRec.scores[ind.id] !== undefined ? currRec.scores[ind.id] : '-';
-                    let ket = '-';
-                    let color = '#64748b';
-                    if (pVal !== '-' && cVal !== '-') {
-                        const diff = Number(cVal) - Number(pVal);
-                        if (diff === 0) { ket = 'Tetap'; color = '#0284c7'; }
-                        else {
-                            const isBetter = ind.better === 'lower' ? diff < 0 : diff > 0;
-                            ket = isBetter ? 'Meningkat' : 'Menurun';
-                            color = isBetter ? '#059669' : '#dc2626';
-                        }
-                    }
-                    return `<tr>
-                        <td>${escapeHtml(ind.category)}</td>
-                        <td><strong>${escapeHtml(ind.name)}</strong></td>
-                        <td>${pVal !== '-' ? escapeHtml(pVal) + ' ' + escapeHtml(ind.unit || '') : '-'}</td>
-                        <td><strong>${cVal !== '-' ? escapeHtml(cVal) + ' ' + escapeHtml(ind.unit || '') : '-'}</strong></td>
-                        <td style="font-weight:700;color:${color};">${escapeHtml(ket)}</td>
-                    </tr>`;
-                }).join('');
+                const rowsHtml = raporData.groups.map(grp => `
+                    <tr class="cat-row">
+                        <td colspan="3"><strong>Kategori ${escapeHtml(grp.category)}${grp.avgCurr !== null ? ` (Rata-rata: ${grp.avgCurr})` : ''}</strong></td>
+                        <td style="font-weight:700;color:${grp.predicate.color};">${escapeHtml(grp.predicate.label)}</td>
+                    </tr>
+                    ${grp.rows.map(r => `<tr>
+                        <td>${r.num}. ${escapeHtml(r.ind.name)}</td>
+                        <td>${r.pVal !== undefined && r.pVal !== '' ? escapeHtml(r.pVal) + ' ' + escapeHtml(r.ind.unit || '') : '-'}</td>
+                        <td><strong>${r.cVal !== undefined && r.cVal !== '' ? escapeHtml(r.cVal) + ' ' + escapeHtml(r.ind.unit || '') : '-'}</strong></td>
+                        <td style="font-weight:700;color:${r.color};">${escapeHtml(r.ket)}</td>
+                    </tr>`).join('')}
+                `).join('') + `
+                    <tr class="overall-row">
+                        <td colspan="3"><strong>Kategori Atlit Keseluruhan${raporData.overallAvg !== null ? ` (Rata-rata: ${raporData.overallAvg})` : ''}</strong></td>
+                        <td style="font-weight:700;color:${raporData.overallPredicate.color};">${escapeHtml(raporData.overallPredicate.label)}</td>
+                    </tr>
+                `;
 
                 const win = window.open('', '_blank', 'width=850,height=700');
                 if (!win) { showToast('Pop-up diblokir browser. Izinkan pop-up untuk cetak PDF.', 'error'); return; }
@@ -2748,22 +2817,24 @@
                         body { font-family: Arial, sans-serif; color: #0f172a; padding: 28px; }
                         .header { border-bottom: 3px solid #ea580c; padding-bottom: 12px; margin-bottom: 18px; }
                         .header h1 { margin: 0; font-size: 20px; color: #0b132b; }
-                        .meta { font-size: 13px; color: #475569; margin-top: 4px; }
+                        .meta { font-size: 13px; color: #475569; margin-top: 6px; }
                         table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 12px; }
                         th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
                         th { background: #f1f5f9; text-transform: uppercase; font-size: 11px; }
+                        .cat-row td { background: #fff7ed; color: #9a3412; }
+                        .overall-row td { background: #f0f9ff; color: #0369a1; }
                         .footer { margin-top: 24px; font-size: 12px; color: #64748b; }
                         @media print { .no-print { display: none; } }
                     </style></head><body>
                     <div class="header">
-                        <h1>RAPOR PERKEMBANGAN ATLET — ${escapeHtml(state.academy.name)}</h1>
-                        <div class="meta">Nama: <strong>${escapeHtml(ath.name)}</strong> | KU: <strong>${escapeHtml(calculateKU(ath.dob))} (${escapeHtml(ath.gender)})</strong> | Periode: <strong>${escapeHtml(periodName)}</strong> (vs ${escapeHtml(prevPeriodName)})</div>
+                        <h1>Rapor Perkembangan Atlit - THF Basketball Akademy</h1>
+                        <div class="meta"><strong>${escapeHtml(ath.name)}</strong> | <strong>${escapeHtml(calculateKU(ath.dob))}</strong> | <strong>${escapeHtml(periodName)}</strong> (vs ${escapeHtml(prevPeriodName)})</div>
                     </div>
                     <table>
-                        <thead><tr><th>Kategori</th><th>Indikator</th><th>Periode Sebelum (${escapeHtml(prevPeriodName)})</th><th>Periode Ini (${escapeHtml(periodName)})</th><th>Keterangan</th></tr></thead>
+                        <thead><tr><th>Indikator</th><th>Periode Sebelum (${escapeHtml(prevPeriodName)})</th><th>Periode Ini (${escapeHtml(periodName)})</th><th>Keterangan</th></tr></thead>
                         <tbody>${rowsHtml}</tbody>
                     </table>
-                    <div class="footer">Dicetak otomatis dari Sistem Manajemen ${escapeHtml(state.academy.name)}. Gunakan menu Print &rarr; Save as PDF.</div>
+                    <div class="footer">Keterangan Kategori: 1-3 Pemula | 4-6 Menengah | 7-8 Lanjut | 9-10 Ahli</div>
                     <div class="no-print" style="margin-top:16px;"><button onclick="window.print()" style="padding:8px 14px;background:#ea580c;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">Cetak / Simpan PDF</button></div>
                     <script>window.onload=function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
                 </body></html>`);
