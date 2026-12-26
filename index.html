@@ -300,20 +300,20 @@
 
             const ROLE_PERMISSIONS = {
                 'Admin Utama': {
-                    menus: ['dashboard', 'academy', 'athletes', 'coaches', 'finance', 'trainings', 'events', 'inventory', 'settings'],
+                    menus: ['dashboard', 'academy', 'athletes', 'coaches', 'finance', 'trainings', 'events', 'evaluations', 'inventory', 'settings'],
                     description: 'Seluruh akses sistem penuh tanpa batasan.'
                 },
                 'Ketua': {
-                    menus: ['dashboard', 'academy', 'athletes', 'coaches', 'finance', 'trainings', 'events', 'inventory', 'settings'],
+                    menus: ['dashboard', 'academy', 'athletes', 'coaches', 'finance', 'trainings', 'events', 'evaluations', 'inventory', 'settings'],
                     description: 'Seluruh akses sistem penuh tanpa batasan.'
                 },
                 'Wakil': {
-                    menus: ['dashboard', 'academy', 'athletes', 'coaches', 'finance', 'trainings', 'events', 'inventory', 'settings'],
+                    menus: ['dashboard', 'academy', 'athletes', 'coaches', 'finance', 'trainings', 'events', 'evaluations', 'inventory', 'settings'],
                     description: 'Seluruh akses kecuali mengganti jabatan Ketua dan Wakil.'
                 },
                 'Sekretaris': {
-                    menus: ['dashboard', 'athletes', 'coaches', 'trainings', 'events', 'settings'],
-                    description: 'Dashboard, Manajemen Atlet, Pelatih & Mitra (tanpa ubah gaji), Jadwal & Absensi, Manajemen Event.'
+                    menus: ['dashboard', 'athletes', 'coaches', 'trainings', 'events', 'evaluations', 'settings'],
+                    description: 'Dashboard, Manajemen Atlet, Pelatih & Mitra (tanpa ubah gaji), Jadwal & Absensi, Manajemen Event, Evaluasi.'
                 },
                 'Bendahara': {
                     menus: ['dashboard', 'athletes', 'coaches', 'finance', 'settings'],
@@ -328,8 +328,8 @@
                     description: 'Dashboard Utama dan hanya bisa upload dokumentasi.'
                 },
                 'Pelatih': {
-                    menus: ['dashboard', 'athletes', 'coaches', 'trainings', 'events', 'inventory', 'settings'],
-                    description: 'Dashboard, Tabel Atlet, Tabel Pelatih, Jadwal & Absensi, Daftar Event, Peminjaman & Pengembalian Alat.'
+                    menus: ['dashboard', 'athletes', 'coaches', 'trainings', 'events', 'evaluations', 'inventory', 'settings'],
+                    description: 'Dashboard, Tabel Atlet, Tabel Pelatih, Jadwal & Absensi, Daftar Event, Manajemen Evaluasi, Peminjaman Alat.'
                 }
             };
 
@@ -406,6 +406,40 @@
                     { id: 'inv-2', name: 'Cone Latihan (Kerucut)', usableQty: 30, damagedQty: 4, lostQty: 2, storage: 'Kotak Peralatan 1' },
                     { id: 'inv-3', name: 'Rompi Latihan (Bibs)', usableQty: 24, damagedQty: 0, lostQty: 1, storage: 'Tas Perlengkapan Pelatih' }
                 ],
+                evalCategories: ['Teknik', 'Fisik', 'Penilaian Pelatih'],
+                evalScaleTypes: [
+                    { id: 'scale_1_10', label: 'Nilai 1-10', unit: 'poin', better: 'higher' },
+                    { id: 'scale_hit_attempt', label: 'Berhasil/percobaan', unit: 'berhasil', better: 'higher' },
+                    { id: 'scale_time_low', label: 'Waktu (detik) - Semakin sedikit semakin baik', unit: 'detik', better: 'lower' },
+                    { id: 'scale_time_high', label: 'Waktu (detik) - Semakin lama semakin baik', unit: 'detik', better: 'higher' },
+                    { id: 'scale_dist_cm', label: 'Jarak (cm)', unit: 'cm', better: 'higher' },
+                    { id: 'scale_dist_km', label: 'Jarak (km)', unit: 'km', better: 'higher' },
+                    { id: 'scale_count', label: 'Banyak (nilai/poin/putaran)', unit: 'kali', better: 'higher' }
+                ],
+                evalIndicators: [
+                    // Teknik
+                    { id: 'ind-1', category: 'Teknik', name: 'Dribble', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Lakukan dribble zig-zag menggunakan tangan kanan dan kiri melewati 5 cone dengan kontrol bola dan pandangan ke depan.' },
+                    { id: 'ind-2', category: 'Teknik', name: 'Under Basket', scaleType: 'Berhasil/percobaan', unit: 'dari 10', better: 'higher', guide: 'Lakukan 10 percobaan tembakan under basket (5 sisi kanan, 5 sisi kiri) menggunakan pantulan papan.' },
+                    { id: 'ind-3', category: 'Teknik', name: 'Lay Up', scaleType: 'Berhasil/percobaan', unit: 'dari 10', better: 'higher', guide: 'Lakukan 10 percobaan lay up (5 kanan, 5 kiri) dari garis 3-point dengan langkah kaki yang benar.' },
+                    { id: 'ind-4', category: 'Teknik', name: 'Shooting', scaleType: 'Berhasil/percobaan', unit: 'dari 10', better: 'higher', guide: 'Lakukan 10 tembakan jump shot dari area mid-range (5 titik berbeda, masing-masing 2 bola).' },
+                    { id: 'ind-5', category: 'Teknik', name: 'Free Throw', scaleType: 'Berhasil/percobaan', unit: 'dari 10', better: 'higher', guide: 'Lakukan 10 kali tembakan bebas dari garis free throw secara berurutan.' },
+                    { id: 'ind-6', category: 'Teknik', name: 'Passing', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Evaluasi akurasi, kekuatan, dan teknik chest pass, bounce pass, serta overhead pass bersama pasangan.' },
+                    // Fisik
+                    { id: 'ind-7', category: 'Fisik', name: 'Speed', scaleType: 'Waktu (detik)', unit: 'detik', better: 'lower', guide: 'Lari sprint 20 meter dari garis start ke finish. Semakin sedikit waktu, semakin baik.' },
+                    { id: 'ind-8', category: 'Fisik', name: 'Agility', scaleType: 'Waktu (detik)', unit: 'detik', better: 'lower', guide: 'Shuttle run / T-Test mengitari cone dengan perubahan arah cepat. Semakin sedikit waktu, semakin baik.' },
+                    { id: 'ind-9', category: 'Fisik', name: 'Vertical Jump', scaleType: 'Jarak (cm)', unit: 'cm', better: 'higher', guide: 'Ukur selisih jangkauan tangan tertinggi saat melompat vertikal dengan jangkauan berdiri.' },
+                    { id: 'ind-10', category: 'Fisik', name: 'Endurance', scaleType: 'Banyak (nilai/poin/putaran)', unit: 'putaran', better: 'higher', guide: 'Lari keliling lapangan penuh (atau Beep Test) selama 12 menit. Hitung total putaran.' },
+                    // Penilaian Pelatih
+                    { id: 'ind-11', category: 'Penilaian Pelatih', name: 'Disiplin', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Penilaian ketepatan waktu hadir, kerapian seragam, fokus, dan kepatuhan terhadap instruksi pelatih.' },
+                    { id: 'ind-12', category: 'Penilaian Pelatih', name: 'Basketball Awarness', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Pemahaman posisi di lapangan, spacing, membaca pergerakan bola dan lawan (off-ball & defense).' },
+                    { id: 'ind-13', category: 'Penilaian Pelatih', name: 'Decision Making', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Ketepatan mengambil keputusan saat memegang bola (shoot, pass, atau drive) dalam situasi permainan.' },
+                    { id: 'ind-14', category: 'Penilaian Pelatih', name: 'Tanctical Understanding', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Kemampuan memahami dan menjalankan instruksi taktik, set play, serta rotasi pertahanan tim.' }
+                ],
+                evalRecords: [
+                    // Contoh data periode sebelumnya & periode sekarang untuk demo laporan & rapor
+                    { id: 'evr-1', athleteId: 'ath-1', period: '2026-Q3', scores: { 'ind-1': 7, 'ind-2': 6, 'ind-3': 6, 'ind-4': 5, 'ind-5': 5, 'ind-6': 7, 'ind-7': 3.8, 'ind-8': 11.2, 'ind-9': 38, 'ind-10': 10, 'ind-11': 8, 'ind-12': 7, 'ind-13': 6, 'ind-14': 7 } },
+                    { id: 'evr-2', athleteId: 'ath-1', period: '2026-Q4', scores: { 'ind-1': 8, 'ind-2': 8, 'ind-3': 7, 'ind-4': 6, 'ind-5': 7, 'ind-6': 8, 'ind-7': 3.5, 'ind-8': 10.6, 'ind-9': 42, 'ind-10': 12, 'ind-11': 9, 'ind-12': 8, 'ind-13': 7, 'ind-14': 8 } }
+                ],
                 equipmentLoans: [],
                 pendingLicenseApprovals: [],
                 resetApprovals: { Ketua: false, Wakil: false, Bendahara: false }
@@ -449,6 +483,10 @@
                     merged.pendingLicenseApprovals = Array.isArray(parsed.pendingLicenseApprovals) ? parsed.pendingLicenseApprovals : [];
                     merged.deletedTxHistory = Array.isArray(parsed.deletedTxHistory) ? parsed.deletedTxHistory : [];
                     merged.pendingTxDeletions = Array.isArray(parsed.pendingTxDeletions) ? parsed.pendingTxDeletions : [];
+                    merged.evalCategories = Array.isArray(parsed.evalCategories) ? parsed.evalCategories : cloneInitial().evalCategories;
+                    merged.evalScaleTypes = Array.isArray(parsed.evalScaleTypes) ? parsed.evalScaleTypes : cloneInitial().evalScaleTypes;
+                    merged.evalIndicators = Array.isArray(parsed.evalIndicators) ? parsed.evalIndicators : cloneInitial().evalIndicators;
+                    merged.evalRecords = Array.isArray(parsed.evalRecords) ? parsed.evalRecords : cloneInitial().evalRecords;
                     return merged;
                 } catch (_) {
                     return cloneInitial();
@@ -469,12 +507,21 @@
             let activeCoachSubTab = 'coaches';
             let activeFinanceSubTab = 'input';
             let activeTrainingSubTab = 'list';
+            let activeEvalSubTab = 'indicators';
+            let activeEvalInputMode = 'individual';
+            let evalSelectedAthleteId = (state.athletes[0] && state.athletes[0].id) || '';
+            let evalSelectedIndicatorId = (state.evalIndicators[0] && state.evalIndicators[0].id) || '';
+            let evalPeriodCurrent = '2026-Q4';
+            let evalPeriodPrev = '2026-Q3';
+            let raporSearchName = '';
+            let raporPeriod = '2026-Q4';
             let mobileMenuOpen = false;
             let returningLoanId = null;
             let editingEventId = null;
             let editingCoachId = null;
             let editingPartnerId = null;
             let deletingTxId = null;
+            let statusModalAthleteId = null;
             let toastData = null;
             let toastTimer = null;
 
@@ -516,6 +563,10 @@
                                     merged.pendingLicenseApprovals = Array.isArray(remoteState.pendingLicenseApprovals) ? remoteState.pendingLicenseApprovals : [];
                                     merged.deletedTxHistory = Array.isArray(remoteState.deletedTxHistory) ? remoteState.deletedTxHistory : [];
                                     merged.pendingTxDeletions = Array.isArray(remoteState.pendingTxDeletions) ? remoteState.pendingTxDeletions : [];
+                                    merged.evalCategories = Array.isArray(remoteState.evalCategories) ? remoteState.evalCategories : cloneInitial().evalCategories;
+                                    merged.evalScaleTypes = Array.isArray(remoteState.evalScaleTypes) ? remoteState.evalScaleTypes : cloneInitial().evalScaleTypes;
+                                    merged.evalIndicators = Array.isArray(remoteState.evalIndicators) ? remoteState.evalIndicators : cloneInitial().evalIndicators;
+                                    merged.evalRecords = Array.isArray(remoteState.evalRecords) ? remoteState.evalRecords : cloneInitial().evalRecords;
                                     state = merged;
                                     if (currentUser) {
                                         const refreshed = state.users.find(u => u.id === currentUser.id);
@@ -623,8 +674,29 @@
             function getUnpaidMonthNames(athlete, year) {
                 const ledger = ensureAthleteYearLedger(athlete, year);
                 const unpaidNames = [];
-                MONTHS.forEach((m, idx) => { if (!ledger[m]) unpaidNames.push(FULL_MONTHS[idx]); });
+                const y = Number(year || state.sppConfig.selectedYear || 2026);
+                MONTHS.forEach((m, idx) => {
+                    if (isMonthExemptForAthlete(athlete, y, idx + 1)) return;
+                    if (!ledger[m]) unpaidNames.push(FULL_MONTHS[idx]);
+                });
                 return unpaidNames;
+            }
+
+            function isMonthExemptForAthlete(athlete, year, monthNum) {
+                if (!athlete) return false;
+                const val = Number(year) * 100 + Number(monthNum);
+                // Jika sedang tidak aktif & punya batas "tidak aktif sejak bulan/tahun"
+                if (!athlete.active && athlete.inactiveSinceYear && athlete.inactiveSinceMonth) {
+                    const sinceVal = Number(athlete.inactiveSinceYear) * 100 + Number(athlete.inactiveSinceMonth);
+                    if (val >= sinceVal) return true;
+                }
+                // Jika kembali aktif & punya riwayat tidak aktif sebelumnya
+                if (athlete.active && athlete.inactiveSinceYear && athlete.inactiveSinceMonth && athlete.activeFromYear && athlete.activeFromMonth) {
+                    const sinceVal = Number(athlete.inactiveSinceYear) * 100 + Number(athlete.inactiveSinceMonth);
+                    const fromVal = Number(athlete.activeFromYear) * 100 + Number(athlete.activeFromMonth);
+                    if (val >= sinceVal && val < fromVal) return true;
+                }
+                return false;
             }
 
             function syncUnpaidCountFromLedger(athlete, year) {
@@ -1328,7 +1400,11 @@
                                                     <tr>
                                                         <td><strong>${escapeHtml(a.name)}</strong></td>
                                                         <td>${unpaidNames.length === 0 ? '<span class="badge badge-green">Tidak Ada</span>' : `<span class="badge badge-red">${escapeHtml(unpaidNames.join(', '))}</span>`}</td>
-                                                        ${MONTHS.map(m => {
+                                                        ${MONTHS.map((m, idx) => {
+                                                            const isExempt = isMonthExemptForAthlete(a, year, idx + 1);
+                                                            if (isExempt) {
+                                                                return `<td><span class="badge badge-blue" style="font-size:10px;">Bebas SPP</span></td>`;
+                                                            }
                                                             const isPaid = Boolean(ledger[m]);
                                                             return `<td><button type="button" class="month-pill toggle-spp-month-btn ${isPaid ? 'paid' : 'unpaid'}" data-ath="${escapeHtml(a.id)}" data-month="${m}">${isPaid ? 'Lunas' : 'Tunggak'}</button></td>`;
                                                         }).join('')}
@@ -1712,6 +1788,382 @@
                     `;
                 }
 
+                if (activeTab === 'evaluations') {
+                    const categories = state.evalCategories || ['Teknik', 'Fisik', 'Penilaian Pelatih'];
+                    const indicators = state.evalIndicators || [];
+                    const scaleTypes = state.evalScaleTypes || [];
+                    const periods = Array.from(new Set(['2026-Q3', '2026-Q4', evalPeriodPrev, evalPeriodCurrent, ...(state.evalRecords || []).map(r => r.period)])).filter(Boolean).sort();
+
+                    const getRecord = (athId, period) => (state.evalRecords || []).find(r => r.athleteId === athId && r.period === period);
+                    const compareScore = (prevVal, currVal, better) => {
+                        if (prevVal === undefined || prevVal === '' || prevVal === null || currVal === undefined || currVal === '' || currVal === null) {
+                            return { label: '-', badge: 'badge-amber', diffText: '-' };
+                        }
+                        const p = Number(prevVal);
+                        const c = Number(currVal);
+                        if (Number.isNaN(p) || Number.isNaN(c)) return { label: '-', badge: 'badge-amber', diffText: '-' };
+                        const diff = c - p;
+                        if (diff === 0) return { label: 'Tetap', badge: 'badge-blue', diffText: '0' };
+                        const isBetter = better === 'lower' ? diff < 0 : diff > 0;
+                        const sign = diff > 0 ? '+' : '';
+                        return {
+                            label: isBetter ? 'Meningkat' : 'Menurun',
+                            badge: isBetter ? 'badge-green' : 'badge-red',
+                            diffText: `${sign}${Number(diff.toFixed(2))}`
+                        };
+                    };
+
+                    let evalContentHtml = '';
+
+                    if (activeEvalSubTab === 'indicators') {
+                        evalContentHtml = `
+                            <div class="card">
+                                <h3 class="card-title">+ Tambah Indikator Baru</h3>
+                                <form id="eval-add-indicator-form" class="form-grid">
+                                    <div class="field">
+                                        <label>Kategori *</label>
+                                        <select id="eval-ind-category-select" required>
+                                            ${categories.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('')}
+                                            <option value="__new__">+ Tambah Kategori Baru...</option>
+                                        </select>
+                                        <input type="text" id="eval-ind-category-new" placeholder="Nama kategori baru" class="hidden" style="margin-top:6px;">
+                                    </div>
+                                    <div class="field">
+                                        <label>Nama Indikator *</label>
+                                        <input type="text" id="eval-ind-name" placeholder="Contoh: Chest Pass Accuracy" required>
+                                    </div>
+                                    <div class="field">
+                                        <label>Indikator Penilaian *</label>
+                                        <select id="eval-ind-scale-select" required>
+                                            <option value="Nilai 1-10">Nilai 1-10</option>
+                                            <option value="Berhasil/percobaan">Berhasil/percobaan</option>
+                                            <option value="Waktu">Waktu (detik/menit/jam)</option>
+                                            <option value="Jarak">Jarak (cm/km)</option>
+                                            <option value="Banyak">Banyak (nilai/poin/putaran)</option>
+                                            ${scaleTypes.filter(s => !['scale_1_10', 'scale_hit_attempt', 'scale_time_low', 'scale_time_high', 'scale_dist_cm', 'scale_dist_km', 'scale_count'].includes(s.id)).map(s => `<option value="${escapeHtml(s.label)}">${escapeHtml(s.label)}</option>`).join('')}
+                                            <option value="__new_scale__">+ Tambah Indikator Penilaian Baru...</option>
+                                        </select>
+                                    </div>
+                                    <div class="field hidden" id="eval-time-options-wrap">
+                                        <label>Satuan &amp; Arah Waktu</label>
+                                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                                            <select id="eval-time-unit">
+                                                <option value="detik">Detik</option>
+                                                <option value="menit">Menit</option>
+                                                <option value="jam">Jam</option>
+                                            </select>
+                                            <select id="eval-time-better">
+                                                <option value="lower">Semakin sedikit semakin baik</option>
+                                                <option value="higher">Semakin lama semakin baik</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="field hidden" id="eval-dist-options-wrap">
+                                        <label>Satuan Jarak</label>
+                                        <select id="eval-dist-unit">
+                                            <option value="cm">cm</option>
+                                            <option value="km">km</option>
+                                        </select>
+                                    </div>
+                                    <div class="field hidden" id="eval-custom-scale-wrap">
+                                        <label>Nama Indikator Penilaian Baru</label>
+                                        <input type="text" id="eval-custom-scale-name" placeholder="Contoh: Persentase (%)">
+                                    </div>
+                                    <div class="field" style="grid-column: 1 / -1;">
+                                        <label>Panduan Tes (Opsional)</label>
+                                        <input type="text" id="eval-ind-guide" placeholder="Jelaskan singkat cara pelaksanaan tes indikator ini...">
+                                    </div>
+                                    <div class="field" style="display:flex;align-items:flex-end;">
+                                        <button type="submit" class="btn btn-primary" style="width:100%;">+ Simpan Indikator Baru</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            ${categories.map(cat => {
+                                const catInds = indicators.filter(i => i.category === cat);
+                                return `
+                                    <div class="card">
+                                        <h3 class="card-title">Kategori: ${escapeHtml(cat)} (${catInds.length})</h3>
+                                        <div class="table-wrap">
+                                            <table>
+                                                <thead><tr><th>Nama Indikator</th><th>Indikator Penilaian</th><th>Satuan</th><th>Kriteria</th><th>Aksi</th></tr></thead>
+                                                <tbody>
+                                                    ${catInds.length === 0 ? '<tr><td colspan="5" class="stat-note">Belum ada indikator pada kategori ini.</td></tr>' : catInds.map(ind => `
+                                                        <tr>
+                                                            <td><strong>${escapeHtml(ind.name)}</strong></td>
+                                                            <td><span class="badge badge-blue">${escapeHtml(ind.scaleType)}</span></td>
+                                                            <td>${escapeHtml(ind.unit || '-')}</td>
+                                                            <td><span class="badge ${ind.better === 'lower' ? 'badge-amber' : 'badge-green'}">${ind.better === 'lower' ? 'Semakin sedikit semakin baik' : 'Semakin besar semakin baik'}</span></td>
+                                                            <td><button type="button" class="btn btn-danger btn-sm del-eval-ind-btn" data-id="${escapeHtml(ind.id)}">Hapus</button></td>
+                                                        </tr>
+                                                    `).join('')}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        `;
+                    } else if (activeEvalSubTab === 'input') {
+                        const targetAth = state.athletes.find(a => a.id === evalSelectedAthleteId) || state.athletes[0];
+                        const currRec = targetAth ? getRecord(targetAth.id, evalPeriodCurrent) : null;
+                        const targetInd = indicators.find(i => i.id === evalSelectedIndicatorId) || indicators[0];
+
+                        evalContentHtml = `
+                            <div class="card">
+                                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                        <button type="button" class="btn ${activeEvalInputMode === 'individual' ? 'btn-primary' : 'btn-light'} eval-input-mode-btn" data-mode="individual">Evaluasi Perorangan</button>
+                                        <button type="button" class="btn ${activeEvalInputMode === 'indicator' ? 'btn-primary' : 'btn-light'} eval-input-mode-btn" data-mode="indicator">Evaluasi Perindikator</button>
+                                    </div>
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <label style="font-size:12px;font-weight:700;">Periode Tes:</label>
+                                        <input type="text" id="eval-input-period" value="${escapeHtml(evalPeriodCurrent)}" placeholder="2026-Q4" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;width:120px;">
+                                    </div>
+                                </div>
+
+                                ${activeEvalInputMode === 'individual' ? `
+                                    <form id="eval-save-individual-form">
+                                        <div class="field" style="max-width:320px;margin-bottom:14px;">
+                                            <label>Pilih Atlet</label>
+                                            <select id="eval-select-athlete">
+                                                ${state.athletes.map(a => `<option value="${escapeHtml(a.id)}" ${targetAth && a.id === targetAth.id ? 'selected' : ''}>${escapeHtml(a.name)} (${escapeHtml(calculateKU(a.dob))})</option>`).join('')}
+                                            </select>
+                                        </div>
+                                        <div class="table-wrap">
+                                            <table>
+                                                <thead><tr><th>Kategori</th><th>Indikator</th><th>Skala / Satuan</th><th style="width:160px;">Nilai (${escapeHtml(evalPeriodCurrent)})</th></tr></thead>
+                                                <tbody>
+                                                    ${indicators.map(ind => {
+                                                        const val = currRec && currRec.scores && currRec.scores[ind.id] !== undefined ? currRec.scores[ind.id] : '';
+                                                        return `
+                                                            <tr>
+                                                                <td><span class="badge badge-orange">${escapeHtml(ind.category)}</span></td>
+                                                                <td><strong>${escapeHtml(ind.name)}</strong></td>
+                                                                <td>${escapeHtml(ind.scaleType)} (${escapeHtml(ind.unit || '-')})</td>
+                                                                <td><input type="number" step="any" class="eval-ind-score-input" data-ind="${escapeHtml(ind.id)}" value="${escapeHtml(val)}" placeholder="Isi nilai" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;"></td>
+                                                            </tr>
+                                                        `;
+                                                    }).join('')}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+                                            <button type="submit" class="btn btn-primary">Simpan Evaluasi Perorangan</button>
+                                        </div>
+                                    </form>
+                                ` : `
+                                    <form id="eval-save-indicator-form">
+                                        <div class="field" style="max-width:360px;margin-bottom:14px;">
+                                            <label>Pilih Indikator</label>
+                                            <select id="eval-select-indicator">
+                                                ${indicators.map(ind => `<option value="${escapeHtml(ind.id)}" ${targetInd && ind.id === targetInd.id ? 'selected' : ''}>${escapeHtml(ind.category)} — ${escapeHtml(ind.name)} (${escapeHtml(ind.unit || ind.scaleType)})</option>`).join('')}
+                                            </select>
+                                        </div>
+                                        <div class="table-wrap">
+                                            <table>
+                                                <thead><tr><th>Nama Atlet</th><th>Kelompok</th><th style="width:180px;">Nilai ${targetInd ? '(' + escapeHtml(targetInd.unit || targetInd.scaleType) + ')' : ''}</th></tr></thead>
+                                                <tbody>
+                                                    ${state.athletes.map(a => {
+                                                        const rec = getRecord(a.id, evalPeriodCurrent);
+                                                        const val = rec && rec.scores && targetInd && rec.scores[targetInd.id] !== undefined ? rec.scores[targetInd.id] : '';
+                                                        return `
+                                                            <tr>
+                                                                <td><strong>${escapeHtml(a.name)}</strong></td>
+                                                                <td><span class="badge badge-orange">${escapeHtml(calculateKU(a.dob))} ${escapeHtml(a.gender)}</span></td>
+                                                                <td><input type="number" step="any" class="eval-ath-score-input" data-ath="${escapeHtml(a.id)}" value="${escapeHtml(val)}" placeholder="Isi nilai" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;"></td>
+                                                            </tr>
+                                                        `;
+                                                    }).join('')}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+                                            <button type="submit" class="btn btn-primary">Simpan Evaluasi Perindikator</button>
+                                        </div>
+                                    </form>
+                                `}
+                            </div>
+                        `;
+                    } else if (activeEvalSubTab === 'report') {
+                        const targetAth = state.athletes.find(a => a.id === evalSelectedAthleteId) || state.athletes[0];
+                        const prevRec = targetAth ? getRecord(targetAth.id, evalPeriodPrev) : null;
+                        const currRec = targetAth ? getRecord(targetAth.id, evalPeriodCurrent) : null;
+
+                        evalContentHtml = `
+                            <div class="card">
+                                <h3 class="card-title">Laporan Perkembangan — Pembanding Hasil Tes</h3>
+                                <div class="form-grid" style="margin-bottom:14px;">
+                                    <div class="field">
+                                        <label>Pilih Atlet</label>
+                                        <select id="eval-report-athlete">
+                                            ${state.athletes.map(a => `<option value="${escapeHtml(a.id)}" ${targetAth && a.id === targetAth.id ? 'selected' : ''}>${escapeHtml(a.name)} (${escapeHtml(calculateKU(a.dob))})</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label>Periode Sebelum</label>
+                                        <select id="eval-period-prev">
+                                            ${periods.map(p => `<option value="${escapeHtml(p)}" ${p === evalPeriodPrev ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label>Periode Sekarang</label>
+                                        <select id="eval-period-curr">
+                                            ${periods.map(p => `<option value="${escapeHtml(p)}" ${p === evalPeriodCurrent ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="table-wrap">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Kategori</th>
+                                                <th>Indikator</th>
+                                                <th>Periode Sebelum (${escapeHtml(evalPeriodPrev)})</th>
+                                                <th>Periode Sekarang (${escapeHtml(evalPeriodCurrent)})</th>
+                                                <th>Selisih</th>
+                                                <th>Keterangan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${indicators.map(ind => {
+                                                const pVal = prevRec && prevRec.scores ? prevRec.scores[ind.id] : undefined;
+                                                const cVal = currRec && currRec.scores ? currRec.scores[ind.id] : undefined;
+                                                const cmp = compareScore(pVal, cVal, ind.better);
+                                                return `
+                                                    <tr>
+                                                        <td><span class="badge badge-orange">${escapeHtml(ind.category)}</span></td>
+                                                        <td><strong>${escapeHtml(ind.name)}</strong></td>
+                                                        <td>${pVal !== undefined && pVal !== '' ? escapeHtml(pVal) + ' ' + escapeHtml(ind.unit || '') : '-'}</td>
+                                                        <td><strong>${cVal !== undefined && cVal !== '' ? escapeHtml(cVal) + ' ' + escapeHtml(ind.unit || '') : '-'}</strong></td>
+                                                        <td>${escapeHtml(cmp.diffText)}</td>
+                                                        <td><span class="badge ${cmp.badge}">${escapeHtml(cmp.label)}</span></td>
+                                                    </tr>
+                                                `;
+                                            }).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        `;
+                    } else if (activeEvalSubTab === 'guide') {
+                        evalContentHtml = `
+                            <div class="card">
+                                <h3 class="card-title">Panduan Tes Penilaian Berdasarkan Indikator</h3>
+                                <p class="stat-note" style="margin-bottom:14px;">Gunakan panduan standar berikut agar pelaksanaan tes dan penilaian di lapangan konsisten.</p>
+                                ${categories.map(cat => {
+                                    const catInds = indicators.filter(i => i.category === cat);
+                                    return `
+                                        <div style="margin-bottom:18px;">
+                                            <h4 style="font-size:14px;font-weight:800;color:#ea580c;margin-bottom:8px;">${escapeHtml(cat)}</h4>
+                                            <div class="table-wrap">
+                                                <table>
+                                                    <thead><tr><th style="width:180px;">Indikator</th><th style="width:170px;">Format Penilaian</th><th>Panduan Pelaksanaan Tes</th></tr></thead>
+                                                    <tbody>
+                                                        ${catInds.map(ind => `
+                                                            <tr>
+                                                                <td><strong>${escapeHtml(ind.name)}</strong></td>
+                                                                <td><span class="badge badge-blue">${escapeHtml(ind.scaleType)}</span><br><span class="stat-note">${ind.better === 'lower' ? 'Lebih kecil = lebih baik' : 'Lebih besar = lebih baik'}</span></td>
+                                                                <td>${escapeHtml(ind.guide || 'Belum ada panduan khusus.')}</td>
+                                                            </tr>
+                                                        `).join('')}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        `;
+                    } else {
+                        // Rapor sub-tab
+                        const filteredAthletes = state.athletes.filter(a => a.name.toLowerCase().includes(raporSearchName.toLowerCase()));
+                        const targetAth = filteredAthletes[0] || state.athletes[0];
+                        const idxCurr = periods.indexOf(raporPeriod);
+                        const prevPeriodName = idxCurr > 0 ? periods[idxCurr - 1] : evalPeriodPrev;
+                        const prevRec = targetAth ? getRecord(targetAth.id, prevPeriodName) : null;
+                        const currRec = targetAth ? getRecord(targetAth.id, raporPeriod) : null;
+
+                        evalContentHtml = `
+                            <div class="card">
+                                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                                    <div>
+                                        <h3 class="card-title" style="margin-bottom:2px;">Rapor Perkembangan Atlet</h3>
+                                        <div class="stat-note">Bandingkan hasil tes periode terpilih dengan periode sebelumnya, lalu unduh atau kirim ke WA Ortu.</div>
+                                    </div>
+                                    ${targetAth ? `
+                                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                            <button type="button" id="download-rapor-csv-btn" class="btn btn-dark btn-sm" data-ath="${escapeHtml(targetAth.id)}">Download Rapor (CSV)</button>
+                                            <button type="button" id="send-rapor-wa-btn" class="btn btn-sm" data-ath="${escapeHtml(targetAth.id)}" style="background:#16a34a;color:#fff;">Kirim ke WA Ortu</button>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                                <div class="form-grid" style="margin-bottom:14px;">
+                                    <div class="field">
+                                        <label>Pencarian Nama Atlet</label>
+                                        <input type="text" id="rapor-search-name" value="${escapeHtml(raporSearchName)}" placeholder="Ketik nama atlet...">
+                                    </div>
+                                    <div class="field">
+                                        <label>Pencarian Periode</label>
+                                        <select id="rapor-period-select">
+                                            ${periods.map(p => `<option value="${escapeHtml(p)}" ${p === raporPeriod ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                </div>
+                                ${targetAth ? `
+                                    <div class="list-item" style="margin-bottom:14px;">
+                                        <div>
+                                            <span class="badge badge-orange">${escapeHtml(calculateKU(targetAth.dob))} &bull; ${escapeHtml(targetAth.gender)}</span>
+                                            <div style="font-size:16px;font-weight:800;margin-top:4px;">${escapeHtml(targetAth.name)}</div>
+                                            <div class="stat-note">Periode Rapor: <strong>${escapeHtml(raporPeriod)}</strong> (Pembanding: ${escapeHtml(prevPeriodName)}) &bull; No. WA Wali: ${escapeHtml(targetAth.parentPhone || '-')}</div>
+                                        </div>
+                                    </div>
+                                    <div class="table-wrap">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Kategori</th>
+                                                    <th>Indikator</th>
+                                                    <th>Periode Sebelum (${escapeHtml(prevPeriodName)})</th>
+                                                    <th>Periode Ini (${escapeHtml(raporPeriod)})</th>
+                                                    <th>Keterangan</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${indicators.map(ind => {
+                                                    const pVal = prevRec && prevRec.scores ? prevRec.scores[ind.id] : undefined;
+                                                    const cVal = currRec && currRec.scores ? currRec.scores[ind.id] : undefined;
+                                                    const cmp = compareScore(pVal, cVal, ind.better);
+                                                    return `
+                                                        <tr>
+                                                            <td><span class="badge badge-orange">${escapeHtml(ind.category)}</span></td>
+                                                            <td><strong>${escapeHtml(ind.name)}</strong></td>
+                                                            <td>${pVal !== undefined && pVal !== '' ? escapeHtml(pVal) + ' ' + escapeHtml(ind.unit || '') : '-'}</td>
+                                                            <td><strong>${cVal !== undefined && cVal !== '' ? escapeHtml(cVal) + ' ' + escapeHtml(ind.unit || '') : '-'}</strong></td>
+                                                            <td><span class="badge ${cmp.badge}">${escapeHtml(cmp.label)}</span></td>
+                                                        </tr>
+                                                    `;
+                                                }).join('')}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                ` : '<p class="stat-note">Atlet tidak ditemukan.</p>'}
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="sub-tabs">
+                            <button type="button" class="sub-tab-btn eval-subtab-btn ${activeEvalSubTab === 'indicators' ? 'active' : ''}" data-subtab="indicators">Indikator Penilaian</button>
+                            <button type="button" class="sub-tab-btn eval-subtab-btn ${activeEvalSubTab === 'input' ? 'active' : ''}" data-subtab="input">Input Evaluasi</button>
+                            <button type="button" class="sub-tab-btn eval-subtab-btn ${activeEvalSubTab === 'report' ? 'active' : ''}" data-subtab="report">Laporan Perkembangan</button>
+                            <button type="button" class="sub-tab-btn eval-subtab-btn ${activeEvalSubTab === 'guide' ? 'active' : ''}" data-subtab="guide">Panduan Tes Penilaian</button>
+                            <button type="button" class="sub-tab-btn eval-subtab-btn ${activeEvalSubTab === 'rapor' ? 'active' : ''}" data-subtab="rapor">Rapor</button>
+                        </div>
+                        ${evalContentHtml}
+                    `;
+                }
+
                 if (activeTab === 'settings') {
                     const isMainAdmin = currentUser && currentUser.role === 'Admin Utama';
                     const isApprover = currentUser && ['Ketua', 'Wakil', 'Bendahara'].includes(currentUser.role);
@@ -1928,13 +2380,101 @@
                             <h3 class="card-title">Rincian Pengembalian Alat</h3>
                             <p class="stat-note" style="margin-bottom:12px;">${escapeHtml(loan.itemName)} &bull; Peminjam: <strong>${escapeHtml(loan.borrowerName)}</strong> (Total: ${Number(loan.qty) || 0} unit)</p>
                             <form id="return-loan-form">
-                                <div class="field" style="margin-bottom:10px;"><label>Tempat Pengembalian *</label><select id="ret-storage" required>${locations.map(loc => `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`).join('')}</select></div>
+                                <div class="field" style="margin-bottom:10px;">
+                                    <label>Tempat Pengembalian *</label>
+                                    <select id="ret-storage" required>
+                                        ${locations.map(loc => `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`).join('')}
+                                    </select>
+                                </div>
                                 <div class="field" style="margin-bottom:10px;"><label>Jumlah Layak Pakai</label><input type="number" id="ret-usable" value="${Number(loan.qty) || 0}" min="0" max="${Number(loan.qty) || 0}" required></div>
                                 <div class="field" style="margin-bottom:10px;"><label>Jumlah Rusak</label><input type="number" id="ret-damaged" value="0" min="0" max="${Number(loan.qty) || 0}" required></div>
                                 <div class="field" style="margin-bottom:14px;"><label>Jumlah Hilang</label><input type="number" id="ret-lost" value="0" min="0" max="${Number(loan.qty) || 0}" required></div>
                                 <div style="display:flex;justify-content:flex-end;gap:8px;">
                                     <button type="button" id="cancel-return-btn" class="btn btn-light">Batal</button>
                                     <button type="submit" class="btn btn-primary">Simpan Pengembalian</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderAthleteStatusModal() {
+                if (!statusModalAthleteId) return '';
+                const ath = state.athletes.find(a => a.id === statusModalAthleteId);
+                if (!ath) return '';
+                const currYear = new Date().getFullYear();
+                const currMonth = new Date().getMonth() + 1;
+                const years = [currYear - 2, currYear - 1, currYear, currYear + 1, currYear + 2];
+                const nextStatusActive = !ath.active;
+                return `
+                    <div class="modal-backdrop">
+                        <div class="modal-box">
+                            <h3 class="card-title">Ubah Status Atlet: ${escapeHtml(ath.name)}</h3>
+                            <p class="stat-note" style="margin-bottom:12px;">
+                                Status saat ini: <strong>${ath.active ? 'Aktif' : 'Tidak Aktif'}</strong>.
+                                Selama tidak aktif, atlet dibebaskan dari pembayaran SPP.
+                            </p>
+                            <form id="athlete-status-form">
+                                <div class="field" style="margin-bottom:12px;">
+                                    <label>Status Baru</label>
+                                    <select id="ath-status-new">
+                                        <option value="active" ${nextStatusActive ? 'selected' : ''}>Aktif</option>
+                                        <option value="inactive" ${!nextStatusActive ? 'selected' : ''}>Tidak Aktif (Bebas SPP)</option>
+                                    </select>
+                                </div>
+                                <div id="ath-status-active-wrap" class="${nextStatusActive ? '' : 'hidden'}" style="margin-bottom:14px;">
+                                    <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Aktif Mulai Bulan &amp; Tahun *</label>
+                                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                                        <select id="ath-active-month">
+                                            ${FULL_MONTHS.map((m, i) => `<option value="${i + 1}" ${(ath.activeFromMonth || currMonth) === (i + 1) ? 'selected' : ''}>${m}</option>`).join('')}
+                                        </select>
+                                        <select id="ath-active-year">
+                                            ${years.map(y => `<option value="${y}" ${(ath.activeFromYear || currYear) === y ? 'selected' : ''}>${y}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="ath-status-inactive-wrap" class="${!nextStatusActive ? '' : 'hidden'}" style="margin-bottom:14px;">
+                                    <label style="display:block;font-size:12px;font-weight:700;margin-bottom:6px;">Tidak Aktif Sejak Bulan &amp; Tahun *</label>
+                                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                                        <select id="ath-inactive-month">
+                                            ${FULL_MONTHS.map((m, i) => `<option value="${i + 1}" ${(ath.inactiveSinceMonth || currMonth) === (i + 1) ? 'selected' : ''}>${m}</option>`).join('')}
+                                        </select>
+                                        <select id="ath-inactive-year">
+                                            ${years.map(y => `<option value="${y}" ${(ath.inactiveSinceYear || currYear) === y ? 'selected' : ''}>${y}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                                    <button type="button" id="cancel-ath-status-btn" class="btn btn-light">Batal</button>
+                                    <button type="submit" class="btn btn-primary">Simpan Status</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderDeleteTxModal() {
+                if (!deletingTxId) return '';
+                const tx = state.transactions.find(t => t.id === deletingTxId);
+                if (!tx) return '';
+                return `
+                    <div class="modal-backdrop">
+                        <div class="modal-box">
+                            <h3 class="card-title" style="color:#dc2626;">Ajukan Penghapusan Transaksi</h3>
+                            <p class="stat-note" style="margin-bottom:12px;">
+                                Transaksi: <strong>${escapeHtml(tx.description)}</strong> (${formatRp(tx.amount)})<br>
+                                Penghapusan memerlukan persetujuan <strong>Ketua &amp; Wakil</strong>, atau <strong>Bendahara</strong>.
+                            </p>
+                            <form id="delete-tx-reason-form">
+                                <div class="field" style="margin-bottom:14px;">
+                                    <label>Alasan Penghapusan *</label>
+                                    <input type="text" id="del-tx-reason" placeholder="Contoh: Salah input nominal / transaksi ganda" required>
+                                </div>
+                                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                                    <button type="button" id="cancel-del-tx-btn" class="btn btn-light">Batal</button>
+                                    <button type="submit" class="btn btn-danger">Ajukan Hapus</button>
                                 </div>
                             </form>
                         </div>
@@ -1974,33 +2514,6 @@
                 `;
             }
 
-            function renderDeleteTxModal() {
-                if (!deletingTxId) return '';
-                const tx = state.transactions.find(t => t.id === deletingTxId);
-                if (!tx) return '';
-                return `
-                    <div class="modal-backdrop">
-                        <div class="modal-box">
-                            <h3 class="card-title" style="color:#dc2626;">Ajukan Penghapusan Transaksi</h3>
-                            <p class="stat-note" style="margin-bottom:12px;">
-                                Transaksi: <strong>${escapeHtml(tx.description)}</strong> (${formatRp(tx.amount)})<br>
-                                Penghapusan memerlukan persetujuan <strong>Ketua &amp; Wakil</strong>, atau <strong>Bendahara</strong>.
-                            </p>
-                            <form id="delete-tx-reason-form">
-                                <div class="field" style="margin-bottom:14px;">
-                                    <label>Alasan Penghapusan *</label>
-                                    <input type="text" id="del-tx-reason" placeholder="Contoh: Salah input nominal / transaksi ganda" required>
-                                </div>
-                                <div style="display:flex;justify-content:flex-end;gap:8px;">
-                                    <button type="button" id="cancel-del-tx-btn" class="btn btn-light">Batal</button>
-                                    <button type="submit" class="btn btn-danger">Ajukan Hapus</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                `;
-            }
-
             function render() {
                 applyScheduledSppIfDue(true);
                 const root = document.getElementById('app');
@@ -2023,6 +2536,7 @@
                         { id: 'finance', label: 'SPP & Buku Kas' },
                         { id: 'trainings', label: 'Jadwal & Absensi' },
                         { id: 'events', label: 'Manajemen Event' },
+                        { id: 'evaluations', label: 'Manajemen Evaluasi' },
                         { id: 'inventory', label: 'Inventaris Alat' },
                         { id: 'settings', label: 'Pengaturan (Setting)' }
                     ].filter(m => allowed.includes(m.id));
@@ -2082,6 +2596,7 @@
                         ${renderReturnModal()}
                         ${renderEventRosterModal()}
                         ${renderDeleteTxModal()}
+                        ${renderAthleteStatusModal()}
                     `;
                 }
 
@@ -2209,17 +2724,16 @@
                     const noteVal = document.getElementById('doc-note').value.trim();
                     const fileInput = document.getElementById('doc-photo-file');
                     const file = fileInput && fileInput.files && fileInput.files[0];
-                    const saveDoc = (photoUrl) => {
-                        state.academy.docs.unshift({ id: 'doc-' + Date.now(), title: titleVal, date: dateVal, note: noteVal, photoUrl: photoUrl || '' });
-                        persistState(); showToast('Dokumentasi ditambahkan.');
-                    };
                     if (file) {
                         const reader = new FileReader();
-                        reader.onload = () => saveDoc(String(reader.result || ''));
-                        reader.onerror = () => saveDoc('');
+                        reader.onload = () => {
+                            state.academy.docs.unshift({ id: 'doc-' + Date.now(), title: titleVal, date: dateVal, note: noteVal, photoUrl: String(reader.result || '') });
+                            persistState(); showToast('Dokumentasi dengan foto ditambahkan.');
+                        };
                         reader.readAsDataURL(file);
                     } else {
-                        saveDoc('');
+                        state.academy.docs.unshift({ id: 'doc-' + Date.now(), title: titleVal, date: dateVal, note: noteVal, photoUrl: '' });
+                        persistState(); showToast('Dokumentasi ditambahkan.');
                     }
                 });
                 document.querySelectorAll('.del-doc-btn').forEach(btn => btn.addEventListener('click', () => { state.academy.docs = state.academy.docs.filter(d => d.id !== btn.dataset.id); persistState(); showToast('Dokumentasi dihapus.'); }));
@@ -2242,7 +2756,42 @@
                 });
                 const expAthBtn = document.getElementById('export-athletes-btn');
                 if (expAthBtn) expAthBtn.addEventListener('click', () => { exportCSV('data-atlet.csv', state.athletes); showToast('CSV atlet diunduh.'); });
-                document.querySelectorAll('.toggle-ath-btn').forEach(btn => btn.addEventListener('click', () => { state.athletes = state.athletes.map(a => a.id === btn.dataset.id ? Object.assign({}, a, { active: !a.active }) : a); persistState(); safeRender(); }));
+                document.querySelectorAll('.toggle-ath-btn').forEach(btn => btn.addEventListener('click', () => {
+                    statusModalAthleteId = btn.dataset.id;
+                    safeRender();
+                }));
+                const athStatusSel = document.getElementById('ath-status-new');
+                if (athStatusSel) athStatusSel.addEventListener('change', () => {
+                    const isAct = athStatusSel.value === 'active';
+                    const actWrap = document.getElementById('ath-status-active-wrap');
+                    const inactWrap = document.getElementById('ath-status-inactive-wrap');
+                    if (actWrap) actWrap.classList.toggle('hidden', !isAct);
+                    if (inactWrap) inactWrap.classList.toggle('hidden', isAct);
+                });
+                const cancelAthStatusBtn = document.getElementById('cancel-ath-status-btn');
+                if (cancelAthStatusBtn) cancelAthStatusBtn.addEventListener('click', () => { statusModalAthleteId = null; safeRender(); });
+                const athStatusForm = document.getElementById('athlete-status-form');
+                if (athStatusForm) athStatusForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const ath = state.athletes.find(a => a.id === statusModalAthleteId);
+                    if (!ath) return;
+                    const newStatus = document.getElementById('ath-status-new').value;
+                    if (newStatus === 'active') {
+                        ath.active = true;
+                        ath.activeFromMonth = Number(document.getElementById('ath-active-month').value) || 1;
+                        ath.activeFromYear = Number(document.getElementById('ath-active-year').value) || 2026;
+                        syncUnpaidCountFromLedger(ath, state.sppConfig.selectedYear || 2026);
+                        showToast(`${ath.name} aktif mulai ${FULL_MONTHS[ath.activeFromMonth - 1]} ${ath.activeFromYear}.`);
+                    } else {
+                        ath.active = false;
+                        ath.inactiveSinceMonth = Number(document.getElementById('ath-inactive-month').value) || 1;
+                        ath.inactiveSinceYear = Number(document.getElementById('ath-inactive-year').value) || 2026;
+                        syncUnpaidCountFromLedger(ath, state.sppConfig.selectedYear || 2026);
+                        showToast(`${ath.name} tidak aktif sejak ${FULL_MONTHS[ath.inactiveSinceMonth - 1]} ${ath.inactiveSinceYear} (bebas SPP).`);
+                    }
+                    statusModalAthleteId = null;
+                    persistState();
+                });
                 document.querySelectorAll('.del-ath-btn').forEach(btn => btn.addEventListener('click', () => { state.athletes = state.athletes.filter(a => a.id !== btn.dataset.id); persistState(); showToast('Atlet dihapus.'); }));
 
                 // Coaches & Partners
@@ -2564,15 +3113,169 @@
                     persistState(); showToast('1 unit ditandai rusak.');
                 }));
                 document.querySelectorAll('.del-inv-btn').forEach(btn => btn.addEventListener('click', () => { state.inventory = state.inventory.filter(i => i.id !== btn.dataset.id); persistState(); showToast('Item inventaris dihapus.'); }));
-                const loanForm = document.getElementById('loan-add-form');
-                if (loanForm) loanForm.addEventListener('submit', (e) => {
+
+                // Evaluations
+                document.querySelectorAll('.eval-subtab-btn').forEach(btn => btn.addEventListener('click', () => { activeEvalSubTab = btn.dataset.subtab; safeRender(); }));
+                const evalCatSel = document.getElementById('eval-ind-category-select');
+                const evalCatNew = document.getElementById('eval-ind-category-new');
+                if (evalCatSel && evalCatNew) evalCatSel.addEventListener('change', () => { evalCatNew.classList.toggle('hidden', evalCatSel.value !== '__new__'); });
+                const evalScaleSel = document.getElementById('eval-ind-scale-select');
+                const evalTimeWrap = document.getElementById('eval-time-options-wrap');
+                const evalDistWrap = document.getElementById('eval-dist-options-wrap');
+                const evalCustomScaleWrap = document.getElementById('eval-custom-scale-wrap');
+                if (evalScaleSel) evalScaleSel.addEventListener('change', () => {
+                    const v = evalScaleSel.value;
+                    if (evalTimeWrap) evalTimeWrap.classList.toggle('hidden', v !== 'Waktu');
+                    if (evalDistWrap) evalDistWrap.classList.toggle('hidden', v !== 'Jarak');
+                    if (evalCustomScaleWrap) evalCustomScaleWrap.classList.toggle('hidden', v !== '__new_scale__');
+                });
+                const evalAddIndForm = document.getElementById('eval-add-indicator-form');
+                if (evalAddIndForm) evalAddIndForm.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    const item = state.inventory.find(i => i.id === document.getElementById('loan-item').value);
-                    const qty = Number(document.getElementById('loan-qty').value) || 1;
-                    if (!item || (Number(item.usableQty) || 0) < qty) { showToast('Stok barang tidak mencukupi.', 'error'); return; }
-                    item.usableQty -= qty;
-                    state.equipmentLoans.unshift({ id: 'loan-' + Date.now(), itemId: item.id, itemName: item.name, borrowerName: document.getElementById('loan-borrower').value.trim(), qty, loanDate: new Date().toISOString().slice(0, 10), returned: false, returnSummary: null });
-                    persistState(); showToast('Peminjaman dicatat.');
+                    let catVal = evalCatSel ? evalCatSel.value : 'Teknik';
+                    if (catVal === '__new__') {
+                        catVal = (evalCatNew && evalCatNew.value.trim()) || 'Lainnya';
+                        state.evalCategories = Array.isArray(state.evalCategories) ? state.evalCategories : [];
+                        if (!state.evalCategories.includes(catVal)) state.evalCategories.push(catVal);
+                    }
+                    const nameVal = document.getElementById('eval-ind-name').value.trim();
+                    let scaleVal = evalScaleSel ? evalScaleSel.value : 'Nilai 1-10';
+                    let unitVal = 'poin';
+                    let betterVal = 'higher';
+                    if (scaleVal === 'Berhasil/percobaan') unitVal = 'berhasil';
+                    else if (scaleVal === 'Waktu') {
+                        unitVal = (document.getElementById('eval-time-unit') && document.getElementById('eval-time-unit').value) || 'detik';
+                        betterVal = (document.getElementById('eval-time-better') && document.getElementById('eval-time-better').value) || 'lower';
+                        scaleVal = `Waktu (${unitVal})`;
+                    } else if (scaleVal === 'Jarak') {
+                        unitVal = (document.getElementById('eval-dist-unit') && document.getElementById('eval-dist-unit').value) || 'cm';
+                        scaleVal = `Jarak (${unitVal})`;
+                    } else if (scaleVal === 'Banyak') {
+                        unitVal = 'kali';
+                        scaleVal = 'Banyak (nilai/poin/putaran)';
+                    } else if (scaleVal === '__new_scale__') {
+                        scaleVal = (document.getElementById('eval-custom-scale-name') && document.getElementById('eval-custom-scale-name').value.trim()) || 'Kustom';
+                        unitVal = '';
+                        state.evalScaleTypes = Array.isArray(state.evalScaleTypes) ? state.evalScaleTypes : [];
+                        state.evalScaleTypes.push({ id: 'scale_' + Date.now(), label: scaleVal, unit: unitVal, better: 'higher' });
+                    }
+                    const guideVal = (document.getElementById('eval-ind-guide') && document.getElementById('eval-ind-guide').value.trim()) || '';
+                    state.evalIndicators = Array.isArray(state.evalIndicators) ? state.evalIndicators : [];
+                    state.evalIndicators.push({ id: 'ind-' + Date.now(), category: catVal, name: nameVal, scaleType: scaleVal, unit: unitVal, better: betterVal, guide: guideVal });
+                    persistState(); showToast(`Indikator "${nameVal}" berhasil ditambahkan.`);
+                });
+                document.querySelectorAll('.del-eval-ind-btn').forEach(btn => btn.addEventListener('click', () => {
+                    state.evalIndicators = (state.evalIndicators || []).filter(i => i.id !== btn.dataset.id);
+                    persistState(); showToast('Indikator dihapus.');
+                }));
+
+                document.querySelectorAll('.eval-input-mode-btn').forEach(btn => btn.addEventListener('click', () => { activeEvalInputMode = btn.dataset.mode; safeRender(); }));
+                const evalPeriodInp = document.getElementById('eval-input-period');
+                if (evalPeriodInp) evalPeriodInp.addEventListener('change', () => { evalPeriodCurrent = evalPeriodInp.value.trim() || '2026-Q4'; safeRender(); });
+                const evalSelAth = document.getElementById('eval-select-athlete');
+                if (evalSelAth) evalSelAth.addEventListener('change', () => { evalSelectedAthleteId = evalSelAth.value; safeRender(); });
+                const evalSelInd = document.getElementById('eval-select-indicator');
+                if (evalSelInd) evalSelInd.addEventListener('change', () => { evalSelectedIndicatorId = evalSelInd.value; safeRender(); });
+
+                const evalSaveIndForm = document.getElementById('eval-save-individual-form');
+                if (evalSaveIndForm) evalSaveIndForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const athId = evalSelectedAthleteId || (state.athletes[0] && state.athletes[0].id);
+                    if (!athId) return;
+                    const period = (evalPeriodInp && evalPeriodInp.value.trim()) || evalPeriodCurrent;
+                    evalPeriodCurrent = period;
+                    state.evalRecords = Array.isArray(state.evalRecords) ? state.evalRecords : [];
+                    let rec = state.evalRecords.find(r => r.athleteId === athId && r.period === period);
+                    if (!rec) { rec = { id: 'evr-' + Date.now(), athleteId: athId, period, scores: {} }; state.evalRecords.push(rec); }
+                    document.querySelectorAll('.eval-ind-score-input').forEach(inp => {
+                        if (inp.value !== '') rec.scores[inp.dataset.ind] = Number(inp.value);
+                    });
+                    raporPeriod = period;
+                    const targetAth = state.athletes.find(a => a.id === athId);
+                    if (targetAth) raporSearchName = targetAth.name;
+                    persistState();
+                    showToast(`Evaluasi periode ${period} disimpan & terhubung ke Laporan & Rapor.`);
+                });
+
+                const evalSaveByIndForm = document.getElementById('eval-save-indicator-form');
+                if (evalSaveByIndForm) evalSaveByIndForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const indId = evalSelectedIndicatorId || (state.evalIndicators[0] && state.evalIndicators[0].id);
+                    if (!indId) return;
+                    const period = (evalPeriodInp && evalPeriodInp.value.trim()) || evalPeriodCurrent;
+                    evalPeriodCurrent = period;
+                    state.evalRecords = Array.isArray(state.evalRecords) ? state.evalRecords : [];
+                    document.querySelectorAll('.eval-ath-score-input').forEach(inp => {
+                        if (inp.value === '') return;
+                        const athId = inp.dataset.ath;
+                        let rec = state.evalRecords.find(r => r.athleteId === athId && r.period === period);
+                        if (!rec) { rec = { id: 'evr-' + Date.now() + '-' + athId, athleteId: athId, period, scores: {} }; state.evalRecords.push(rec); }
+                        rec.scores[indId] = Number(inp.value);
+                    });
+                    raporPeriod = period;
+                    persistState();
+                    showToast(`Evaluasi perindikator periode ${period} disimpan & terhubung ke Laporan & Rapor.`);
+                });
+
+                const evalRepAth = document.getElementById('eval-report-athlete');
+                if (evalRepAth) evalRepAth.addEventListener('change', () => { evalSelectedAthleteId = evalRepAth.value; safeRender(); });
+                const evalPerPrev = document.getElementById('eval-period-prev');
+                if (evalPerPrev) evalPerPrev.addEventListener('change', () => { evalPeriodPrev = evalPerPrev.value; safeRender(); });
+                const evalPerCurr = document.getElementById('eval-period-curr');
+                if (evalPerCurr) evalPerCurr.addEventListener('change', () => { evalPeriodCurrent = evalPerCurr.value; safeRender(); });
+
+                const raporSearchEl = document.getElementById('rapor-search-name');
+                if (raporSearchEl) raporSearchEl.addEventListener('input', () => { raporSearchName = raporSearchEl.value; safeRender(); });
+                const raporPeriodEl = document.getElementById('rapor-period-select');
+                if (raporPeriodEl) raporPeriodEl.addEventListener('change', () => { raporPeriod = raporPeriodEl.value; safeRender(); });
+
+                const dlRaporBtn = document.getElementById('download-rapor-csv-btn');
+                if (dlRaporBtn) dlRaporBtn.addEventListener('click', () => {
+                    const ath = state.athletes.find(a => a.id === dlRaporBtn.dataset.ath);
+                    if (!ath) return;
+                    const periods = Array.from(new Set(['2026-Q3', '2026-Q4', evalPeriodPrev, evalPeriodCurrent, ...(state.evalRecords || []).map(r => r.period)])).filter(Boolean).sort();
+                    const idxCurr = periods.indexOf(raporPeriod);
+                    const prevPeriodName = idxCurr > 0 ? periods[idxCurr - 1] : evalPeriodPrev;
+                    const prevRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === prevPeriodName);
+                    const currRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === raporPeriod);
+                    const rows = (state.evalIndicators || []).map(ind => {
+                        const pVal = prevRec && prevRec.scores ? prevRec.scores[ind.id] : '';
+                        const cVal = currRec && currRec.scores ? currRec.scores[ind.id] : '';
+                        let status = '-';
+                        if (pVal !== '' && cVal !== '' && pVal !== undefined && cVal !== undefined) {
+                            const diff = Number(cVal) - Number(pVal);
+                            status = diff === 0 ? 'Tetap' : ((ind.better === 'lower' ? diff < 0 : diff > 0) ? 'Meningkat' : 'Menurun');
+                        }
+                        return { Atlet: ath.name, Kategori: ind.category, Indikator: ind.name, PeriodeSebelumnya: pVal, PeriodeIni: cVal, Satuan: ind.unit || '', Keterangan: status };
+                    });
+                    exportCSV(`rapor-${ath.name.replace(/\s+/g, '-').toLowerCase()}-${raporPeriod}.csv`, rows);
+                    showToast(`Rapor ${ath.name} berhasil diunduh.`);
+                });
+
+                const sendRaporWaBtn = document.getElementById('send-rapor-wa-btn');
+                if (sendRaporWaBtn) sendRaporWaBtn.addEventListener('click', () => {
+                    const ath = state.athletes.find(a => a.id === sendRaporWaBtn.dataset.ath);
+                    if (!ath || !ath.parentPhone) { showToast('Nomor WA Ortu / Wali belum diisi.', 'error'); return; }
+                    const periods = Array.from(new Set(['2026-Q3', '2026-Q4', evalPeriodPrev, evalPeriodCurrent, ...(state.evalRecords || []).map(r => r.period)])).filter(Boolean).sort();
+                    const idxCurr = periods.indexOf(raporPeriod);
+                    const prevPeriodName = idxCurr > 0 ? periods[idxCurr - 1] : evalPeriodPrev;
+                    const prevRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === prevPeriodName);
+                    const currRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === raporPeriod);
+                    const lines = (state.evalIndicators || []).map(ind => {
+                        const pVal = prevRec && prevRec.scores && prevRec.scores[ind.id] !== undefined ? prevRec.scores[ind.id] : '-';
+                        const cVal = currRec && currRec.scores && currRec.scores[ind.id] !== undefined ? currRec.scores[ind.id] : '-';
+                        let ket = '-';
+                        if (pVal !== '-' && cVal !== '-') {
+                            const diff = Number(cVal) - Number(pVal);
+                            ket = diff === 0 ? 'Tetap' : ((ind.better === 'lower' ? diff < 0 : diff > 0) ? 'Meningkat' : 'Menurun');
+                        }
+                        return `- ${ind.name}: ${pVal} -> ${cVal} (${ket})`;
+                    });
+                    let waPhone = normalizePhone(ath.parentPhone);
+                    if (waPhone.startsWith('0')) waPhone = '62' + waPhone.slice(1);
+                    const msg = [`*RAPOR EVALUASI ATLET - ${state.academy.name}*`, `Nama: *${ath.name}*`, `Periode: ${raporPeriod} (vs ${prevPeriodName})`, ``, ...lines, ``, `Terima kasih atas dukungannya.`].join('\n');
+                    window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+                    showToast(`Membuka WhatsApp untuk mengirim rapor ${ath.name}.`);
                 });
                 document.querySelectorAll('.open-return-btn').forEach(btn => btn.addEventListener('click', () => { returningLoanId = btn.dataset.id; safeRender(); }));
                 const cancelRetBtn = document.getElementById('cancel-return-btn');
