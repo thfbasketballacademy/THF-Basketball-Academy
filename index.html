@@ -283,6 +283,8 @@
             const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
             const FULL_MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             const KU_OPTIONS = ['KU-8', 'KU-10', 'KU-12', 'KU-15', 'KU-17', 'KU-18', 'KU-20+'];
+            const PERIOD_RANGES = ['Januari-Juni', 'Juli-Desember', 'Januari-Maret', 'April-Juni', 'Juli-September', 'Oktober-Desember'];
+            const PERIOD_YEARS = [2025, 2026, 2027, 2028];
 
             const firebaseConfig = {
                 apiKey: "AIzaSyC7Ao5rkO6m6uhpBjOSmBP8E6TNr6s3A1w",
@@ -417,28 +419,24 @@
                     { id: 'scale_count', label: 'Banyak (nilai/poin/putaran)', unit: 'kali', better: 'higher' }
                 ],
                 evalIndicators: [
-                    // Teknik
                     { id: 'ind-1', category: 'Teknik', name: 'Dribble', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Lakukan dribble zig-zag menggunakan tangan kanan dan kiri melewati 5 cone dengan kontrol bola dan pandangan ke depan.' },
                     { id: 'ind-2', category: 'Teknik', name: 'Under Basket', scaleType: 'Berhasil/percobaan', unit: 'dari 10', better: 'higher', guide: 'Lakukan 10 percobaan tembakan under basket (5 sisi kanan, 5 sisi kiri) menggunakan pantulan papan.' },
                     { id: 'ind-3', category: 'Teknik', name: 'Lay Up', scaleType: 'Berhasil/percobaan', unit: 'dari 10', better: 'higher', guide: 'Lakukan 10 percobaan lay up (5 kanan, 5 kiri) dari garis 3-point dengan langkah kaki yang benar.' },
                     { id: 'ind-4', category: 'Teknik', name: 'Shooting', scaleType: 'Berhasil/percobaan', unit: 'dari 10', better: 'higher', guide: 'Lakukan 10 tembakan jump shot dari area mid-range (5 titik berbeda, masing-masing 2 bola).' },
                     { id: 'ind-5', category: 'Teknik', name: 'Free Throw', scaleType: 'Berhasil/percobaan', unit: 'dari 10', better: 'higher', guide: 'Lakukan 10 kali tembakan bebas dari garis free throw secara berurutan.' },
                     { id: 'ind-6', category: 'Teknik', name: 'Passing', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Evaluasi akurasi, kekuatan, dan teknik chest pass, bounce pass, serta overhead pass bersama pasangan.' },
-                    // Fisik
                     { id: 'ind-7', category: 'Fisik', name: 'Speed', scaleType: 'Waktu (detik)', unit: 'detik', better: 'lower', guide: 'Lari sprint 20 meter dari garis start ke finish. Semakin sedikit waktu, semakin baik.' },
                     { id: 'ind-8', category: 'Fisik', name: 'Agility', scaleType: 'Waktu (detik)', unit: 'detik', better: 'lower', guide: 'Shuttle run / T-Test mengitari cone dengan perubahan arah cepat. Semakin sedikit waktu, semakin baik.' },
                     { id: 'ind-9', category: 'Fisik', name: 'Vertical Jump', scaleType: 'Jarak (cm)', unit: 'cm', better: 'higher', guide: 'Ukur selisih jangkauan tangan tertinggi saat melompat vertikal dengan jangkauan berdiri.' },
                     { id: 'ind-10', category: 'Fisik', name: 'Endurance', scaleType: 'Banyak (nilai/poin/putaran)', unit: 'putaran', better: 'higher', guide: 'Lari keliling lapangan penuh (atau Beep Test) selama 12 menit. Hitung total putaran.' },
-                    // Penilaian Pelatih
                     { id: 'ind-11', category: 'Penilaian Pelatih', name: 'Disiplin', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Penilaian ketepatan waktu hadir, kerapian seragam, fokus, dan kepatuhan terhadap instruksi pelatih.' },
                     { id: 'ind-12', category: 'Penilaian Pelatih', name: 'Basketball Awarness', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Pemahaman posisi di lapangan, spacing, membaca pergerakan bola dan lawan (off-ball & defense).' },
                     { id: 'ind-13', category: 'Penilaian Pelatih', name: 'Decision Making', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Ketepatan mengambil keputusan saat memegang bola (shoot, pass, atau drive) dalam situasi permainan.' },
                     { id: 'ind-14', category: 'Penilaian Pelatih', name: 'Tanctical Understanding', scaleType: 'Nilai 1-10', unit: 'poin', better: 'higher', guide: 'Kemampuan memahami dan menjalankan instruksi taktik, set play, serta rotasi pertahanan tim.' }
                 ],
                 evalRecords: [
-                    // Contoh data periode sebelumnya & periode sekarang untuk demo laporan & rapor
-                    { id: 'evr-1', athleteId: 'ath-1', period: '2026-Q3', scores: { 'ind-1': 7, 'ind-2': 6, 'ind-3': 6, 'ind-4': 5, 'ind-5': 5, 'ind-6': 7, 'ind-7': 3.8, 'ind-8': 11.2, 'ind-9': 38, 'ind-10': 10, 'ind-11': 8, 'ind-12': 7, 'ind-13': 6, 'ind-14': 7 } },
-                    { id: 'evr-2', athleteId: 'ath-1', period: '2026-Q4', scores: { 'ind-1': 8, 'ind-2': 8, 'ind-3': 7, 'ind-4': 6, 'ind-5': 7, 'ind-6': 8, 'ind-7': 3.5, 'ind-8': 10.6, 'ind-9': 42, 'ind-10': 12, 'ind-11': 9, 'ind-12': 8, 'ind-13': 7, 'ind-14': 8 } }
+                    { id: 'evr-1', athleteId: 'ath-1', period: 'Januari-Juni 2026', scores: { 'ind-1': 7, 'ind-2': 6, 'ind-3': 6, 'ind-4': 5, 'ind-5': 5, 'ind-6': 7, 'ind-7': 3.8, 'ind-8': 11.2, 'ind-9': 38, 'ind-10': 10, 'ind-11': 8, 'ind-12': 7, 'ind-13': 6, 'ind-14': 7 } },
+                    { id: 'evr-2', athleteId: 'ath-1', period: 'Juli-Desember 2026', scores: { 'ind-1': 8, 'ind-2': 8, 'ind-3': 7, 'ind-4': 6, 'ind-5': 7, 'ind-6': 8, 'ind-7': 3.5, 'ind-8': 10.6, 'ind-9': 42, 'ind-10': 12, 'ind-11': 9, 'ind-12': 8, 'ind-13': 7, 'ind-14': 8 } }
                 ],
                 equipmentLoans: [],
                 pendingLicenseApprovals: [],
@@ -511,15 +509,18 @@
             let activeEvalInputMode = 'individual';
             let evalSelectedAthleteId = (state.athletes[0] && state.athletes[0].id) || '';
             let evalSelectedIndicatorId = (state.evalIndicators[0] && state.evalIndicators[0].id) || '';
-            let evalPeriodCurrent = '2026-Q4';
-            let evalPeriodPrev = '2026-Q3';
+            let evalRangeCurrent = 'Juli-Desember';
+            let evalYearCurrent = '2026';
+            let evalPeriodCurrent = `${evalRangeCurrent} ${evalYearCurrent}`;
+            let evalPeriodPrev = 'Januari-Juni 2026';
             let raporSearchName = '';
-            let raporPeriod = '2026-Q4';
+            let raporPeriod = evalPeriodCurrent;
             let mobileMenuOpen = false;
             let returningLoanId = null;
             let editingEventId = null;
             let editingCoachId = null;
             let editingPartnerId = null;
+            let editingEvalIndicatorId = null;
             let deletingTxId = null;
             let statusModalAthleteId = null;
             let toastData = null;
@@ -685,12 +686,10 @@
             function isMonthExemptForAthlete(athlete, year, monthNum) {
                 if (!athlete) return false;
                 const val = Number(year) * 100 + Number(monthNum);
-                // Jika sedang tidak aktif & punya batas "tidak aktif sejak bulan/tahun"
                 if (!athlete.active && athlete.inactiveSinceYear && athlete.inactiveSinceMonth) {
                     const sinceVal = Number(athlete.inactiveSinceYear) * 100 + Number(athlete.inactiveSinceMonth);
                     if (val >= sinceVal) return true;
                 }
-                // Jika kembali aktif & punya riwayat tidak aktif sebelumnya
                 if (athlete.active && athlete.inactiveSinceYear && athlete.inactiveSinceMonth && athlete.activeFromYear && athlete.activeFromMonth) {
                     const sinceVal = Number(athlete.inactiveSinceYear) * 100 + Number(athlete.inactiveSinceMonth);
                     const fromVal = Number(athlete.activeFromYear) * 100 + Number(athlete.activeFromMonth);
@@ -1792,7 +1791,7 @@
                     const categories = state.evalCategories || ['Teknik', 'Fisik', 'Penilaian Pelatih'];
                     const indicators = state.evalIndicators || [];
                     const scaleTypes = state.evalScaleTypes || [];
-                    const periods = Array.from(new Set(['2026-Q3', '2026-Q4', evalPeriodPrev, evalPeriodCurrent, ...(state.evalRecords || []).map(r => r.period)])).filter(Boolean).sort();
+                    const periods = Array.from(new Set(['Januari-Juni 2026', 'Juli-Desember 2026', evalPeriodPrev, evalPeriodCurrent, ...(state.evalRecords || []).map(r => r.period)])).filter(Boolean).sort();
 
                     const getRecord = (athId, period) => (state.evalRecords || []).find(r => r.athleteId === athId && r.period === period);
                     const compareScore = (prevVal, currVal, better) => {
@@ -1848,9 +1847,9 @@
                                         <label>Satuan &amp; Arah Waktu</label>
                                         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                                             <select id="eval-time-unit">
-                                                <option value="detik">Detik</option>
-                                                <option value="menit">Menit</option>
-                                                <option value="jam">Jam</option>
+                                                <option value="detik">detik</option>
+                                                <option value="menit">menit</option>
+                                                <option value="jam">jam</option>
                                             </select>
                                             <select id="eval-time-better">
                                                 <option value="lower">Semakin sedikit semakin baik</option>
@@ -1863,6 +1862,14 @@
                                         <select id="eval-dist-unit">
                                             <option value="cm">cm</option>
                                             <option value="km">km</option>
+                                        </select>
+                                    </div>
+                                    <div class="field hidden" id="eval-count-options-wrap">
+                                        <label>Satuan Banyak</label>
+                                        <select id="eval-count-unit">
+                                            <option value="nilai">nilai</option>
+                                            <option value="poin">poin</option>
+                                            <option value="putaran">putaran</option>
                                         </select>
                                     </div>
                                     <div class="field hidden" id="eval-custom-scale-wrap">
@@ -1894,7 +1901,10 @@
                                                             <td><span class="badge badge-blue">${escapeHtml(ind.scaleType)}</span></td>
                                                             <td>${escapeHtml(ind.unit || '-')}</td>
                                                             <td><span class="badge ${ind.better === 'lower' ? 'badge-amber' : 'badge-green'}">${ind.better === 'lower' ? 'Semakin sedikit semakin baik' : 'Semakin besar semakin baik'}</span></td>
-                                                            <td><button type="button" class="btn btn-danger btn-sm del-eval-ind-btn" data-id="${escapeHtml(ind.id)}">Hapus</button></td>
+                                                            <td style="white-space:nowrap;">
+                                                                <button type="button" class="btn btn-dark btn-sm open-edit-eval-ind-btn" data-id="${escapeHtml(ind.id)}">Edit</button>
+                                                                <button type="button" class="btn btn-danger btn-sm del-eval-ind-btn" data-id="${escapeHtml(ind.id)}">Hapus</button>
+                                                            </td>
                                                         </tr>
                                                     `).join('')}
                                                 </tbody>
@@ -1911,28 +1921,33 @@
 
                         evalContentHtml = `
                             <div class="card">
-                                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;">
                                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                                         <button type="button" class="btn ${activeEvalInputMode === 'individual' ? 'btn-primary' : 'btn-light'} eval-input-mode-btn" data-mode="individual">Evaluasi Perorangan</button>
                                         <button type="button" class="btn ${activeEvalInputMode === 'indicator' ? 'btn-primary' : 'btn-light'} eval-input-mode-btn" data-mode="indicator">Evaluasi Perindikator</button>
                                     </div>
-                                    <div style="display:flex;gap:8px;align-items:center;">
+                                    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                                         <label style="font-size:12px;font-weight:700;">Periode Tes:</label>
-                                        <input type="text" id="eval-input-period" value="${escapeHtml(evalPeriodCurrent)}" placeholder="2026-Q4" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;width:120px;">
+                                        <select id="eval-range-select" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;background:#fff;">
+                                            ${PERIOD_RANGES.map(r => `<option value="${r}" ${r === evalRangeCurrent ? 'selected' : ''}>${r}</option>`).join('')}
+                                        </select>
+                                        <select id="eval-year-select" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px;background:#fff;">
+                                            ${PERIOD_YEARS.map(y => `<option value="${y}" ${String(y) === String(evalYearCurrent) ? 'selected' : ''}>${y}</option>`).join('')}
+                                        </select>
                                     </div>
                                 </div>
 
                                 ${activeEvalInputMode === 'individual' ? `
+                                    <div class="field" style="max-width:320px;margin-bottom:14px;">
+                                        <label>Pilih Atlet</label>
+                                        <select id="eval-select-athlete">
+                                            ${state.athletes.map(a => `<option value="${escapeHtml(a.id)}" ${targetAth && a.id === targetAth.id ? 'selected' : ''}>${escapeHtml(a.name)} (${escapeHtml(calculateKU(a.dob))})</option>`).join('')}
+                                        </select>
+                                    </div>
                                     <form id="eval-save-individual-form">
-                                        <div class="field" style="max-width:320px;margin-bottom:14px;">
-                                            <label>Pilih Atlet</label>
-                                            <select id="eval-select-athlete">
-                                                ${state.athletes.map(a => `<option value="${escapeHtml(a.id)}" ${targetAth && a.id === targetAth.id ? 'selected' : ''}>${escapeHtml(a.name)} (${escapeHtml(calculateKU(a.dob))})</option>`).join('')}
-                                            </select>
-                                        </div>
                                         <div class="table-wrap">
                                             <table>
-                                                <thead><tr><th>Kategori</th><th>Indikator</th><th>Skala / Satuan</th><th style="width:160px;">Nilai (${escapeHtml(evalPeriodCurrent)})</th></tr></thead>
+                                                <thead><tr><th>Kategori</th><th>Indikator</th><th>Format / Satuan</th><th style="width:160px;">Nilai (${escapeHtml(evalPeriodCurrent)})</th></tr></thead>
                                                 <tbody>
                                                     ${indicators.map(ind => {
                                                         const val = currRec && currRec.scores && currRec.scores[ind.id] !== undefined ? currRec.scores[ind.id] : '';
@@ -1940,45 +1955,45 @@
                                                             <tr>
                                                                 <td><span class="badge badge-orange">${escapeHtml(ind.category)}</span></td>
                                                                 <td><strong>${escapeHtml(ind.name)}</strong></td>
-                                                                <td>${escapeHtml(ind.scaleType)} (${escapeHtml(ind.unit || '-')})</td>
-                                                                <td><input type="number" step="any" class="eval-ind-score-input" data-ind="${escapeHtml(ind.id)}" value="${escapeHtml(val)}" placeholder="Isi nilai" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;"></td>
+                                                                <td><span class="badge badge-blue">${escapeHtml(ind.scaleType)}</span> ${escapeHtml(ind.unit || '')}</td>
+                                                                <td><input type="number" step="any" class="eval-ind-score-input" data-ind="${escapeHtml(ind.id)}" value="${escapeHtml(val)}" placeholder="Skor" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;"></td>
                                                             </tr>
                                                         `;
                                                     }).join('')}
                                                 </tbody>
                                             </table>
                                         </div>
-                                        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+                                        <div style="margin-top:12px;display:flex;justify-content:flex-end;">
                                             <button type="submit" class="btn btn-primary">Simpan Evaluasi Perorangan</button>
                                         </div>
                                     </form>
                                 ` : `
+                                    <div class="field" style="max-width:360px;margin-bottom:14px;">
+                                        <label>Pilih Indikator</label>
+                                        <select id="eval-select-indicator">
+                                            ${indicators.map(ind => `<option value="${escapeHtml(ind.id)}" ${targetInd && ind.id === targetInd.id ? 'selected' : ''}>${escapeHtml(ind.category)} — ${escapeHtml(ind.name)} (${escapeHtml(ind.unit || ind.scaleType)})</option>`).join('')}
+                                        </select>
+                                    </div>
                                     <form id="eval-save-indicator-form">
-                                        <div class="field" style="max-width:360px;margin-bottom:14px;">
-                                            <label>Pilih Indikator</label>
-                                            <select id="eval-select-indicator">
-                                                ${indicators.map(ind => `<option value="${escapeHtml(ind.id)}" ${targetInd && ind.id === targetInd.id ? 'selected' : ''}>${escapeHtml(ind.category)} — ${escapeHtml(ind.name)} (${escapeHtml(ind.unit || ind.scaleType)})</option>`).join('')}
-                                            </select>
-                                        </div>
                                         <div class="table-wrap">
                                             <table>
-                                                <thead><tr><th>Nama Atlet</th><th>Kelompok</th><th style="width:180px;">Nilai ${targetInd ? '(' + escapeHtml(targetInd.unit || targetInd.scaleType) + ')' : ''}</th></tr></thead>
+                                                <thead><tr><th>Nama Atlet</th><th>KU</th><th style="width:160px;">Nilai (${escapeHtml(evalPeriodCurrent)})</th></tr></thead>
                                                 <tbody>
                                                     ${state.athletes.map(a => {
-                                                        const rec = getRecord(a.id, evalPeriodCurrent);
-                                                        const val = rec && rec.scores && targetInd && rec.scores[targetInd.id] !== undefined ? rec.scores[targetInd.id] : '';
+                                                        const r = getRecord(a.id, evalPeriodCurrent);
+                                                        const val = r && r.scores && targetInd && r.scores[targetInd.id] !== undefined ? r.scores[targetInd.id] : '';
                                                         return `
                                                             <tr>
                                                                 <td><strong>${escapeHtml(a.name)}</strong></td>
-                                                                <td><span class="badge badge-orange">${escapeHtml(calculateKU(a.dob))} ${escapeHtml(a.gender)}</span></td>
-                                                                <td><input type="number" step="any" class="eval-ath-score-input" data-ath="${escapeHtml(a.id)}" value="${escapeHtml(val)}" placeholder="Isi nilai" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;"></td>
+                                                                <td><span class="badge badge-orange">${escapeHtml(calculateKU(a.dob))} &bull; ${escapeHtml(a.gender)}</span></td>
+                                                                <td><input type="number" step="any" class="eval-ath-score-input" data-ath="${escapeHtml(a.id)}" value="${escapeHtml(val)}" placeholder="Skor" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;"></td>
                                                             </tr>
                                                         `;
                                                     }).join('')}
                                                 </tbody>
                                             </table>
                                         </div>
-                                        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+                                        <div style="margin-top:12px;display:flex;justify-content:flex-end;">
                                             <button type="submit" class="btn btn-primary">Simpan Evaluasi Perindikator</button>
                                         </div>
                                     </form>
@@ -1992,16 +2007,15 @@
 
                         evalContentHtml = `
                             <div class="card">
-                                <h3 class="card-title">Laporan Perkembangan — Pembanding Hasil Tes</h3>
                                 <div class="form-grid" style="margin-bottom:14px;">
                                     <div class="field">
                                         <label>Pilih Atlet</label>
                                         <select id="eval-report-athlete">
-                                            ${state.athletes.map(a => `<option value="${escapeHtml(a.id)}" ${targetAth && a.id === targetAth.id ? 'selected' : ''}>${escapeHtml(a.name)} (${escapeHtml(calculateKU(a.dob))})</option>`).join('')}
+                                            ${state.athletes.map(a => `<option value="${escapeHtml(a.id)}" ${targetAth && a.id === targetAth.id ? 'selected' : ''}>${escapeHtml(a.name)}</option>`).join('')}
                                         </select>
                                     </div>
                                     <div class="field">
-                                        <label>Periode Sebelum</label>
+                                        <label>Periode Pembanding (Sebelumnya)</label>
                                         <select id="eval-period-prev">
                                             ${periods.map(p => `<option value="${escapeHtml(p)}" ${p === evalPeriodPrev ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
                                         </select>
@@ -2076,7 +2090,6 @@
                             </div>
                         `;
                     } else {
-                        // Rapor sub-tab
                         const filteredAthletes = state.athletes.filter(a => a.name.toLowerCase().includes(raporSearchName.toLowerCase()));
                         const targetAth = filteredAthletes[0] || state.athletes[0];
                         const idxCurr = periods.indexOf(raporPeriod);
@@ -2093,7 +2106,7 @@
                                     </div>
                                     ${targetAth ? `
                                         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                                            <button type="button" id="download-rapor-csv-btn" class="btn btn-dark btn-sm" data-ath="${escapeHtml(targetAth.id)}">Download Rapor (CSV)</button>
+                                            <button type="button" id="download-rapor-pdf-btn" class="btn btn-dark btn-sm" data-ath="${escapeHtml(targetAth.id)}">Download Rapor (PDF)</button>
                                             <button type="button" id="send-rapor-wa-btn" class="btn btn-sm" data-ath="${escapeHtml(targetAth.id)}" style="background:#16a34a;color:#fff;">Kirim ke WA Ortu</button>
                                         </div>
                                     ` : ''}
@@ -2597,6 +2610,7 @@
                         ${renderEventRosterModal()}
                         ${renderDeleteTxModal()}
                         ${renderAthleteStatusModal()}
+                        ${renderEditEvalIndicatorModal()}
                     `;
                 }
 
@@ -2617,6 +2631,143 @@
                             '<pre style="white-space:pre-wrap;font-size:12px;">' + String(err && err.message ? err.message : err) + '</pre></div>';
                     }
                 }
+            }
+
+            function renderEditEvalIndicatorModal() {
+                if (!editingEvalIndicatorId) return '';
+                const ind = (state.evalIndicators || []).find(i => i.id === editingEvalIndicatorId);
+                if (!ind) return '';
+                const categories = state.evalCategories || ['Teknik', 'Fisik', 'Penilaian Pelatih'];
+                const sType = String(ind.scaleType || '');
+                const isTime = sType.startsWith('Waktu');
+                const isDist = sType.startsWith('Jarak');
+                const isCount = sType.startsWith('Banyak');
+                const baseScale = isTime ? 'Waktu' : (isDist ? 'Jarak' : (isCount ? 'Banyak' : (sType === 'Berhasil/percobaan' ? 'Berhasil/percobaan' : 'Nilai 1-10')));
+                return `
+                    <div class="modal-backdrop">
+                        <div class="modal-box">
+                            <h3 class="card-title">Edit Indikator Penilaian</h3>
+                            <form id="edit-eval-ind-form">
+                                <div class="field" style="margin-bottom:10px;">
+                                    <label>Kategori *</label>
+                                    <select id="edit-eval-ind-cat" required>
+                                        ${categories.map(c => `<option value="${escapeHtml(c)}" ${c === ind.category ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+                                    </select>
+                                </div>
+                                <div class="field" style="margin-bottom:10px;">
+                                    <label>Nama Indikator *</label>
+                                    <input type="text" id="edit-eval-ind-name" value="${escapeHtml(ind.name)}" required>
+                                </div>
+                                <div class="field" style="margin-bottom:10px;">
+                                    <label>Indikator Penilaian *</label>
+                                    <select id="edit-eval-ind-scale" required>
+                                        <option value="Nilai 1-10" ${baseScale === 'Nilai 1-10' ? 'selected' : ''}>Nilai 1-10</option>
+                                        <option value="Berhasil/percobaan" ${baseScale === 'Berhasil/percobaan' ? 'selected' : ''}>Berhasil/percobaan</option>
+                                        <option value="Waktu" ${baseScale === 'Waktu' ? 'selected' : ''}>Waktu (detik/menit/jam)</option>
+                                        <option value="Jarak" ${baseScale === 'Jarak' ? 'selected' : ''}>Jarak (cm/km)</option>
+                                        <option value="Banyak" ${baseScale === 'Banyak' ? 'selected' : ''}>Banyak (nilai/poin/putaran)</option>
+                                    </select>
+                                </div>
+                                <div class="field ${isTime ? '' : 'hidden'}" id="edit-eval-time-wrap" style="margin-bottom:10px;">
+                                    <label>Satuan &amp; Arah Waktu</label>
+                                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                                        <select id="edit-eval-time-unit">
+                                            <option value="detik" ${ind.unit === 'detik' ? 'selected' : ''}>detik</option>
+                                            <option value="menit" ${ind.unit === 'menit' ? 'selected' : ''}>menit</option>
+                                            <option value="jam" ${ind.unit === 'jam' ? 'selected' : ''}>jam</option>
+                                        </select>
+                                        <select id="edit-eval-time-better">
+                                            <option value="lower" ${ind.better === 'lower' ? 'selected' : ''}>Semakin sedikit semakin baik</option>
+                                            <option value="higher" ${ind.better === 'higher' ? 'selected' : ''}>Semakin lama semakin baik</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="field ${isDist ? '' : 'hidden'}" id="edit-eval-dist-wrap" style="margin-bottom:10px;">
+                                    <label>Satuan Jarak</label>
+                                    <select id="edit-eval-dist-unit">
+                                        <option value="cm" ${ind.unit === 'cm' ? 'selected' : ''}>cm</option>
+                                        <option value="km" ${ind.unit === 'km' ? 'selected' : ''}>km</option>
+                                    </select>
+                                </div>
+                                <div class="field ${isCount ? '' : 'hidden'}" id="edit-eval-count-wrap" style="margin-bottom:10px;">
+                                    <label>Satuan Banyak</label>
+                                    <select id="edit-eval-count-unit">
+                                        <option value="nilai" ${ind.unit === 'nilai' ? 'selected' : ''}>nilai</option>
+                                        <option value="poin" ${ind.unit === 'poin' ? 'selected' : ''}>poin</option>
+                                        <option value="putaran" ${ind.unit === 'putaran' ? 'selected' : ''}>putaran</option>
+                                    </select>
+                                </div>
+                                <div class="field" style="margin-bottom:14px;">
+                                    <label>Panduan Tes</label>
+                                    <input type="text" id="edit-eval-ind-guide" value="${escapeHtml(ind.guide || '')}">
+                                </div>
+                                <div style="display:flex;justify-content:flex-end;gap:8px;">
+                                    <button type="button" id="cancel-edit-eval-ind-btn" class="btn btn-light">Batal</button>
+                                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function openRaporPdfWindow(ath, periodName) {
+                const periods = Array.from(new Set(['Januari-Juni 2026', 'Juli-Desember 2026', evalPeriodPrev, evalPeriodCurrent, ...(state.evalRecords || []).map(r => r.period)])).filter(Boolean).sort();
+                const idxCurr = periods.indexOf(periodName);
+                const prevPeriodName = idxCurr > 0 ? periods[idxCurr - 1] : evalPeriodPrev;
+                const prevRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === prevPeriodName);
+                const currRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === periodName);
+
+                const rowsHtml = (state.evalIndicators || []).map(ind => {
+                    const pVal = prevRec && prevRec.scores && prevRec.scores[ind.id] !== undefined ? prevRec.scores[ind.id] : '-';
+                    const cVal = currRec && currRec.scores && currRec.scores[ind.id] !== undefined ? currRec.scores[ind.id] : '-';
+                    let ket = '-';
+                    let color = '#64748b';
+                    if (pVal !== '-' && cVal !== '-') {
+                        const diff = Number(cVal) - Number(pVal);
+                        if (diff === 0) { ket = 'Tetap'; color = '#0284c7'; }
+                        else {
+                            const isBetter = ind.better === 'lower' ? diff < 0 : diff > 0;
+                            ket = isBetter ? 'Meningkat' : 'Menurun';
+                            color = isBetter ? '#059669' : '#dc2626';
+                        }
+                    }
+                    return `<tr>
+                        <td>${escapeHtml(ind.category)}</td>
+                        <td><strong>${escapeHtml(ind.name)}</strong></td>
+                        <td>${pVal !== '-' ? escapeHtml(pVal) + ' ' + escapeHtml(ind.unit || '') : '-'}</td>
+                        <td><strong>${cVal !== '-' ? escapeHtml(cVal) + ' ' + escapeHtml(ind.unit || '') : '-'}</strong></td>
+                        <td style="font-weight:700;color:${color};">${escapeHtml(ket)}</td>
+                    </tr>`;
+                }).join('');
+
+                const win = window.open('', '_blank', 'width=850,height=700');
+                if (!win) { showToast('Pop-up diblokir browser. Izinkan pop-up untuk cetak PDF.', 'error'); return; }
+                win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Rapor ${escapeHtml(ath.name)} - ${escapeHtml(periodName)}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; color: #0f172a; padding: 28px; }
+                        .header { border-bottom: 3px solid #ea580c; padding-bottom: 12px; margin-bottom: 18px; }
+                        .header h1 { margin: 0; font-size: 20px; color: #0b132b; }
+                        .meta { font-size: 13px; color: #475569; margin-top: 4px; }
+                        table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 12px; }
+                        th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+                        th { background: #f1f5f9; text-transform: uppercase; font-size: 11px; }
+                        .footer { margin-top: 24px; font-size: 12px; color: #64748b; }
+                        @media print { .no-print { display: none; } }
+                    </style></head><body>
+                    <div class="header">
+                        <h1>RAPOR PERKEMBANGAN ATLET — ${escapeHtml(state.academy.name)}</h1>
+                        <div class="meta">Nama: <strong>${escapeHtml(ath.name)}</strong> | KU: <strong>${escapeHtml(calculateKU(ath.dob))} (${escapeHtml(ath.gender)})</strong> | Periode: <strong>${escapeHtml(periodName)}</strong> (vs ${escapeHtml(prevPeriodName)})</div>
+                    </div>
+                    <table>
+                        <thead><tr><th>Kategori</th><th>Indikator</th><th>Periode Sebelum (${escapeHtml(prevPeriodName)})</th><th>Periode Ini (${escapeHtml(periodName)})</th><th>Keterangan</th></tr></thead>
+                        <tbody>${rowsHtml}</tbody>
+                    </table>
+                    <div class="footer">Dicetak otomatis dari Sistem Manajemen ${escapeHtml(state.academy.name)}. Gunakan menu Print &rarr; Save as PDF.</div>
+                    <div class="no-print" style="margin-top:16px;"><button onclick="window.print()" style="padding:8px 14px;background:#ea580c;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">Cetak / Simpan PDF</button></div>
+                    <script>window.onload=function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
+                </body></html>`);
+                win.document.close();
             }
 
             function bindEvents() {
@@ -3122,11 +3273,13 @@
                 const evalScaleSel = document.getElementById('eval-ind-scale-select');
                 const evalTimeWrap = document.getElementById('eval-time-options-wrap');
                 const evalDistWrap = document.getElementById('eval-dist-options-wrap');
+                const evalCountWrap = document.getElementById('eval-count-options-wrap');
                 const evalCustomScaleWrap = document.getElementById('eval-custom-scale-wrap');
                 if (evalScaleSel) evalScaleSel.addEventListener('change', () => {
                     const v = evalScaleSel.value;
                     if (evalTimeWrap) evalTimeWrap.classList.toggle('hidden', v !== 'Waktu');
                     if (evalDistWrap) evalDistWrap.classList.toggle('hidden', v !== 'Jarak');
+                    if (evalCountWrap) evalCountWrap.classList.toggle('hidden', v !== 'Banyak');
                     if (evalCustomScaleWrap) evalCustomScaleWrap.classList.toggle('hidden', v !== '__new_scale__');
                 });
                 const evalAddIndForm = document.getElementById('eval-add-indicator-form');
@@ -3151,8 +3304,8 @@
                         unitVal = (document.getElementById('eval-dist-unit') && document.getElementById('eval-dist-unit').value) || 'cm';
                         scaleVal = `Jarak (${unitVal})`;
                     } else if (scaleVal === 'Banyak') {
-                        unitVal = 'kali';
-                        scaleVal = 'Banyak (nilai/poin/putaran)';
+                        unitVal = (document.getElementById('eval-count-unit') && document.getElementById('eval-count-unit').value) || 'nilai';
+                        scaleVal = `Banyak (${unitVal})`;
                     } else if (scaleVal === '__new_scale__') {
                         scaleVal = (document.getElementById('eval-custom-scale-name') && document.getElementById('eval-custom-scale-name').value.trim()) || 'Kustom';
                         unitVal = '';
@@ -3164,14 +3317,61 @@
                     state.evalIndicators.push({ id: 'ind-' + Date.now(), category: catVal, name: nameVal, scaleType: scaleVal, unit: unitVal, better: betterVal, guide: guideVal });
                     persistState(); showToast(`Indikator "${nameVal}" berhasil ditambahkan.`);
                 });
+                document.querySelectorAll('.open-edit-eval-ind-btn').forEach(btn => btn.addEventListener('click', () => { editingEvalIndicatorId = btn.dataset.id; safeRender(); }));
+                const cancelEditEvalIndBtn = document.getElementById('cancel-edit-eval-ind-btn');
+                if (cancelEditEvalIndBtn) cancelEditEvalIndBtn.addEventListener('click', () => { editingEvalIndicatorId = null; safeRender(); });
+                const editEvalScaleSel = document.getElementById('edit-eval-ind-scale');
+                if (editEvalScaleSel) editEvalScaleSel.addEventListener('change', () => {
+                    const v = editEvalScaleSel.value;
+                    const tw = document.getElementById('edit-eval-time-wrap');
+                    const dw = document.getElementById('edit-eval-dist-wrap');
+                    const cw = document.getElementById('edit-eval-count-wrap');
+                    if (tw) tw.classList.toggle('hidden', v !== 'Waktu');
+                    if (dw) dw.classList.toggle('hidden', v !== 'Jarak');
+                    if (cw) cw.classList.toggle('hidden', v !== 'Banyak');
+                });
+                const editEvalIndForm = document.getElementById('edit-eval-ind-form');
+                if (editEvalIndForm) editEvalIndForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const ind = (state.evalIndicators || []).find(i => i.id === editingEvalIndicatorId);
+                    if (!ind) return;
+                    ind.category = document.getElementById('edit-eval-ind-cat').value;
+                    ind.name = document.getElementById('edit-eval-ind-name').value.trim();
+                    const base = document.getElementById('edit-eval-ind-scale').value;
+                    ind.better = 'higher';
+                    if (base === 'Nilai 1-10') { ind.scaleType = 'Nilai 1-10'; ind.unit = 'poin'; }
+                    else if (base === 'Berhasil/percobaan') { ind.scaleType = 'Berhasil/percobaan'; ind.unit = 'berhasil'; }
+                    else if (base === 'Waktu') {
+                        ind.unit = document.getElementById('edit-eval-time-unit').value;
+                        ind.better = document.getElementById('edit-eval-time-better').value;
+                        ind.scaleType = `Waktu (${ind.unit})`;
+                    } else if (base === 'Jarak') {
+                        ind.unit = document.getElementById('edit-eval-dist-unit').value;
+                        ind.scaleType = `Jarak (${ind.unit})`;
+                    } else if (base === 'Banyak') {
+                        ind.unit = document.getElementById('edit-eval-count-unit').value;
+                        ind.scaleType = `Banyak (${ind.unit})`;
+                    }
+                    ind.guide = document.getElementById('edit-eval-ind-guide').value.trim();
+                    editingEvalIndicatorId = null;
+                    persistState(); showToast(`Indikator "${ind.name}" berhasil diperbarui.`);
+                });
                 document.querySelectorAll('.del-eval-ind-btn').forEach(btn => btn.addEventListener('click', () => {
                     state.evalIndicators = (state.evalIndicators || []).filter(i => i.id !== btn.dataset.id);
                     persistState(); showToast('Indikator dihapus.');
                 }));
 
                 document.querySelectorAll('.eval-input-mode-btn').forEach(btn => btn.addEventListener('click', () => { activeEvalInputMode = btn.dataset.mode; safeRender(); }));
-                const evalPeriodInp = document.getElementById('eval-input-period');
-                if (evalPeriodInp) evalPeriodInp.addEventListener('change', () => { evalPeriodCurrent = evalPeriodInp.value.trim() || '2026-Q4'; safeRender(); });
+                const evalRangeSel = document.getElementById('eval-range-select');
+                const evalYearSel = document.getElementById('eval-year-select');
+                const updateEvalPeriodFromSelect = () => {
+                    evalRangeCurrent = evalRangeSel ? evalRangeSel.value : evalRangeCurrent;
+                    evalYearCurrent = evalYearSel ? evalYearSel.value : evalYearCurrent;
+                    evalPeriodCurrent = `${evalRangeCurrent} ${evalYearCurrent}`;
+                    safeRender();
+                };
+                if (evalRangeSel) evalRangeSel.addEventListener('change', updateEvalPeriodFromSelect);
+                if (evalYearSel) evalYearSel.addEventListener('change', updateEvalPeriodFromSelect);
                 const evalSelAth = document.getElementById('eval-select-athlete');
                 if (evalSelAth) evalSelAth.addEventListener('change', () => { evalSelectedAthleteId = evalSelAth.value; safeRender(); });
                 const evalSelInd = document.getElementById('eval-select-indicator');
@@ -3182,13 +3382,13 @@
                     e.preventDefault();
                     const athId = evalSelectedAthleteId || (state.athletes[0] && state.athletes[0].id);
                     if (!athId) return;
-                    const period = (evalPeriodInp && evalPeriodInp.value.trim()) || evalPeriodCurrent;
-                    evalPeriodCurrent = period;
+                    const period = evalPeriodCurrent;
                     state.evalRecords = Array.isArray(state.evalRecords) ? state.evalRecords : [];
                     let rec = state.evalRecords.find(r => r.athleteId === athId && r.period === period);
-                    if (!rec) { rec = { id: 'evr-' + Date.now(), athleteId: athId, period, scores: {} }; state.evalRecords.push(rec); }
+                    if (!rec) { rec = { id: 'evr-' + Date.now() + '-' + athId, athleteId: athId, period, scores: {} }; state.evalRecords.push(rec); }
                     document.querySelectorAll('.eval-ind-score-input').forEach(inp => {
-                        if (inp.value !== '') rec.scores[inp.dataset.ind] = Number(inp.value);
+                        if (inp.value === '') return;
+                        rec.scores[inp.dataset.ind] = Number(inp.value);
                     });
                     raporPeriod = period;
                     const targetAth = state.athletes.find(a => a.id === athId);
@@ -3202,8 +3402,7 @@
                     e.preventDefault();
                     const indId = evalSelectedIndicatorId || (state.evalIndicators[0] && state.evalIndicators[0].id);
                     if (!indId) return;
-                    const period = (evalPeriodInp && evalPeriodInp.value.trim()) || evalPeriodCurrent;
-                    evalPeriodCurrent = period;
+                    const period = evalPeriodCurrent;
                     state.evalRecords = Array.isArray(state.evalRecords) ? state.evalRecords : [];
                     document.querySelectorAll('.eval-ath-score-input').forEach(inp => {
                         if (inp.value === '') return;
@@ -3229,53 +3428,23 @@
                 const raporPeriodEl = document.getElementById('rapor-period-select');
                 if (raporPeriodEl) raporPeriodEl.addEventListener('change', () => { raporPeriod = raporPeriodEl.value; safeRender(); });
 
-                const dlRaporBtn = document.getElementById('download-rapor-csv-btn');
-                if (dlRaporBtn) dlRaporBtn.addEventListener('click', () => {
-                    const ath = state.athletes.find(a => a.id === dlRaporBtn.dataset.ath);
+                const dlRaporPdfBtn = document.getElementById('download-rapor-pdf-btn');
+                if (dlRaporPdfBtn) dlRaporPdfBtn.addEventListener('click', () => {
+                    const ath = state.athletes.find(a => a.id === dlRaporPdfBtn.dataset.ath);
                     if (!ath) return;
-                    const periods = Array.from(new Set(['2026-Q3', '2026-Q4', evalPeriodPrev, evalPeriodCurrent, ...(state.evalRecords || []).map(r => r.period)])).filter(Boolean).sort();
-                    const idxCurr = periods.indexOf(raporPeriod);
-                    const prevPeriodName = idxCurr > 0 ? periods[idxCurr - 1] : evalPeriodPrev;
-                    const prevRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === prevPeriodName);
-                    const currRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === raporPeriod);
-                    const rows = (state.evalIndicators || []).map(ind => {
-                        const pVal = prevRec && prevRec.scores ? prevRec.scores[ind.id] : '';
-                        const cVal = currRec && currRec.scores ? currRec.scores[ind.id] : '';
-                        let status = '-';
-                        if (pVal !== '' && cVal !== '' && pVal !== undefined && cVal !== undefined) {
-                            const diff = Number(cVal) - Number(pVal);
-                            status = diff === 0 ? 'Tetap' : ((ind.better === 'lower' ? diff < 0 : diff > 0) ? 'Meningkat' : 'Menurun');
-                        }
-                        return { Atlet: ath.name, Kategori: ind.category, Indikator: ind.name, PeriodeSebelumnya: pVal, PeriodeIni: cVal, Satuan: ind.unit || '', Keterangan: status };
-                    });
-                    exportCSV(`rapor-${ath.name.replace(/\s+/g, '-').toLowerCase()}-${raporPeriod}.csv`, rows);
-                    showToast(`Rapor ${ath.name} berhasil diunduh.`);
+                    openRaporPdfWindow(ath, raporPeriod);
                 });
 
                 const sendRaporWaBtn = document.getElementById('send-rapor-wa-btn');
                 if (sendRaporWaBtn) sendRaporWaBtn.addEventListener('click', () => {
                     const ath = state.athletes.find(a => a.id === sendRaporWaBtn.dataset.ath);
                     if (!ath || !ath.parentPhone) { showToast('Nomor WA Ortu / Wali belum diisi.', 'error'); return; }
-                    const periods = Array.from(new Set(['2026-Q3', '2026-Q4', evalPeriodPrev, evalPeriodCurrent, ...(state.evalRecords || []).map(r => r.period)])).filter(Boolean).sort();
-                    const idxCurr = periods.indexOf(raporPeriod);
-                    const prevPeriodName = idxCurr > 0 ? periods[idxCurr - 1] : evalPeriodPrev;
-                    const prevRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === prevPeriodName);
-                    const currRec = (state.evalRecords || []).find(r => r.athleteId === ath.id && r.period === raporPeriod);
-                    const lines = (state.evalIndicators || []).map(ind => {
-                        const pVal = prevRec && prevRec.scores && prevRec.scores[ind.id] !== undefined ? prevRec.scores[ind.id] : '-';
-                        const cVal = currRec && currRec.scores && currRec.scores[ind.id] !== undefined ? currRec.scores[ind.id] : '-';
-                        let ket = '-';
-                        if (pVal !== '-' && cVal !== '-') {
-                            const diff = Number(cVal) - Number(pVal);
-                            ket = diff === 0 ? 'Tetap' : ((ind.better === 'lower' ? diff < 0 : diff > 0) ? 'Meningkat' : 'Menurun');
-                        }
-                        return `- ${ind.name}: ${pVal} -> ${cVal} (${ket})`;
-                    });
+                    openRaporPdfWindow(ath, raporPeriod);
                     let waPhone = normalizePhone(ath.parentPhone);
                     if (waPhone.startsWith('0')) waPhone = '62' + waPhone.slice(1);
-                    const msg = [`*RAPOR EVALUASI ATLET - ${state.academy.name}*`, `Nama: *${ath.name}*`, `Periode: ${raporPeriod} (vs ${prevPeriodName})`, ``, ...lines, ``, `Terima kasih atas dukungannya.`].join('\n');
+                    const msg = [`*RAPOR EVALUASI ATLET (PDF) - ${state.academy.name}*`, `Nama: *${ath.name}*`, `Periode: *${raporPeriod}*`, ``, `Silakan simpan PDF rapor yang terbuka lalu lampirkan file PDF tersebut pada pesan ini. Terima kasih.`].join('\n');
                     window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-                    showToast(`Membuka WhatsApp untuk mengirim rapor ${ath.name}.`);
+                    showToast(`Membuka cetak PDF & WhatsApp untuk ${ath.name}.`);
                 });
                 document.querySelectorAll('.open-return-btn').forEach(btn => btn.addEventListener('click', () => { returningLoanId = btn.dataset.id; safeRender(); }));
                 const cancelRetBtn = document.getElementById('cancel-return-btn');
